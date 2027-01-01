@@ -209,7 +209,7 @@ restrict bijectively to the linear space of maps $\bigoplus_z T_z\otimes d_{z,h}
 
 On $P(i)\oplus U$ include these operators extended by zero and add three fixed parameters for the identity, the projection onto $P(i)$ and one operator with block $P(i)\to W_1$ given by the list of actual arrows $N_z$, zero elsewhere. The **parameter** of the last operator is fixed under $G$.
 
-Its value depends on the input. Call the resulting map $E_N$ from $B\oplus K^3$ to the full endomorphism algebra the vector. Use the whole space of such linear maps. The label acts by inverse substitution $t\mapsto t^{h^{-1}}$ on the argument. It thus commutes with the full left and right matrix actions on output values.
+Its value depends on the input. Call the resulting map $E_N$ from $B\oplus K^3$ to the full endomorphism algebra the vector. Use the whole space of such linear maps. For $h\in G$ let $(E^h)(t)=E(t^{h^{-1}})$, with $G$ fixing the three additional parameters. Then $(E^h)^k=E^{hk}$. This right action commutes with the two matrix actions on the values, with opposite multiplication on the left.
 
 A vector transition at $h$ with independent left and right units gives inverse units by the identity parameter. Writing the right unit as $S_*$, the equations become
 

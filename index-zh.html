@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>以最大度为参数的图规范标号是固定参数可解的</title>
+<meta name="description" content="给定一张图，确定性算法计算规范标号图、相应的同构映射和完整自同构群的一组生成元。顶点数的指数与最大度无关。">
+<meta name="theme-color" content="#104940">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/index-zh.html">
+<link rel="alternate" hreflang="en" href="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/">
+<link rel="alternate" hreflang="zh" href="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/index-zh.html">
+<meta name="citation_title" content="Graph Canonical Labeling at Bounded Maximum Degree is FPT">
+<meta name="citation_author" content="Ye, Xuda">
+<meta name="citation_pdf_url" content="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/Paper/main.pdf">
+<meta property="og:type" content="article">
+<meta property="og:title" content="以最大度为参数的图规范标号是固定参数可解的">
+<meta property="og:description" content="给定一张图，确定性算法计算规范标号图、相应的同构映射和完整自同构群的一组生成元。顶点数的指数与最大度无关。">
+<meta property="og:url" content="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/index-zh.html">
+<meta property="og:image" content="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/assets/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Graph Canonical Labeling at Bounded Maximum Degree is FPT">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Graph Canonical Labeling at Bounded Maximum Degree is FPT",
+  "author": {
+    "@type": "Person",
+    "name": "Xuda Ye",
+    "url": "https://xuda-ye.com/",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Purdue University"
+    }
+  },
+  "inLanguage": "en",
+  "dateModified": "2026-12-31",
+  "url": "https://xuda-ye-math.github.io/Graph-Canonical-Labeling/",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://xuda-ye-math.github.io/Graph-Canonical-Labeling/Paper/main.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}</script>
+<link rel="stylesheet" href="assets/page.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    enableMenu: false
+  }
+};
+</script>
+<script id="MathJax-script" defer src="assets/mathjax-3.2.2/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<header>
+  <div class="top">
+    <span>论文手稿 · 2026 年 12 月 31 日</span>
+    <a href="index.html" lang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>English</a>
+  </div>
+  <div class="intro">
+    <div>
+      <h1>以最大度为参数的图规范标号是固定参数可解的</h1>
+      <p class="sub" lang="en">Graph Canonical Labeling at Bounded Maximum Degree is FPT</p>
+      <p class="authors" lang="en"><a href="https://xuda-ye.com/">Xuda Ye</a></p>
+      <p class="affil">普渡大学数学系</p>
+    </div>
+    <a class="example" href="Paper/main.pdf#page=2">
+      <img src="assets/branches.svg" width="630" height="202" alt="树 T 的两种扩展。顶点 6 在 A 中连接 2 和 4，在 B 中连接 2 和 5。">
+      <span>一棵树，两种接法 · 序言 ↗</span>
+    </a>
+  </div>
+  <nav class="links" aria-label="项目资源">
+    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>论文 <small>PDF · 165 页</small></a>
+    <a class="secondary" href="Pseudo-Proofs/dependencies.html?lang=zh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>证明提纲</a>
+    <a class="secondary" href="#guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4q5-2 10 1 5-3 10-1v16q-5-2-10 1-5-3-10-1zM12 5v16"/></svg>阅读路线</a>
+    <a class="secondary" href="#cite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v6q0 5-6 6l3-6H4zM14 6h6v6q0 5-6 6l3-6h-3z"/></svg>引用</a>
+    <a class="secondary" href="https://github.com/xuda-ye-math/Graph-Canonical-Labeling"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M10 5H4v15h15v-6"/></svg>GitHub</a>
+  </nav>
+  <p class="fine">相关论文 · <a href="https://xuda-ye-math.github.io/Graph-Isomorphism/index-zh.html">以最大度为参数的图同构是固定参数可解的</a></p>
+</header>
+<main>
+<section class="thm" aria-labelledby="statement">
+  <h2 class="label" id="statement">主定理 <span><a href="Paper/main.pdf#page=11">定理 1 · PDF 第 11 页</a><a href="Paper/main.pdf#page=146">证明 · PDF 第 146 页</a></span></h2>
+  <p>给定一张有 $n$ 个顶点的简单无向图 $G$，确定性算法输出规范标号图 $C(G)$、从 $G$ 到 $C(G)$ 的同构映射 $\lambda_G$，以及 $G$ 的<strong>完整自同构群</strong>的一组生成元，个数至多为 $(n+1)^2$。两张图得到相同的规范标号图，当且仅当它们同构。当 $n\ge 2$、$d\ge 1$ 且最大度不超过 $d$ 时，最坏情形下的比特操作次数满足</p>
+  <p class="eq">\[T(n,d)\le d^{O(\log d)} n^{O(1)}.\]</p>
+  <p>只需输入图，无需给出 $d$。顶点数 $n$ 的指数与 $d$ 无关。因此，只要 $d\le 2^{O(\sqrt{\log n})}$，算法就能在<a href="Paper/main.pdf#page=146">多项式时间</a>内完成。</p>
+</section>
+<h2 id="guide">哪两个顶点可以同时选取？</h2>
+<p>在<a href="Paper/main.pdf#page=2">序言</a>的图中，新顶点连接树 $T$ 的一条长分支的中点和一条长分支的端点。中点可以是 $2$ 或 $3$，端点可以是 $4$ 或 $5$。能否利用 $T$ 的对称性把 $A$ 中的邻点对变成 $B$ 中的邻点对？</p>
+<details class="demo">
+  <summary>交换两条分支会发生什么？</summary>
+  <p>树 $T$ 唯一的非恒等自同构是 $(2\ 3)(4\ 5)$。交换 $2$ 和 $3$ 时必须同时交换 $4$ 和 $5$。因此，$A$ 中的邻点对只能是 $\{2,4\}$ 或 $\{3,5\}$，而 $B$ 中只能是 $\{2,5\}$ 或 $\{3,4\}$。实际上，$A$ 有一个三角形，$B$ 没有。</p>
+</details>
+<p>约定映射从左到右复合。所有得到规范标号图的标号组成陪集 $\mathrm{Aut}(G)\lambda_G$。加入下一层顶点时，<a href="Paper/main.pdf#page=23">引理 3.1</a> 利用这些映射一次选定整层的连接方式。</p>
+<nav class="stages" aria-label="规范标号的时间界">
+  <a href="https://hexagonmath.org/pdf/2612.06960v1#page=35"><strong>最大度有界</strong><span>$n^{O(\log(d+2))}$</span><small>Ganz · 推论 9.2</small></a>
+  <a href="Paper/main.pdf#page=11"><strong>$n$ 的指数为绝对常数</strong><span>$d^{O(\log d)}n^{O(1)}$</span><small>本文 · 定理 1</small></a>
+</nav>
+<h2 id="paper">论文阅读路线</h2>
+<p>图算法见<a href="Paper/main.pdf#page=22">第 3 章</a>，时间界的证明见<a href="Paper/main.pdf#page=143">第 22 章</a>。最后两章给出更小的参数。下列页码从 PDF 封面起算。</p>
+<nav class="reading" aria-label="论文章节">
+  <a href="Paper/main.pdf#page=11"><span class="part">第 1–3 章</span><span><strong>从一张图到规范标号</strong>从一个根出发，记录哪些边到达同一个新顶点。比较所有根得到的标号，利用给出相同结果的根恢复完整自同构群。</span><span class="pages">第 11–24 页</span></a>
+  <a href="Paper/main.pdf#page=25"><span class="part">第 4–7 章</span><span><strong>群作用下的规范选择</strong>表格中的每条记录都带有一组允许的映射。为整张表选取规范像，可以归结为在双陪集中选取代表元。</span><span class="pages">第 25–49 页</span></a>
+  <a href="Paper/main.pdf#page=50"><span class="part">第 8–11 章</span><span><strong>两个可交换的代数</strong>同一个基变换可能在多处出现。先保证这些选择彼此相容，再沿根基的各次幂逐层提升。</span><span class="pages">第 50–83 页</span></a>
+  <a href="Paper/main.pdf#page=84"><span class="part">第 12–14 章</span><span><strong>固定位置上的子空间</strong>在一组位置上选定张成空间，再借助重数控制剩余子问题的维数之和。</span><span class="pages">第 84–107 页</span></a>
+  <a href="Paper/main.pdf#page=108"><span class="part">第 15–17 章</span><span><strong>可移动的位置与仿射点</strong>在线性部分忠实且不可约、仿射作用没有公共不动点时，只需一个共轭类给出的位移向量就能区分所有点。</span><span class="pages">第 108–124 页</span></a>
+  <a href="Paper/main.pdf#page=125"><span class="part">第 18–22 章</span><span><strong>为什么顶点数的指数与最大度无关</strong>连续两次划分降低置换作用的次数。第 22 章分开估计递归调用的次数和每次调用的局部代价。</span><span class="pages">第 125–146 页</span></a>
+  <a href="Paper/main.pdf#page=147"><span class="part">第 23–24 章</span><span><strong>用颜色细化得到更小的参数</strong>对长度为 $4m+1$ 的圈的 $m$ 次幂，最大度为 $2m$，而细化阈值恒为二。</span><span class="pages">第 147–155 页</span></a>
+  <a href="Paper/main.pdf#page=156"><span class="part">文献及索引</span><span><strong>参考文献与索引</strong>按符号、算法或主题检索，点击条目返回相应的定义和证明。</span><span class="pages">第 156–165 页</span></a>
+</nav>
+<section class="proof" aria-labelledby="proof-title">
+  <a href="Pseudo-Proofs/dependencies.html?lang=zh&amp;graph=1"><img src="assets/proof-graph-zh.webp" width="936" height="622" loading="lazy" alt="主定理的依赖图"></a>
+  <div>
+    <h2 id="proof-title">查看证明提纲</h2>
+    <p><a href="Pseudo-Proofs/dependencies.html?lang=zh">证明阅读器</a>收录 13 章共 59 个编号文件，含 365 个数学条目和 25 个文献条目。可按标题、标签或页码检索，跳转到论文原文，或在<a href="Pseudo-Proofs/dependencies.html?lang=zh&amp;graph=1">依赖图</a>中追溯所用结果。</p>
+    <nav aria-label="部分结果">
+      <a href="Pseudo-Proofs/dependencies.html?lang=zh#12_graph%2F1_main%3A%3Athm%3A%3Amain">主定理 ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html?lang=zh#12_graph%2F1_main%3A%3Alem%3A%3Aextension">逐层延拓 ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html?lang=zh#11_bounds%2F5_selection%3A%3Athm%3A%3Astrings">字符串规范化 ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html?lang=zh#7_vectors%2F6_affine%3A%3Athm%3A%3Aaffine">仿射点 ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html?lang=zh#11_bounds%2F5_selection%3A%3Athm%3A%3Afaithful">递推式 ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html?lang=zh#13_refinement%2F4_parameter%3A%3Athm%3A%3Arefined">颜色细化 ↗</a>
+    </nav>
+  </div>
+</section>
+<p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Canonical-Labeling/blob/main/Paper/main.tex">LaTeX 源文件</a> · <a href="https://github.com/xuda-ye-math/Graph-Canonical-Labeling/blob/main/Pseudo-Proofs/README.md">按主题查看证明提纲</a></p>
+<section class="status" aria-labelledby="formal">
+  <h2 class="label" id="formal">Lean 形式化验证</h2>
+  <p>计划在后续工作中使用 Lean 4 对主定理进行形式化验证。</p>
+</section>
+<div class="cite-head"><h2 id="cite">引用</h2><a href="citation.bib" download>下载 BibTeX ↓</a></div>
+<pre>@misc{YeGC2026,
+  author = {Ye, Xuda},
+  title  = {Graph Canonical Labeling at Bounded Maximum Degree is {FPT}},
+  year   = {2026},
+  note   = {Manuscript, 31 December 2026},
+  url    = {https://xuda-ye-math.github.io/Graph-Canonical-Labeling/}
+}</pre>
+</main>
+<footer>问题与建议请联系 <a href="mailto:ye481@purdue.edu">ye481@purdue.edu</a> （Xuda Ye）。</footer>
+</body>
+</html>

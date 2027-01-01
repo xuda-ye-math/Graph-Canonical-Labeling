@@ -58,7 +58,7 @@ The stable colors used in $F$ had fixed names. We now create new classes by spli
 \begin{definition}\label{def:threshold}
 Let $B$ be a nonempty graph on $b$ vertices with fixed ordered colors and a marked root $r$. Let $0\Le t\Le b$ be an integer. Begin with the partition by color and root mark. Use the procedure of \citep[Definition~17]{Neuen} with the mark in the initial colors, constant arc color and empty auxiliary set. We specify the operations on partitions.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
-\item Refine each class by the counts of neighbors in all current classes. Repeat this simultaneous round to stability.
+\item Refine all classes simultaneously by neighbor counts into each current class until stable.
 \item At stability split every class of size at most $t$ simultaneously into its singletons. Leave larger classes unchanged. If the partition changes, return to refinement.
 \end{enumerate}
 Stop with success as soon as the partition is discrete. Stop with failure if a stable nondiscrete partition is unchanged by splitting. In particular $t=0$ permits refinement alone. Write $t(B,r)$ for the least successful threshold. It exists since $t=b$ succeeds.
@@ -118,7 +118,7 @@ Even when the last layer consists entirely of singletons there may be more permu
 \end{figure}
 
 \begin{proposition}\label{prop:rootedhistory}
-If $t$ succeeds, the rooted colored graph has a deterministic canonical labeled copy with root zero, a witnessing map and generators of its full rooted color-preserving automorphism group in $(\Qd(b+2))^{O(1)}$ bit operations, with $d=\max\{5,t\}$.
+Fix a successful threshold $t$ and supply the local color ranks in $[b]$. For this $t$ a deterministic algorithm computes a canonical labeled copy with root zero, a witnessing map and generators of the full rooted color-preserving automorphism group in $(\Qd(b+2))^{O(1)}$ bit operations, where $d=\max\{5,t\}$. The caller retains the original color dictionary.
 \end{proposition}
 
 \begin{proof}
@@ -168,7 +168,11 @@ Compute the data of Lemma~\ref{lem:rootbound}. For each component $B$ apply Prop
 
 Isomorphic colored components have equal thresholds, and isomorphic rooted trials give identical rooted copies. Compare the unmarked copies with the root still in position zero, as in Lemma~\ref{lem:roots}. Every color-preserving automorphism of $B$ sends a winning root to a minimizing root which must also win. Therefore the rooted group and the maps between tied trials generate the full color-preserving group on $B$ by the same argument. Assemble the components by Lemma~\ref{lem:disconnected} and recover $G$ by Lemma~\ref{lem:restore}. This includes the specified empty answer.
 
-There are at most $n$ rooted labeling trials with parameter $\max\{5,t_B\}\Le\max\{5,t(G)\}$. The computations of thresholds, color dictionaries and the final group operations add polynomial work. Apply Lemma~\ref{lem:coding} with $t(G)$ in place of $d$ to obtain the asserted bound.
+There are at most $n$ rooted labeling trials with parameter $\max\{5,t_B\}\Le\max\{5,t(G)\}$. The computations of thresholds, color dictionaries and the final group operations add polynomial work. The input and output lengths are polynomial in $n+2$ by the proof of Lemma~\ref{lem:coding}. For $D_*=\max\{5,t(G)\}$ we have
+\begin{equation*}
+       \lceil\log(D_*+2)\rceil^2\Le 9+\lceil\log(t(G)+2)\rceil^2 .
+\end{equation*}
+Absorbing the constant factor gives the stated bound.
 \end{proof}
 
 The two inequalities in \eqref{eq:rootbound} can behave quite differently on regular graphs. In the next family complementation leaves all adjacencies unchanged. A single root suffices to reduce the threshold to two.

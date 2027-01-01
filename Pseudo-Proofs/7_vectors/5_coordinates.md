@@ -25,7 +25,7 @@ $$
       M_i=N_i/N_{i-1},\qquad A_i=\operatorname{span}_E\rho(N_i).
 $$
 
-The input is homogeneous for this series if every $A_i$ has center $E1_V$. A layer is active if the centralizer of $A_{i-1}$ in $A_i$ has dimension greater than one. For each active nonabelian layer use one slot $v$ for **each** simple factor $T_v$ of $M_i$. With $\mu(T)$ the least proper subgroup index, put
+The input is homogeneous for this series if every $A_i$ has center $E1_V$. Since each $A_i$ contains the scalars, this is the dimension-one condition of [split_data](../3_algebra/3_solvable.md#3_algebra/3_solvable::def::split_data), now for an arbitrary group in $\widehat\Gamma_d$. A layer is active if the centralizer of $A_{i-1}$ in $A_i$ has dimension greater than one. For each active nonabelian layer use one slot $v$ for **each** simple factor $T_v$ of $M_i$. With $\mu(T)$ the least proper subgroup index, put
 
 $$
                          \Sigma=\sum_v\log\mu(T_v).

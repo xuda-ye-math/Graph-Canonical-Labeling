@@ -69,6 +69,19 @@ A subgroup has the same upper bound. Traverse the orbit of the subspace or line 
 
 ---
 
+<a id="3_algebra/3_solvable::lem::center_split"></a>`lem::center_split` << [def::linear](#3_algebra/3_solvable::def::linear)
+
+**Lemma (Splitting the center of a restriction algebra).**
+Let a finite group $H$ act absolutely simply on an $m$-dimensional space over a finite field $E$. For a normal subgroup $N$ of $H$, let $A$ be the $E$-span of its matrices and $z=\dim_E Z(A)$. Over a field extension of degree $a\mid z$, the primitive central idempotents of the extended algebra give $z$ summands of dimension $m/z$. The group permutes the summands transitively. Each is absolutely simple for its full stabilizer.
+
+**Proof.**
+
+We use the splitting argument of [YCL_7](../references.md#references::ref::YCL_7). The translates of a simple $N$-submodule span the whole module, so the restriction to $N$ is semisimple and the image algebra $A$ is semisimple. The primitive central idempotents form a single orbit since the sum of the images over any orbit is invariant under $H$. Hence $Z(A)$ is a product of $t$ isomorphic fields of degree $a$, with $ta=z$.
+
+Extend scalars by degree $a$. The center splits into $z$ copies of the new field. Absolute simplicity gives transitivity again and hence equal dimensions. Over an algebraic closure, a proper nonzero subspace of a summand invariant under its stabilizer would have well-defined translates in all other summands. Their direct sum would contradict absolute simplicity. $\blacksquare$
+
+---
+
 <a id="3_algebra/3_solvable::lem::tree"></a>`lem::tree` << [def::split_data](#3_algebra/3_solvable::def::split_data), [1_model/2_machine::def::size](../1_model/2_machine.md#1_model/2_machine::def::size)
 
 **Lemma (A fixed tree of summands).**
@@ -82,9 +95,7 @@ The construction takes deterministic polynomial time.
 
 **Proof.**
 
-At an inhomogeneous action take the first center of dimension $z>1$ in [split_data](#3_algebra/3_solvable::def::split_data). The chief splitting argument of [YCL_7](../references.md#references::ref::YCL_7) applies to the full stabilizer at that genuine split. The algebras are semisimple, since the translates of a simple submodule for a normal subgroup span the whole irreducible module. The center is a product of conjugate fields. Its primitive projections form a single orbit, as the sum over an orbit would otherwise give a proper invariant subspace.
-
-If there are $t$ fields of degree $a$ then $z=ta$. Extend scalars by degree $a$ and take the $z$ split central projections. Absolute simplicity again gives transitivity, so their dimensions are equal. Each summand is absolutely simple under its stabilizer. Otherwise over an algebraic closure transport a proper invariant subspace of one summand to the others. Its stabilizer ensures well-defined translates, whose sum contradicts absolute simplicity.
+At an inhomogeneous node take the first center of dimension $z>1$ in [split_data](#3_algebra/3_solvable::def::split_data). By [center_split](#3_algebra/3_solvable::lem::center_split), the module splits into $z$ absolutely simple modules for the respective stabilizers over an extension of degree $a\mid z$. The splitting itself works for any finite group. We use solvability to bound the primitive images below.
 
 Choose a tree of blocks for this transitive action on the $z$ summands by repeatedly taking maximal proper blocks. These can be found by closing pairs under invariant equivalence and passing to the induced quotient actions as in [YCL_3](../references.md#references::ref::YCL_3). Move a choice to all translates, inserting the corresponding direct sums as intermediate nodes. The induced action of a full node stabilizer on the children is primitive and solvable, hence has order at most $b^4$ by [YCL_4](../references.md#references::ref::YCL_4). At the original summands continue algebra splitting under their full stabilizers, transporting the construction from one representative to its translates.
 

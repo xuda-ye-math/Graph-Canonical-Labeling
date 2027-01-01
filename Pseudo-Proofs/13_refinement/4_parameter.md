@@ -126,7 +126,13 @@ Isomorphic colored components have the same threshold and isomorphic rooted tria
 
 Every automorphism of $B$ preserving the global colors sends a winning root to a minimizing root, which must also win. Thus the root stabilizer together with the maps between tied trials gives $\operatorname{Aut}_{\mathrm{col}}(B)$ by the proof of [connected](../12_graph/1_main.md#12_graph/1_main::lem::connected). The set of minimizing roots is nonempty, so the winning graph is reached by a real labeling. Use [components](../12_graph/1_main.md#12_graph/1_main::lem::components) and [restore](#13_refinement/4_parameter::lem::restore) to assemble the answer for $G$. The empty graph has the specified empty answer.
 
-There are at most $n$ root trials, each using $d=\max\{5,t_B\}\le\max\{5,t(G)\}$. All rank dictionaries and all additional operations on graphs and permutation groups have polynomial bit cost. Apply the machine accounting of [execution](../1_model/2_machine.md#1_model/2_machine::lem::execution) and the numerical estimate of [padding](../1_model/1_target.md#1_model/1_target::lem::padding) with $t(G)$ in place of the degree. This gives the bound including the output. $\blacksquare$
+There are at most $n$ root trials, each using $d=\max\{5,t_B\}\le\max\{5,t(G)\}$. All rank dictionaries and all additional operations on graphs and permutation groups have polynomial bit cost. Use [execution](../1_model/2_machine.md#1_model/2_machine::lem::execution) for the machine cost. The encoding estimates in the proof of [padding](../1_model/1_target.md#1_model/1_target::lem::padding) bound the input and output lengths by a polynomial in $n+2$ independently of the parameter. Put $D_*=\max\{5,t(G)\}$. Since
+
+$$
+            \lceil\log(D_*+2)\rceil^2\le 9+\lceil\log(t(G)+2)\rceil^2,
+$$
+
+the replacement of $D_*$ by $t(G)$ costs only an absolute factor. This estimate requires no bound on $\Delta(G)$ in terms of $t(G)$. $\blacksquare$
 
 ---
 

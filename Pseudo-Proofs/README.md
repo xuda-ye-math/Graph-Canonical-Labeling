@@ -51,7 +51,7 @@ The first result is proved before the second. The second suffices for the [graph
 
 1. **What is fixed.** After fixing part of an image, keep [a subgroup of pairs](2_groups/3_cosets.md#2_groups/3_cosets::lem::pairs). The two coordinates can be correlated. The [restriction procedure](2_groups/1_actions.md#2_groups/1_actions::def::restriction) specifies how the remaining coset changes when the input is moved.
 2. **What is counted.** A [table](4_tables/6_general.md#4_tables/6_general::thm::tables) and an [affine point](7_vectors/6_affine.md#7_vectors/6_affine::thm::affine) take local work polynomial in $Q_d N$ in the graph reduction. Its affine actions have small permutation sources. For arbitrary affine inputs the [full cost](11_bounds/5_selection.md#11_bounds/5_selection::cor::full_actions) is $(Q_dNL)^{O(1)}$ with the [source factor](7_vectors/6_affine.md#7_vectors/6_affine::def::source) $L$. Their numbers of requests are bounded separately by polynomials in the row count or dimension and $d+2$.
-3. **What becomes smaller.** The [first cut](11_bounds/4_cuts.md#11_bounds/4_cuts::lem::cut) keeps block size at most $\sqrt s$. The [second partition](11_bounds/4_cuts.md#11_bounds/4_cuts::lem::second_partition) groups siblings under their parents. A proposed faithful degree $v$ is recursive only when $v^4\le s^3$. Otherwise the direct domain is polynomial in $d+2$.
+3. **What becomes smaller.** The [first cut](11_bounds/4_cuts.md#11_bounds/4_cuts::lem::cut) keeps block size at most $\sqrt s$. The [second partition](11_bounds/4_cuts.md#11_bounds/4_cuts::lem::second_partition) groups siblings under their parents. The two projections share the outer permutation. Choose the action on the new blocks first, while the two sides still act independently. Only this projection can lead to recursion. A proposed faithful degree $v$ is recursive only when $v^4\le s^3$. Otherwise the direct domain is polynomial in $d+2$.
 4. **What gets summed.** For $s>d$ the [recurrence](11_bounds/5_selection.md#11_bounds/5_selection::thm::faithful) has the form
 
    $$
@@ -60,6 +60,8 @@ The first result is proved before the second. The second suffices for the [graph
    $$
 
    The sum of logarithms of the internal degrees on each path is at most $4\log s$. The number of actual visits is polynomial in $s+2$. The factor $Q_d^c$ is charged in the local term once per visit.
+
+The short strings in these steps encode graphs of permutations, row types or tuples of residues. In each case the domain size is polynomial in $d+2$ and $1+\log(s+2)$.
 
 ## A smaller graph parameter
 
@@ -72,6 +74,8 @@ $$
 For the [cycle powers](13_refinement/4_parameter.md#13_refinement/4_parameter::prop::powers) on $4m+1$ vertices, every pair at cyclic distance at most $m$ is joined. Then $\Delta(G)=b(G)=2m$ and $t(G)=2$.
 
 ## Reading order
+
+The [reader](dependencies.html) links each mathematical entry to the corresponding passage in the [paper](../Paper/main.pdf). The page numbers shown in the reader are the printed numbers. The links account for the ten preliminary pages.
 
 Start at [12·1](12_graph/1_main.md) for the theorem and the graph construction. For the full argument the table below is in dependency order. File numbers match the paths. **R** denotes the [bibliography](references.md).
 
@@ -97,7 +101,7 @@ The proof uses [YCL](references.md#the-bounded-degree-isomorphism-paper) for str
 | 2·4 | [2_groups/4_strings](2_groups/4_strings.md) | Apply the small-domain string algorithm and construct compact actions on simple factors. | [`def::string`](2_groups/4_strings.md#2_groups/4_strings::def::string), [`thm::short`](2_groups/4_strings.md#2_groups/4_strings::thm::short), [`lem::graphs`](2_groups/4_strings.md#2_groups/4_strings::lem::graphs), [`lem::compact`](2_groups/4_strings.md#2_groups/4_strings::lem::compact) |
 | 3·1 | [3_algebra/1_tools](3_algebra/1_tools.md) | Compute algebra coordinates, units and idempotents over finite fields. | [`def::algebra`](3_algebra/1_tools.md#3_algebra/1_tools::def::algebra), [`prop::algebras`](3_algebra/1_tools.md#3_algebra/1_tools::prop::algebras), [`lem::generators`](3_algebra/1_tools.md#3_algebra/1_tools::lem::generators), [`lem::fixed_unit`](3_algebra/1_tools.md#3_algebra/1_tools::lem::fixed_unit) |
 | 3·2 | [3_algebra/2_bimodules](3_algebra/2_bimodules.md) | Choose representatives under algebra units and recover the conjugating maps. | [`def::bimodule`](3_algebra/2_bimodules.md#3_algebra/2_bimodules::def::bimodule), [`lem::descent`](3_algebra/2_bimodules.md#3_algebra/2_bimodules::lem::descent), [`thm::units`](3_algebra/2_bimodules.md#3_algebra/2_bimodules::thm::units), [`cor::subspaces`](3_algebra/2_bimodules.md#3_algebra/2_bimodules::cor::subspaces) |
-| 3·3 | [3_algebra/3_solvable](3_algebra/3_solvable.md) | Resolve scalar choices and actions of solvable groups on vectors and subspaces. | [`lem::scalar`](3_algebra/3_solvable.md#3_algebra/3_solvable::lem::scalar), [`lem::affine_solvable`](3_algebra/3_solvable.md#3_algebra/3_solvable::lem::affine_solvable), [`thm::solvable`](3_algebra/3_solvable.md#3_algebra/3_solvable::thm::solvable) |
+| 3·3 | [3_algebra/3_solvable](3_algebra/3_solvable.md) | Split restriction algebras and solve the vector and subspace problems for solvable groups. | [`lem::center_split`](3_algebra/3_solvable.md#3_algebra/3_solvable::lem::center_split), [`lem::scalar`](3_algebra/3_solvable.md#3_algebra/3_solvable::lem::scalar), [`lem::affine_solvable`](3_algebra/3_solvable.md#3_algebra/3_solvable::lem::affine_solvable), [`thm::solvable`](3_algebra/3_solvable.md#3_algebra/3_solvable::thm::solvable) |
 | 3·4 | [3_algebra/4_separation](3_algebra/4_separation.md) | Separate perfect subgroups from the units of a normalized algebra by orbit tests. | [`def::tests`](3_algebra/4_separation.md#3_algebra/4_separation::def::tests), [`lem::perfect_orbit`](3_algebra/4_separation.md#3_algebra/4_separation::lem::perfect_orbit), [`def::lift_law`](3_algebra/4_separation.md#3_algebra/4_separation::def::lift_law), [`prop::separate_units`](3_algebra/4_separation.md#3_algebra/4_separation::prop::separate_units) |
 | 4·1 | [4_tables/1_records](4_tables/1_records.md) | Store a moving row by a named representative and a reverse coset. | [`def::table`](4_tables/1_records.md#4_tables/1_records::def::table), [`lem::encode`](4_tables/1_records.md#4_tables/1_records::lem::encode), [`lem::reset`](4_tables/1_records.md#4_tables/1_records::lem::reset), [`lem::layers`](4_tables/1_records.md#4_tables/1_records::lem::layers) |
 | 4·2 | [4_tables/2_wreath](4_tables/2_wreath.md) | Encode short lists by double cosets and keep the whole row kernel. | [`def::short_request`](4_tables/2_wreath.md#4_tables/2_wreath::def::short_request), [`lem::one`](4_tables/2_wreath.md#4_tables/2_wreath::lem::one), [`lem::short_table`](4_tables/2_wreath.md#4_tables/2_wreath::lem::short_table), [`prop::fixed`](4_tables/2_wreath.md#4_tables/2_wreath::prop::fixed) |
@@ -153,7 +157,7 @@ The proof uses [YCL](references.md#the-bounded-degree-isomorphism-paper) for str
 
 Arrows point from prerequisites to results. The diagram retains the same reachability as the full set of file links. Read it from bottom to top. The [interactive graph](dependencies.html?graph=1) also shows the dependencies of individual statements.
 
-The [reader](dependencies.html) contains 59 numbered modules, 364 mathematical entries and 25 bibliography entries. Press `/` to search by file ID, name or text. Open a statement to inspect its prerequisites or use the [file list](dependencies.html#dependencies). The proof and graph are available offline. The external papers are linked in [references](references.md).
+The [reader](dependencies.html) contains 59 numbered modules, 365 mathematical entries and 25 bibliography entries. Press `/` to search by file ID, name or text. Open a statement to inspect its prerequisites or use the [file list](dependencies.html#dependencies). The proof and graph are available offline. The external papers are linked in [references](references.md).
 
 ```mermaid
 flowchart BT
@@ -187,7 +191,7 @@ flowchart BT
     m6_6["6·6  Small sections"]
     m6_5["6·5  Frame tests"]
     m6_4["6·4  Batch rows"]
-    m6_3["6·3  Central kernels"]
+    m6_3["6·3  Central quotients"]
     m6_2["6·2  Dimensions"]
     m6_1["6·1  Named positions"]
     m5_9["5·9  Small domains"]

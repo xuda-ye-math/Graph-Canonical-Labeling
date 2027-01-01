@@ -9,7 +9,7 @@ imports:
   - 2_layers.md
 ---
 
-# Passing through a central kernel
+# A kernel with a central quotient
 
 Even a normal $p$-group may move lines in characteristic $p$. Upper unitriangular matrices in dimension two move the lines spanned by $(1,b)$ by translating $b$. A passage to the quotient must account for such motion before it discards any labels.
 

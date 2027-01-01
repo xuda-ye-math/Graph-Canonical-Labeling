@@ -84,7 +84,7 @@ The action on children is faithful. Changing any temporary numbering is absorbed
 <a id="13_refinement/3_history::prop::rooted_history"></a>`prop::rooted_history` << [def::threshold](#13_refinement/3_history::def::threshold), [def::history](#13_refinement/3_history::def::history), [1_model/1_target::def::labeling](../1_model/1_target.md#1_model/1_target::def::labeling), [1_model/2_machine::def::size](../1_model/2_machine.md#1_model/2_machine::def::size)
 
 **Proposition (Canonical labeling from a successful history).**
-When the threshold $t$ succeeds, the rooted colored graph has a deterministic canonical labeled copy with root zero, a witnessing labeling and generators of its full root- and color-preserving automorphism group in $(Q_d(b+2))^{O(1)}$ bit operations, where $d=\max\{5,t\}$. Colors are given by their local ranks in $[b]$ in the prescribed order.
+Fix a successful threshold $t$. Supply the local ranks of the colors in $[b]$ in their prescribed order and retain the original dictionary at the caller. For this fixed $t$, a deterministic algorithm returns a canonical labeled copy with root zero, a witnessing labeling and generators of the full root- and color-preserving automorphism group in $(Q_d(b+2))^{O(1)}$ bit operations, where $d=\max\{5,t\}$.
 
 **Proof.**
 

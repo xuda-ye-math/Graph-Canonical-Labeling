@@ -336,12 +336,12 @@ At a terminal enumerate the actual image on the active labels, of order at most 
 
 At a nonterminal node take the batch objects of Proposition~\ref{prop:onebatch} and apply Lemma~\ref{lem:namedtable} with trivial permutation of the batch names. This imposes one common label on all records in the actual group. The unit choices in distinct records are independent because each record already denotes a class under one simultaneous unit for its batch. Obtain a joint transporter $a$ and the whole stabilizer $S$ of the resulting family. The batches cover every support in Lemma~\ref{lem:frameseparation}. Lemma~\ref{lem:frameresidual} gives one residual request on the same space and algebra. Recompute all group descriptions from the fixed ordered domains.
 
-There are at most $(s+1)^{4t}$ ways to add positions to the seed, using padding in an ordered list. Each row has at most $4t$ marks and at most fourteen additional vectors, each with $O(r_0)$ bits. This gives $2^{O(v)}$ batches and source rows in total. Since $u(B)\Le M_0+4te$, the stated local bound follows from the batch, table and residual calculations. Enumeration of spans precedes the row calls. Enumeration of row or block permutations uses their completed records. Neither gives a multiplier on the number of children.
+Padding the seed extensions gives at most $(s+1)^{4t}$ lists. Each row uses at most $4t$ marks and fourteen further vectors of $O(r_0)$ bits each. Thus there are $2^{O(v)}$ batches and source rows. Since $u(B)\Le M_0+4te$, the batch, table and residual costs give the local bound. We enumerate spans before the row calls and permute rows and blocks only on completed records, so neither enumeration multiplies the child count.
 
 Each child for $B$ deletes the entire batch. By \eqref{eq:rowlinear} the child weights per source row sum to at most
 \begin{equation*}
                     2^{2b(B)}m 2^{c_0+\sum_{i\in I\setminus B}c_i}
                              \Le\Psi ,
 \end{equation*}
-using $2b(B)\Le\sum_{i\in B}c_i$ in \eqref{eq:linearweight}. Each individual dimension is at most $m$. Thus all children of one node have total weight at most $2^{O(v)}\Psi$. Every edge removes mass at least $M_0/2$, so the depth is at most $2A/M_0$. Summing over the levels proves \eqref{eq:treeweight}. With the outside calls supplied this depth also gives termination. Recovering the transporters in reverse order gives the asserted reduction.
+since $2b(B)\Le\sum_{i\in B}c_i$ in \eqref{eq:linearweight}. Each child has dimension at most $m$, and their total weight is at most $2^{O(v)}\Psi$. Each step removes mass at least $M_0/2$, giving depth at most $2A/M_0$. This proves termination with the outside calls supplied. Summing by levels gives \eqref{eq:treeweight}. Recover all transporters in reverse order.
 \end{proof}
