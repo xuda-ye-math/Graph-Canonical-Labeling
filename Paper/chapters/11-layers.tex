@@ -1,0 +1,439 @@
+\chapter{Choosing through the radical layers}\label{ch:layers}
+
+We return to the vector problem of Definition~\ref{def:units}. For a normalized group we shall either certify fullness or find a strict restriction. The main step is to put an algebra structure on a smaller space containing the current vector. Its identity must be chosen independently of the vector. We choose the vector first modulo the radical, then modulo successive powers. At each layer the component calculation of Theorem~\ref{thm:component} can restrict one side while leaving every label possible. We show how to use such information even when the two sides have become linked.
+
+\section{Independent projections}
+
+Fix a nonzero vector $x$ on an $m$-dimensional space $V$ with a nontrivial normalized group $H$. Throughout the restriction calculation we change $x$ only by units of the original $A,B$. Fixed data must agree on equivalent inputs. Each label relating two original inputs must still give a transition between the current vectors in the current systems. This includes two copies of the same input. The particular unit witnesses can change. By this requirement a strict restriction on the current data gives \eqref{eq:unitrestriction} on the input.
+
+Partition the normalized factors and fixed letters into two parts and write $H=X\times Y$. On the original space take the two groups
+\begin{align*}
+    \cP&=\{(\sigma,P):\sigma\in X,\ P=\rho(\sigma)a,\ a\in A^\times\},\\
+    \cQ&=\{(\tau,Q):\tau\in Y,\ Q=\rho(\tau)b,\ b\in B^\times\}.
+\end{align*}
+Discrepancies in products of lifts are scalars and are absorbed by the units. Moreover lifts on distinct factors commute. Their commutator is scalar, hence multiplicative in either variable and independent of lift scalars. Perfection of the factors makes this character trivial. Thus $P,Q$ commute, and the two groups give exactly the transitions $x'=xPQ$ with label $(\sigma,\tau)$. The following unital algebras commute.
+\begin{equation*}
+              D_0=\langle A,\rho(X)\rangle_F,\qquad
+              E_0=\langle B,\rho(Y)\rangle_F.
+\end{equation*}
+Lifts of generators suffice to construct them.
+
+\begin{definition}\label{def:stage}
+At stage $i$ we have fixed unital algebras $D_i\Le D_0$, $E_i\Le E_0$ and fixed spaces
+\begin{equation*}
+                          U_i=xE_i,\qquad V_i=xD_i.
+\end{equation*}
+Let $\cP_i$ stabilize $U_i$ in $\cP$ and $\cQ_i$ stabilize $V_i$ in $\cQ$. Require full projections onto $X,Y$ respectively, with matrices in $D_i^\times,E_i^\times$, and
+\begin{equation*}
+  A_i=\{a\in A:U_i a\subseteq U_i\}\Le D_i,\qquad
+  B_i=\{b\in B:V_i b\subseteq V_i\}\Le E_i .
+\end{equation*}
+Every label relating the original inputs must still relate the current vectors via $\cP_i,\cQ_i$.
+\end{definition}
+
+The kernel matrices of each stabilizer are exactly the units of the corresponding preserving algebra. An invertible matrix preserving a space into itself preserves it onto itself. Its inverse remains in the same algebra. A matrix $P$ in $\cP_i$ normalizes $A$ and preserves $U_i$, so it normalizes $A_i$, including its singular elements. The other side is identical. Lifts on generators can be chosen afresh in fixed coordinates by the subspace calculations of Corollary~\ref{cor:subspaces}. In calculations with the matrices we suppress the tags when clear.
+
+\begin{lemma}\label{lem:cyclictest}
+Suppose $D'\Le D_0$ is fixed and unital, and every original label $(\sigma,\tau)$ between two inputs still admits a transition $x'=xPQ$ with $P\in(D')^\times$ and $(\tau,Q)\in\cQ$. One can test locally whether every $\tau\in Y$ has a lift $Q$ preserving $xD'$. On failure a single exact request on the letters of $Y$ in dimension $m$ gives a strict restriction on the original problem. On success the $B^\times$-class of $xD'$ agrees across equivalent inputs. The analogous statements hold with $E'\Le E_0$, $X$ and $A$.
+\end{lemma}
+
+\begin{proof}
+Since $D'$ commutes with $B$ and the lifts of $Y$, the new space is $(xD')Q$. Test the generators of $Y$ for preservation modulo $B^\times$ by Corollary~\ref{cor:subspaces}. The successful labels form a subgroup. For a specified $\tau$ the condition is equivalent by Lemma~\ref{lem:unitlift} to
+\begin{equation*}
+                 x\rho(\tau)bd=x\qquad
+                 \text{for some }b\in B^\times,\ d\in(D')^\times .
+\end{equation*}
+Thus failure means the vector problem on $Y$ with coefficients $B,D'$ is nonfull. The whole transporter to its canonical unit class is a proper coset. Its preimage under $X\times Y\to Y$ is covariant on the input since $P$ is absorbed in $(D')^\times$. Only the aggregate failure determines this branch. On success every label preserves the class, which therefore agrees between equivalent inputs. The proof with the factors interchanged uses the other commutation relation.
+\end{proof}
+
+\begin{lemma}\label{lem:initialstage}
+We can certify fullness, return a strict restriction using one exact request on at most $2s/3$ letters in dimension $m$, or establish a stage with
+\begin{equation}\label{eq:firststage}
+            s/3\Le|\Omega_X|,|\Omega_Y|\Le 2s/3,\qquad
+                         \dim_F(U_0\cap V_0)<m,
+\end{equation}
+where $\Omega_X,\Omega_Y$ are the two parts of the letter set. Success and initialization require only local work.
+\end{lemma}
+
+\begin{proof}
+If all generator lifts are scalar, the class is full. Otherwise choose a normalized factor $G_*$ with a nonscalar lift by evaluating words for factor generators. Use the split of \citep[Proposition~14.23]{YCL}. Outside $G_*$ accumulate factors and fixed singletons until $X'$ has at least $s/3$ letters. Each contribution is at most $s/12$, so the total is at most $5s/12$. Try first $X=X'\times G_*$ and then $X=X'$, with complementary $Y$ each time. Both partitions meet the size bounds.
+
+In a transition $x'=xPQ$ the spaces $xE_0,xD_0$ move by the same invertible $PQ$, since the two sides normalize both algebras. The intersection dimension is invariant. If the first split gives full intersection then $xE_0=xD_0=V$. Evaluation at $x$ on $D_0$ is injective, since $xd=0$ implies $(xE_0)d=0$. If the smaller first side still generated all of $V$ at $x$, its algebra would equal the larger $D_0$ by injectivity. The lifts of $G_*$ centralize the smaller algebra and belong to the larger one. Thus they would commute with one another. The projective image of a perfect group would be abelian and hence trivial, contradicting the choice of $G_*$. Take the first partition with proper intersection.
+
+Apply Lemma~\ref{lem:cyclictest} to $D_0$ on $Y$ and to $E_0$ on $X$, stopping on the first failure. On success canonize $xE_0$ by $A^\times$ and $xD_0$ by $B^\times$, applying the units to $x$. The first change preserves $xD_0$ and the second preserves $xE_0$, so the two resulting spaces are fixed. Conjugation by the changes preserves full projection over the same labels. For transitions after the changes,
+\begin{equation*}
+                         x'E_0=U_0P,\qquad x'D_0=V_0 Q .
+\end{equation*}
+Thus the matrices belong to the stabilizers. The algebra inclusions follow from the definitions of $D_0,E_0$.
+\end{proof}
+
+\section{A common algebra with a fixed identity}
+
+The intersection in \eqref{eq:firststage} is cyclic under each of the preserving algebras $D_*$ and $E_*$ defined below. Using $x$ itself as the identity would make the multiplication depend on the input. We construct an isomorphism from fixed data to avoid this dependence.
+
+\begin{lemma}\label{lem:commonalgebra}
+At a stage put $M_{\rm vec}=U_i\cap V_i$ and
+\begin{equation*}
+ D_*=\{d\in D_i:U_i d\subseteq U_i\},\qquad
+ E_*=\{e\in E_i:V_i e\subseteq V_i\}.
+\end{equation*}
+There is a computable fixed algebra structure $M$ on $M_{\rm vec}$ in which $x$ is a unit. The right and left multiplications come from two surjective homomorphisms
+\begin{equation*}
+                 \pi_D:D_*\to M,\qquad \pi_E:E_*\to M^{\mathrm{op}}.
+\end{equation*}
+A stage transition becomes $x'=qxp$ with $p=\pi_D(P)$ and $q=\pi_E(Q)$ viewed in $M$. At a fixed label the choices are independent. Their kernel images are the full unit groups of $A'=\pi_D(A_i)$ and $B'=\pi_E(B_i)$, viewed as subalgebras of $M$. Each side normalizes its kernel algebra and its unit corrections lift to stage units.
+\end{lemma}
+
+\begin{proof}
+Set $R=D_*|_{U_i}$. For $d\in D_i$, $xd\in U_i$ is equivalent to $U_i d\subseteq U_i$, since $U_i=xE_i$ and the algebras commute. Also $xd=0$ implies $U_i d=0$. The map $r\mapsto xr$ therefore identifies the regular right $R$-module with $M_{\rm vec}$. From $R,U_i,V_i$ alone compute a fixed such isomorphism $\phi$ by the module algorithms in Chapter~\ref{ch:algebras}. Relative to the first it has the form $\phi(r)=xtr$ for $t\in R^\times$, since a right regular automorphism is left multiplication by a unit.
+
+Transport multiplication by $\phi$. Its identity $z=\phi(1)$ is fixed and $x$ corresponds to $t^{-1}$. Lift $t$ to a unit of $D_*$ by Lemma~\ref{lem:unitlift}. Then $zD_i=V_i$ and $zE_i=U_i$, since the lift preserves $U_i$ and commutes with $E_i$. Restriction to $U_i$ followed by $\phi$ gives $\pi_D$.
+
+Every $e\in E_*$ acts on $M_{\rm vec}$, commuting with regular right multiplication. It acts by left multiplication by its value $ze$ at the identity. This gives $\pi_E$ with opposite multiplication. It is onto since $zE_i=U_i$, and $ze\in V_i$ is equivalent to $V_i e\subseteq V_i$ by $zD_i=V_i$.
+
+The stage stabilizer matrices lie in $D_*^\times,E_*^\times$ respectively. Conjugate before projection and lift units through each surjection onto its image to obtain the kernel assertions. The stage choices are independent at a given pair $(\sigma,\tau)$. With the labels retained, the product on their displayed matrices is
+\begin{equation}\label{eq:stageproduct}
+                         (p,q)(p',q')=(pp',q'q).
+\end{equation}
+The construction does not require the tagged matrices to span $M$.
+\end{proof}
+
+\section{Restoring independence after a restriction}
+
+While lifting through a quotient we shall impose temporary restrictions that can link the two sides. A proper subalgebra containing all surviving right matrices allows us to recover independent sides on a smaller common space. In the following lemma the original stage groups remain available.
+
+\begin{lemma}\label{lem:stagecut}
+Suppose the two parts have the sizes in \eqref{eq:firststage}. Let all current changes be by units of the stage kernels. Suppose every original transition label still admits a stage transition $x'=qxp$ with
+\begin{equation*}
+                       p\in L^\times,\qquad F1\subseteq L<M,
+\end{equation*}
+for a fixed proper unital subalgebra $L$. Then we can give a strict restriction using one exact request on at most $2s/3$ letters in dimension $m$, or establish a new stage with common dimension $\dim_F L$. The same holds for a condition on $q$. The remaining work is local.
+\end{lemma}
+
+\begin{proof}
+Take $D'=\pi_D^{-1}(L)$ in $D_*$. In the original space $V'=xD'=xL$. A retained $P$ is a unit in $D'$ since $\pi_D(P^{\pm1})=p^{\pm1}$. Apply Lemma~\ref{lem:cyclictest} on $Y$ with $B,D'$. On failure use its restriction. On success take $b\in B^\times$ carrying $V'$ to a fixed representative $\widetilde V$. As $V'D_i=V_i$,
+\begin{equation*}
+                         \widetilde V D_i=V_i b .
+\end{equation*}
+
+Using only these fixed spaces solve for $b_0\in B^\times$ with $(\widetilde V D_i)b_0=V_i$. Existence follows from $b^{-1}$. Corollary~\ref{cor:subspaces} supplies a witness. To make the choice explicit take the representative of Lemma~\ref{lem:unitcoset} in the solution coset $B_{\rm fix}^\times b_0$, where
+\begin{equation*}
+               B_{\rm fix}=\{a\in B:(\widetilde V D_i)a\subseteq\widetilde V D_i\}.
+\end{equation*}
+Apply the combined correction $bb_0$ to $x$. It belongs to the kernel of $\cQ_i$ and hence preserves $U_i$ as well. The right matrix $p$ in a retained transition is unchanged. Now $V'=\widetilde V b_0$ is fixed. When $V'$ is already known to be fixed, the correction can be omitted.
+
+In $M$ compute a fixed regular right module isomorphism $L\to V'=xL$. Its value $z'$ at $1$ equals $x\ell$ for a unit $\ell\in L^\times$. Hence the following algebras are fixed,
+\begin{equation*}
+             K=z'L(z')^{-1}=xLx^{-1},\qquad
+             E'=\pi_E^{-1}(K^{\mathrm{op}}).
+\end{equation*}
+We have $xE'=Kx=xL=V'$. For a retained transition, $x'L=xL$ and $p\in L^\times$ imply $q xL=xL$, so $q\in K^\times$. Thus $Q\in(E')^\times$. Apply Lemma~\ref{lem:cyclictest} on $X$ with $A,E'$ and return its restriction on failure.
+
+On success put $D_{i+1}=D'$, $E_{i+1}=E'$ and $U_{i+1}=V_{i+1}=V'$. Both stabilizers project fully by the tests, the first remaining full after the pure $B$-change by conjugation. We have
+\begin{equation*}
+                         V'E_i=U_i,\qquad V'D_i=V_i .
+\end{equation*}
+A right matrix preserving $V'$ therefore preserves $U_i$ by commutation with $E_i$, and a left matrix preserves $V_i$. This includes singular preserving elements of $A,B$. For $d\in D_*$, preservation into $V'$ is $L\pi_D(d)\subseteq L$, equivalent to $\pi_D(d)\in L$ since $1\in L$. For $e\in E_*$ it is $\pi_E(e)K\subseteq K$ in ordinary multiplication, equivalent to $\pi_E(e)\in K$. Thus the smaller algebras contain the new stabilizing matrices and the full kernel algebras.
+
+All retained labels still have transitions by their $p,q$ conditions. We may now allow the two stabilizers independently. Since $x$ is a unit, the common space $xL$ has dimension $\dim_F L<\dim_F M$. For a condition on $q$ use the opposite algebra and interchange the original sides and tests.
+\end{proof}
+
+\begin{lemma}\label{lem:idealcut}
+Let $J=\rad M$, $W=M/J$. For unital $D\Le W$ with $N_0=\rad D\ne0$ put
+\begin{equation*}
+                  L=\{z\in M:(W N_0)\bar z\subseteq W N_0\}.
+\end{equation*}
+Bars denote residues. The proper unital $L$ contains $J$. Units of $M$ whose residues normalize $D$ lie in $L^\times$.
+\end{lemma}
+
+\begin{proof}
+Use the ideal argument of \citep[Lemma~16.5]{YCL}. If $I=W N_0$ were two-sided, semisimplicity of $W$ would give it a central identity $e$. Then $eN_0=N_0$, so $I N_0$ would be a left ideal containing $N_0$ and hence $I$. The converse inclusion follows from $N_0\subseteq I$ and the left ideal property. Iterating $I N_0=I$ contradicts nilpotence and $I\ne0$. Thus some right multiplication fails to preserve $I$. This proves properness, and the other algebra assertions follow directly. A normalizing residue $t$ satisfies $I t=W t(t^{-1}N_0 t)=I$, as does its inverse.
+\end{proof}
+
+\section{Choosing the first residue}
+
+We first put the semisimple quotient $W$ itself in the role of the component space. Subgroups of the original tagged systems may depend on both label coordinates. Within a fixed label fiber the two choices will still be allowed independently.
+
+\begin{proposition}\label{prop:firstresidue}
+At a stage with $\dim_F M<m$ and the part sizes of \eqref{eq:firststage}, one can give a strict restriction, pass to a strictly smaller stage or choose a common value of $x\bmod J$ by stage units with a stabilizing stage lift over every label. In the last case every original transition label is retained. Only a strict restriction may use requests, within Definition~\ref{def:probes}. If $J=0$, the last outcome certifies fullness.
+\end{proposition}
+
+\begin{proof}
+At a label in $H=X\times Y$ use all possible $\bar p$ on the right and $\bar q^{-1}$ on the left. By \eqref{eq:stageproduct} both tagged systems are groups with ordinary multiplication. The coefficient algebras start at $\overline{A'},\overline{B'}$. Their full unit groups are the kernels by Lemma~\ref{lem:unitlift}, and the lifts normalize them. For applications of Theorem~\ref{thm:component} use the three parts of Proposition~\ref{prop:normalization}, independently of the partition into $X,Y$.
+
+At each iteration test both current coefficient algebras for semisimplicity. If one fails, apply Lemma~\ref{lem:idealcut} to that fixed algebra. Every retained transition has the corresponding $p$ or $q$ in $L^\times$ since the test applies also to the inverse. Apply Lemma~\ref{lem:stagecut} in the original stage. Otherwise use Theorem~\ref{thm:component} with input $\bar x$ and space all of $W$. Its dimension $\mu=\dim_F W\Le\dim_F M<m$ justifies even the single smaller restriction request. For a row orbit of size $t\Ge2$ take $b=t$ in Definition~\ref{def:probes}. The other bounds follow directly.
+
+A strict label restriction applies to the input by retention of all original labels. For a side restriction use Lemma~\ref{lem:change}. Lift the identity-label correction through the original residue kernel and the stage kernel, with inversion on the left since the lift there is $\bar q^{-1}$. This changes the current vector by original stage units. Restrict the indicated system to the returned subgroup. For each returned generator matrix $T$ with new kernel algebra $A_1$ first take the fixed representative of $A_1^\times T$ from $A_1,A_1T$ by Lemma~\ref{lem:unitcoset}. Do the same on the left. This makes subsequent generator data independent of a particular witness. The systems remain independent over a fixed label and are contained in the initial ones. The covariance \eqref{eq:side} retains every original label. Such a step strictly lowers the sum of the coefficient dimensions.
+
+For a full component each label admits a pair of current lifts jointly preserving $\bar x$ after kernel corrections. Both belong to the initial systems. Thus the original pure class of $\bar x$ is fixed by all labels and agrees across equivalent inputs by retention. Canonize this class under the original images of $A',B'$ by Lemma~\ref{lem:pure}, lift the witnesses and apply them on the original space. Conjugating the transitions preserves every label. Discard the temporary subgroups. When $J=0$ each label preserves the vector itself with these lifts, giving fullness of the original class. Strict dimension drops and the component bound give local work on success.
+\end{proof}
+
+\section{Aligning a higher residue}
+
+Fixing a residue links the right and left corrections. Aligning the residue with the identity expresses this link as a congruence between coefficients. Continue at a stage with $\dim_F M<m$ and the part sizes of \eqref{eq:firststage}.
+
+Let $r\Ge1$. Suppose the current $x\bmod J^r$ is common across equivalent inputs, obtained by stage units and admitting a stabilizing stage lift at every label. All original transition labels remain. A fixed linear section gives a lift $c\in M$, a unit by its invertible first residue. Use the coordinates
+\begin{equation*}
+                 u=c^{-1}x,\qquad q_c=c^{-1}qc,\qquad B_c=c^{-1}B'c .
+\end{equation*}
+Then $u\equiv1\bmod J^r$. Write $\Gamma$ for the group of tagged stage lifts with $q_c p\equiv1\bmod J^r$ acting by $u\mapsto q_c u p$ with the order of \eqref{eq:stageproduct}. Set
+\begin{equation}\label{eq:joint}
+      \cR=\{(a,b)\in A'\times B_c:a-b\in J^r\},\qquad
+      C=\{\bar a:(a,b)\in\cR\}\Le W .
+\end{equation}
+The algebra $\cR$ uses ordinary multiplication in both coordinates. We give the lift construction in these coordinates, following \citep[Lemmas~16.2 and~16.3]{YCL}.
+
+\begin{lemma}\label{lem:aligned}
+The group $\Gamma$ projects onto $H$ and contains every current stage transition between aligned values. Its kernel matrices are $(a,b^{-1})$ for $(a,b)\in\cR^\times$. All first kernel residues in $C^\times$ occur. Lifts on permutation generators and the unit witnesses take polynomial time. Every $\bar p$ from $\Gamma$ normalizes $C$.
+\end{lemma}
+
+\begin{proof}
+The congruence defines the stabilizer of $1$ in the quotient. The projection is full by hypothesis and both aligned endpoints are one there. The independent stage kernels and the congruence give exactly the stated pairs. Lemma~\ref{lem:unitlift} applied to the joint algebra in \eqref{eq:joint} gives every unit of $C$.
+
+For any label take independent lifts $p_*,q_{c,*}$. For a preceding stage kernel pair $(a,b^{-1})$ solve
+\begin{equation*}
+                 b^{-1}a\equiv q_{c,*}^{-1}p_*^{-1}\pmod {J^r},
+                 \qquad a\in(A')^\times,\quad b\in B_c^\times .
+\end{equation*}
+At this point the two units need not agree modulo $J^r$. Apply Lemma~\ref{lem:pure} at the vector $1$ in the quotient using the coefficient images for independent left and right multiplication. Lift the two units independently to the original stage. All solutions in a given label fiber differ by a kernel element of $\Gamma$.
+
+Conjugation by a member of $\Gamma$ acts on the algebra of matching pairs by
+\begin{equation*}
+                    (a,b)\longmapsto(p^{-1}ap,q_c b q_c^{-1}).
+\end{equation*}
+This preserves both algebras and, by $q_c\equiv p^{-1}\bmod J^r$, the congruence. Thus it normalizes $C$ in $W$.
+\end{proof}
+
+\section{Two embeddings of the residue algebra}
+
+The layer $J^r/J^{r+1}$ alone loses the identity. We retain it together with both coefficient actions, then factor out changes attainable by corrections of first residue one. Write
+\begin{equation*}
+         R_0=M/J^{r+1},\qquad I=J^r/J^{r+1},\qquad J_*=J/J^{r+1}.
+\end{equation*}
+Let $N_r$ be the preimage in $R_0$ of the intersection of the images of $A',B_c$ in $R_0/I$. Let $A_N,B_N$ be their respective images in $R_0$ intersected with $N_r$. Put
+\begin{equation*}
+               K_r=(A_N\cap J_*)+(B_N\cap J_*),\qquad Z_r=N_r/K_r .
+\end{equation*}
+Write $[z]_r$ for the image of $z$ in this quotient, also using a lift to $M$ as the argument.
+
+\begin{lemma}\label{lem:twoembeddings}
+The algebra $Z_r$ has two unital embeddings $j_L,j_R$ of $C$, induced by $B_N,A_N$ respectively, with a common left inverse $\pi:Z_r\to C$. We have
+\begin{equation}\label{eq:layerdim}
+           \dim_F C\Le\dim_F Z_r\Le\dim_F C+\dim_F I\Le\dim_F M.
+\end{equation}
+There is a genuine linear right action $T_g$ of $\Gamma$ with
+\begin{equation}\label{eq:layeraction}
+ \begin{aligned}
+       {}[z]_r T_g&=[q_c z p]_r,\qquad \alpha_g(a)=\bar p^{-1}a\bar p,\\
+       \pi(v T_g)&=\alpha_g(\pi(v)),\\
+       \bigl(j_L(b)vj_R(a)\bigr)T_g
+          &=j_L(\alpha_g(b))(v T_g)j_R(\alpha_g(a)),
+ \end{aligned}
+\end{equation}
+for $v\in Z_r$ and $a,b\in C$. A kernel element of first residue $a$ acts by $v\mapsto j_L(a^{-1})v j_R(a)$.
+\end{lemma}
+
+\begin{proof}
+We have $N_r=A_N+I=B_N+I$. Since $I J_*=J_* I=0$, both summands in $K_r$ are two-sided ideals in $N_r$. Multiplying an element of $A_N\cap J_*$ on either side by $n=a+z$ with $a\in A_N$, $z\in I$ uses only the $a$ term.
+
+The first residue of $N_r$ is exactly $C$. Lifts of a common element in $R_0/I$ to both coefficients agree modulo $J^r$, and each such pair gives an element of the intersection. Both $A_N,B_N$ map onto $C$ and their zero-residue elements vanish in $Z_r$. Thus their images give the embeddings and the kernel of the reduction $\pi$ is the image of $I$. This proves \eqref{eq:layerdim} since $C\Le W$ and $I$ is a quotient of a subspace of $J$.
+
+Modulo $I$ the map $z\mapsto q_c z p$ is conjugation by $p$. It preserves the intersection of the coefficient images by Lemma~\ref{lem:aligned}. On $A_N\cap J_*$ one may replace $q_c$ by $p^{-1}$ because their difference lies in $I$. On $B_N\cap J_*$ one may replace $p$ by $q_c^{-1}$. Both ideals are preserved, with equality by the inverse maps. The product law gives a genuine action. For lifts of the coefficients we have
+\begin{equation*}
+                  q_c b z a p=(q_c b q_c^{-1})(q_c z p)(p^{-1}a p).
+\end{equation*}
+Here the outer factors reduce through their own embeddings with the same $\alpha_g$. This proves \eqref{eq:layeraction}. A kernel pair has coefficients in $A_N,B_N$ with matching first residues, giving the kernel formula. The two embeddings can differ and $[1]_r T_g$ can move.
+\end{proof}
+
+\begin{lemma}\label{lem:layercorrection}
+For $u,u'\equiv1\bmod J^r$ and $g\in\Gamma$, the equality $[u]_r T_g=[u']_r$ holds precisely when one can append to $g$ a kernel element of first residue one so that the corrected matrices satisfy $q_c u p\equiv u'\bmod J^{r+1}$. The correction can be found in polynomial time.
+\end{lemma}
+
+\begin{proof}
+In $R_0$ put $\delta=q_c u p-1\in I$. Under the equality in $Z_r$ solve linear equations for
+\begin{equation*}
+            \eta=u'-q_c u p=a_0-b_0\in I\cap K_r,\qquad
+              a_0\in A_N\cap J_*,\quad b_0\in B_N\cap J_*.
+\end{equation*}
+The terms $a_0,b_0$ need not individually belong to $I$. The annihilations $I J_*=J_* I=0$ give
+\begin{equation*}
+           (1+\delta)(1+a_0)=1+\delta+a_0=(1+b_0)(1+\delta+\eta).
+\end{equation*}
+Lift $a_0,b_0$ to $A',B_c$. They have zero first residue and agree modulo $J^r$, so their sums with $1$ lift as a pair in $\cR^\times$ of first residue one. The appended kernel member multiplies the value on the left by $(1+b_0)^{-1}$ and on the right by $1+a_0$, giving $u'$ in $R_0$. Conversely the kernel formula of Lemma~\ref{lem:twoembeddings} makes every such correction trivial on $Z_r$.
+\end{proof}
+
+\section{Realizing the layer by matrices}
+
+The component calculation allows independent choices of matrices on the two sides. We must be able to recover a single common residue from such a choice. Maintain a fixed subgroup $\Gamma_0\Le\Gamma$ projecting onto $H$, with lifts specified on generators. It must retain all original labels between equivalent current inputs. Its kernel consists of exactly the kernel elements of $\Gamma$ of first residue in $C_0^\times$, for a fixed unital $C_0\Le C$ normalized by the $\bar p$ of $\Gamma_0$. Start with $\Gamma,C$. Every such subgroup contains all corrections of Lemma~\ref{lem:layercorrection}.
+
+\begin{lemma}\label{lem:faithful}
+Suppose $C,C_0$ are semisimple. In a common matrix algebra one can construct a faithful algebra representation $a\mapsto R_a$ of $C$, a linear injection $\lambda$ of $Z_r$ and a representation $S_g$ of $\Gamma$ satisfying
+\begin{equation}\label{eq:faithful}
+ \begin{aligned}
+      R_b\lambda(v)R_a&=\lambda(j_L(b)vj_R(a)),\\
+      S_g^{-1}\lambda(v)S_g&=\lambda(vT_g),\qquad
+      S_g^{-1}R_aS_g=R_{\alpha_g(a)} .
+ \end{aligned}
+\end{equation}
+A kernel element with first residue $a$ maps to $R_a$. Use $\lambda(Z_r)$ as component space. Both tagged systems are the image of $\Gamma_0$ by $g\mapsto(h,S_g)$ with its label $h$. For aligned endpoints $u,u'$ the component admits a transition by independent choices from $\lambda([u]_r)$ to $\lambda([u']_r)$ exactly for the labels giving a transition in $\Gamma_0$ modulo $J^{r+1}$.
+\end{lemma}
+
+\begin{proof}
+Use the balanced tensor product of \citep[Lemma~16.6]{YCL}. Take $P_0=W$ as a right $C$-module and $Q_0=W\otimes_C Z_r$ with balancing through $j_L$. Use right multiplication $R_a$ on both summands of $P_0\oplus Q_0$, through $j_R$ on $Z_r$. It is faithful on $P_0$. Let $\lambda(v)$ take $l\in P_0$ to $l\otimes v$ and vanish on $Q_0$. The inclusion $C\hookrightarrow W$ splits as right $C$-modules by semisimplicity. Tensoring a retraction sends $1\otimes v$ back to $v$, proving injectivity. The first identity is balancing,
+\begin{equation*}
+                         lb\otimes v j_R(a)=l\otimes j_L(b)vj_R(a).
+\end{equation*}
+Define $S_g$ on the two summands by
+\begin{equation*}
+            l\longmapsto l\bar p,\qquad
+            l\otimes v\longmapsto l\bar p\otimes(vT_g).
+\end{equation*}
+Since $(lb)\bar p=(l\bar p)\alpha_g(b)$, equation \eqref{eq:layeraction} makes this well defined. The pair law and the action $T$ give a representation. Applying the inverse on $P_0$, then $\lambda(v)$ and then the forward action on $Q_0$ gives the second identity of \eqref{eq:faithful}. Its last identity follows from the right coefficient rule. For a kernel element,
+\begin{equation*}
+                   la\otimes j_L(a^{-1})v j_R(a)=l\otimes v j_R(a).
+\end{equation*}
+
+Thus for a lift $g\in\Gamma_0$ over $h$ the matrices in that fiber are exactly $R_a S_g$ with $a\in C_0^\times$. The summand $P_0$ distinguishes first residues even when the action on $Z_r$ has a kernel. Use the full endomorphism algebra as ambient algebra with both coefficients $R(C_0)$. The stability conditions follow from \eqref{eq:faithful}. The component dimension $\dim_F Z_r$ is at least $\dim_F C_0$ by \eqref{eq:layerdim}. All tensor spaces, quotient coordinates and matrices can be computed in polynomial dimensions by linear algebra.
+
+For $a,b\in C_0^\times$ the independent choice equation is
+\begin{equation*}
+              (R_b S_g)^{-1}\lambda([u]_r) R_a S_g=\lambda([u']_r).
+\end{equation*}
+Use \eqref{eq:faithful} and injectivity, then apply $\pi$. Both endpoints reduce to one, so
+\begin{equation*}
+                        \bar p^{-1} b^{-1}a\bar p=1 .
+\end{equation*}
+Hence $a=b$. Realize the common residue by a joint kernel lift through $\cR^\times$ using Lemma~\ref{lem:aligned}. It belongs to $\Gamma_0$. Precede $g$ by this lift and then use Lemma~\ref{lem:layercorrection} inside $\Gamma_0$ to obtain the required congruence. Conversely an actual transition in $\Gamma_0$ gives the independent equation with a common matrix. No equality of the original two coefficient lifts is required.
+\end{proof}
+
+\begin{proposition}\label{prop:advancelayer}
+In local work, with requests as in Definition~\ref{def:probes} only on return of a strict restriction, we can give such a restriction, pass to a strictly smaller stage, or obtain the alignment hypotheses at $r+1$. These choices are invariant on equivalent inputs and all original transition labels survive the changes of vector.
+\end{proposition}
+
+\begin{proof}
+If $C_0$ has nonzero radical, apply Lemma~\ref{lem:idealcut} inside $W$. Every retained $p$ lies in $L^\times$. Moreover $xL=cL$ since $u\equiv1\bmod J^r$ and $J\subseteq L$. Use Lemma~\ref{lem:stagecut}. This includes a failure of semisimplicity for $C$ at the start.
+
+Otherwise $C,C_0$ are semisimple. Apply Theorem~\ref{thm:component} with the two identical systems of Lemma~\ref{lem:faithful} and input $t=\lambda([u]_r)$. Every actual transition belongs to this component with the same label. A strict label restriction applies directly. By \eqref{eq:layerdim} the dimension $\mu=\dim_F Z_r\Le\dim_F M<m$ meets even the strict decrease requirement.
+
+Suppose the answer on either side is a coset $Y(t)=y_t\Pi'$ with identity-label matrix $y_t=R_a$. Take a joint kernel lift $g_t$ of first residue $a$ by Lemma~\ref{lem:aligned}. It belongs to $\Gamma_0$. Apply it on both sides, changing $u$ to $q_{c,t}u p_t$ with the corresponding pure changes on the original space. The new component vector is $\lambda([u]_r T_{g_t})$. This simultaneous update can differ from changing just one side of $t$ by $R_a$.
+
+For an actual transition $g$ to the other input the new transition is $g_t^{-1}g g_{t'}$. Its matrix is the same in both component systems. Including the tags, \eqref{eq:side} gives
+\begin{equation*}
+                       y_t^{-1}(h,S_g)y_{t'}\in\Pi'.
+\end{equation*}
+Write $A_1$ for the kernel algebra returned on the selected side and keep
+\begin{equation*}
+       \Gamma_1=\{g\in\Gamma_0:(h,S_g)\in\Pi'\},\qquad
+       C_1=\{a\in C_0:R_a\in A_1\}.
+\end{equation*}
+
+This preimage projects onto $H$ since $\Pi'$ lies inside the tagged image and projects onto $H$. Its kernel consists precisely of the kernel members of $\Gamma$ with first residue in $C_1^\times$. In particular it contains every first-residue-one correction. Faithfulness and the last conjugation equation in \eqref{eq:faithful} give normalization of $C_1$ and strict decrease of its dimension.
+
+For each generator first choose the fixed representative of its returned fiber by Lemma~\ref{lem:unitcoset} and divide this representative on the right by the stored $S_g$ over that label. Read the resulting $R_b$ on $1\in W$ and precede $g$ by a joint kernel lift of $b$ computed deterministically in the fixed coordinates. Thus the new generator lifts can be obtained using only fixed target data. The same lifting operation gives $g_t$ for the current input. The updated $u$ remains one modulo $J^r$. Repeat with $\Gamma_1,C_1$.
+
+If the component is full, Lemma~\ref{lem:faithful} gives a stabilizing lift at every label modulo $J^{r+1}$. Undo the alignment to obtain this assertion for $x$. The pure stage class in $M/J^{r+1}$ is fixed by all labels and common across equivalent inputs by retention. Canonize it under the original $A',B'$ images, lift the units and apply them on the original space. This gives a common value and preserves all labels by conjugating transitions with the two changes. Discard the temporary restrictions. The new value need not reduce to the previous representative. At the next layer start again with the independent systems and this new common value.
+
+Every temporary restriction strictly lowers $\dim_F C_0$. The spaces have polynomial dimension, and successful iterations need no recursive requests. This proves the cost bound.
+\end{proof}
+
+\section{From a restriction to a canonical vector}
+
+We can now describe the complete algorithm. There are two distinct uses of smaller problems. A calculation on a smaller vector space may suggest a restriction on the labels. Once we have this restriction, we continue on the original space with all the original coefficients and a smaller group.
+
+\begin{proposition}\label{prop:unitrestriction}
+For a nontrivial normalized group there is a deterministic restriction procedure within the local bound and request allowances of Definition~\ref{def:probes}.
+\end{proposition}
+
+\begin{proof}
+The zero vector is full. Use Lemma~\ref{lem:initialstage} to get an answer or a proper intersection. Apply Proposition~\ref{prop:firstresidue} and then Proposition~\ref{prop:advancelayer} at successive nonzero radical powers. Restart at a new stage whenever Lemma~\ref{lem:stagecut} applies. Once a power vanishes, the congruence is equality in $M$, so every label admits an actual stabilizing lift. All vector changes were by original units, giving fullness at the input. Every strict restriction is covariant there since every original label between equivalent inputs has survived.
+
+There are at most $m$ strict stage decreases. At a stage the first residue requires at most $2m$ coefficient decreases. Nilpotence and strict decrease give at most $m+1$ radical powers before zero. Each layer has at most $m$ temporary decreases. Only a terminating strict restriction can require recursive requests. The cyclic space tests use at most one exact request on at most $2s/3$ letters in dimension $m$.
+
+A component uses a single strictly smaller restriction only for immediate return. Its requests at row orbit size $t\Ge2$ satisfy $\mu/\sqrt t\Le m/t^{1/16}$ and their number is at most $t^2$. The large-level and small-root bounds apply directly. We charge all dimensions over the field of this call. Thus cases~\ref{case:component1}--\ref{case:component4} give (i), (ii), (ii) and (iii) of Definition~\ref{def:probes}, respectively, with one common absolute $c$.
+\end{proof}
+
+\begin{lemma}\label{lem:unitsearch}
+The restriction procedure gives a terminating exact vector algorithm for any $H\Le S_s$. The target is constant on each orbit for the given fixed data, and the algorithm recovers all its labels.
+\end{lemma}
+
+\begin{proof}
+Use the ordered letters for fixed presentations of groups and cosets by Lemma~\ref{lem:presentation} and reduced bases for linear spaces. Evaluate lifts of generator words by straight-line programs. Scalar choices give the same action on unit classes in an ordinary vector problem. When needed normalize a lift by scaling its first nonzero entry to one. For whole unit cosets use Lemma~\ref{lem:pure}. The inherited forest, action coordinates and any row conversion must be common to inputs compared under the same subgroup.
+
+For dimension zero or vector zero return zero and all labels. For a trivial group take the pure representative. Otherwise normalize by Proposition~\ref{prop:normalization}. For the resulting subgroup $K$ take all left cosets $gK$, moving first by $g$ and then solving under the same $K$. If $K=H$ go directly to the normalized procedure. For a row requiring conversion move the row first and convert on $K$, using Lemma~\ref{lem:decode} to recover the original class.
+
+In the normalized calculation use Proposition~\ref{prop:unitrestriction}. A same-group request for a smaller restriction invokes only that procedure and returns its answer directly. Solve other recursive requests exactly. On a known nonfull instance an exact transporter to its canonical unit class supplies a strict restriction since the transporter is proper and has the required covariance.
+
+On a full answer at the enclosing exact problem use the pure representative and all labels. On $C(x)=gL$ continue once on the enclosing original instance, moving by $g$ and using $L$ with its inherited lifts. Retain the original field, dimension and coefficient algebras even if the restriction came at the end of a chain of smaller dimensions. Take the returned target and multiply the returned labels on the left by $g$.
+
+All submitted subgroups on the same letters, including $L$, inherit the forest as a cut. An unchanged normalized group retains its normalization. Only a drop in the number of letters starts a fresh forest. Each nonlocal descent strictly decreases the lexicographic measure
+\begin{equation*}
+             \bigl(s,|H|,m[F:F_{\rm initial}]\bigr).
+\end{equation*}
+Nonidentity enumerated splits and continuations decrease the order on the same letters. Same-group requests decrease the charged dimension. Conversions on a translated row terminate locally before the vector request and do not normalize the same group again.
+
+For correctness use induction on this measure. In a continuation, moving the input by $h$ changes $C(x)$ to $h^{-1}gL$, leaving $L$ unchanged. The two continuation inputs are therefore equivalent under $L$ with the same fixed data. The targets coincide by induction. If $g_*\in gL$ attains this target and $k$ attains its unit class, then $kg_*^{-1}$ stabilizes $[x]$. Hence by \eqref{eq:unitrestriction}
+\begin{equation*}
+                           (kg_*^{-1})C(x)=C(x),
+\end{equation*}
+so $k\in gL$. The one continuation recovers every label, as in Lemma~\ref{lem:restart}.
+
+At a split compare pure representatives of the recovered targets in the original coordinates. A branch $gK$ at a moved input corresponds to $hgK$ at the old one. A branch able to reach the selected minimum lies in the same $K$-orbit as a winning branch, hence returns that minimum. Lemma~\ref{lem:branches} combines all ties. This applies also after row conversion since Lemma~\ref{lem:decode} recovers the original class and its entire label set.
+
+The union is a transporter for an action, hence a coset. Given a member $w$ multiply the union on the right by $w^{-1}$ and generate the resulting source subgroup by the branch subgroups and translated representatives. Compression on the original letters retains any action kernel. Recover the units for any requested attaining label by Lemma~\ref{lem:pure} on the original instance.
+\end{proof}
+
+\section{The total cost}
+
+The continuation keeps the original dimension even alongside many exact requests. We count these as siblings in a tree, so the weight of a continuation can be bounded independently of their number.
+
+\begin{lemma}\label{lem:unitcount}
+For initial $s_0,m_0\Ge1$ and field $F_0$, the exact search visits at most $2^{O(s_0)}m_0^{O(1)}$ instances, including restriction calculations. The charged dimension over $F_0$ at every positive-dimensional visit is at most $M_*=m_0 2^{4cs_0}$ for the constant in Definition~\ref{def:probes}.
+\end{lemma}
+
+\begin{proof}
+We adapt the count of \citep[Lemma~13.14]{YCL}. Keep one child per coset at each nonidentity normalization. Contract a chain of single smaller restrictions into its enclosing calculation. Attach its exact requests and the possible original continuation as siblings. The request bounds remain valid relative to the initial dimension of the chain because intervening dimensions can only decrease. No intermediate restriction gets a continuation.
+
+On a path let $s_j$ be the letter counts at which fresh forests start, including $s_0$, and write $b_e$ for the parameter on an edge to an exact request on unchanged letters. Each new forest has at most three quarters as many letters as its predecessor. Relative extension degrees multiply, so a positive-dimensional visit satisfies
+\begin{equation*}
+            \sum_j s_j\Le 4s_0,\qquad
+            1\Le m[F:F_0]
+                 \Le \frac{m_0 2^{c\sum_j s_j}}{\prod_e b_e^{1/16}}
+                 \Le M_*.
+\end{equation*}
+Consequently $\sum_e\log b_e\Le16\log M_*$. Each contracted chain has length at most $M_*$ by strict decrease of a positive integer. For a translated row request admitting positive dimension one may charge a locally answered terminal branch as dimension one over the caller's field. Where no positive dimension fits, handle the row locally, including its at most $2^{O(s)}$ normalized translates.
+
+On any fixed set of $s_j$ letters there are at most $10s_j$ strict subgroup inclusions by \citep[Proposition~4.27]{YCL}. Thus at most $40s_0$ strict continuations and nonidentity normalization steps occur on a path. By Proposition~\ref{prop:normalization} the logarithms of all enumerated indices sum to $O(s_0)$ irrespective of the indices at cuts. Since $b_e\Ge2$ there are at most $16\log M_*$ exact request edges on unchanged letters. There are at most $4s_0$ degree drops. The contracted depth is $O(s_0+\log M_*)$.
+
+Give the root weight one and divide equally among the children at a normalization. When both a continuation and requests occur, give half to the continuation and half to the requests. When only one kind occurs give it the whole weight. Divide the request weight equally among requests. The logarithm of the reciprocal weight at a leaf is bounded by the depth plus
+\begin{equation*}
+              O\Bigl(\sum_j s_j\Bigr)+c\sum_e\log b_e+c\sum_j s_j .
+\end{equation*}
+The three terms pay for normalization, requests on unchanged letters and requests on fewer letters. A continuation costs at most one bit even with many siblings. The weights at the leaves sum to one, so there are at most $2^{O(s_0+\log M_*)}$ leaves. Multiply by one plus the depth and then by $1+M_*$ to restore the contracted chains. This gives the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twounits}]
+Lemma~\ref{lem:unitsearch} gives the algorithm and its correctness. Handle trivial groups, zero dimensions and the empty letter set directly. For the remaining cases use Lemma~\ref{lem:unitcount}. We give the representation bound explicitly as in \citep[Lemma~13.5 and Proposition~13.15]{YCL}.
+
+At extensions use fresh prime-field coordinates. Products of an extension basis over the old field with the old prime-field basis give a new basis, with structure constants by multiplication. One may return to a power basis in time polynomial in the absolute degree and characteristic. The absolute degree is at most $M_*$ times the initial one, and the characteristic never changes.
+
+Transmit a vector and bases in the actual requested space, at most $m^2$ matrices per algebra in dimension $m$. Use compressed permutation generators with a lift per generator and a forest of linear size. Evaluate word circuits before passing the matrices. Return the vector, compressed coset and requested witnesses. Keep larger tensor, operator and row representations, coordinate changes and recovery data at the caller. In particular when a row is converted after normalization, the conversion is local on each translate and only the converted space is sent.
+
+Thus the bit length of each ordinary input and reply is polynomial in $M_*,s_0$ and the original size with an absolute exponent. A child's size is bounded directly in these quantities, independently of the lengths of its parent's temporary representations. Since $m_0\Le N$, the local work per visit, including witness recovery, is $2^{O(s_0)}N^{O(1)}$ in the original data. Summing over the visits proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:commonsubspace}
+Let $H\Le S_s$ act projectively on a finite dimensional $F$-space $V$ with a commuting unital algebra $C\Le\End_F(V)$. For a subspace $U$ put $[U]_C=\{Uc:c\in C^\times\}$. In deterministic $2^{O(s)}N^{O(1)}$ bit operations one can choose an actual subspace $U^0$ constant on the orbit of $U$ under the labels and units, find $h,c$ with $U\rho(h)c=U^0$ and return the full coset
+\begin{equation*}
+                         \{k\in H:[U\rho(k)]_C=[U^0]_C\}.
+\end{equation*}
+A common unit is recoverable for each successful label and specified lift.
+\end{corollary}
+
+\begin{proof}
+For rank zero use all labels and the identity witnesses. Otherwise take a row basis $X$ of rank $r$ and apply Theorem~\ref{thm:twounits} to the single vector $X$ in the space of $r$ by $\dim_F V$ matrices with transitions
+\begin{equation*}
+                    X\longmapsto L X\rho(h)c,\qquad
+                    L\in\GL_r(F),\quad c\in C^\times .
+\end{equation*}
+The opposite full matrix algebra acts on the left, commuting with the right coefficients and row action. Its units absorb the initial basis choice. The returned matrix has rank $r$ and its row space is constant on the required orbit. Equality of the row spaces for a given $h,c$ is equivalent to the matrix equation for some $L$, so the label set and witnesses are exact. The dimension $r\dim_F V$ is used only on entry.
+\end{proof}

@@ -1,0 +1,324 @@
+\chapter{Keeping the total width bounded}\label{ch:widths}
+
+At the end of a calculation in Chapter~\ref{ch:frames} the list of matrix positions may be unchanged. The movement gap now permits the changes of group in \citep[Propositions~21.5 and~22.6]{YCL}. We use their group constructions and prove how to transfer a canonical image, including all its labels, through the resulting maps.
+
+The two changes serve different purposes. When every simple section is small and the listed groups satisfy a local order bound, a constant number of changes will suffice. We can afford a constant factor increase in width at each one. In the general case we use two representations at each active position. One measures movement. The other determines a width whose sum will never increase.
+
+\section{Small simple sections}
+
+Fix the integer $\mathfrak r$ in \eqref{eq:namedweights}. It will stay fixed when testing the sizes of sections in the current algorithm, even if a change gives a different bound $r_0$ for frames.
+
+\begin{definition}\label{def:small}
+Put $B_*=\lceil\mathfrak r^{7/4}\rceil$. A group is small at this threshold if each nonabelian simple section $T$ has $\log|T|\Le B_*$. Call a nonabelian simple group above the threshold large. In a small-section input take named matrix positions with every $G_i$ small and with
+\begin{equation}\label{eq:smallinput}
+        \sum_i w_i\Le W,\qquad w_i\Le\mathfrak r,\qquad
+        \lceil\log(s+2)\rceil\Le\mathfrak r,\qquad
+        \log|G_i|\Le C_2\mathfrak r^{7/8}w_i,
+\end{equation}
+for an absolute constant $C_2$.
+\end{definition}
+
+The last condition is separate. For example, the upper unitriangular group of degree $\mathfrak r$ over $\F_2$ is solvable and has log order $\mathfrak r(\mathfrak r-1)/2$. We obtain the order bound on the passive positions where we use this algorithm.
+
+Smallness is equivalent to the same size condition on the nonabelian composition factors. Indeed for $N\unlhd G$ and a surjection $D\to T$ from $D\Le G$ to a nonabelian simple group, $D\cap N$ has image either $T$ or $1$. In the first case $T$ is a section of $N$ and in the second the map factors through $DN/N$. Iterate down a composition series. The converse holds since each composition factor is a section. Smallness passes to subgroups, quotients, extensions and finite products.
+
+\begin{lemma}\label{lem:smallchange}
+Let a residual group $J$ satisfy the movement gap with all listed positions active and small, as in Definitions~\ref{def:frames} and~\ref{def:gap}. Only the solvable factor is passive. Matrix actions allow central kernels. Write
+\begin{equation*}
+      w_i=n_i\lceil\log Q_i\rceil,\quad W_a=\sum_i w_i,\quad
+      U=\sum_i n_i^2\log Q_i,\quad \lambda=\log(r_0+2).
+\end{equation*}
+One can find $B\Le J$ of log index $O(W_a(1+\lambda^3/t))$. For each left coset $aB$ a cyclic problem in prime dimension $m$ reduces to cyclic problems in a new product with sum of prime dimensions at most $m$. This product has a solvable passive factor and small active listed groups $G'_j$ with central-kernel actions of dimensions $h_j$ over fields of sizes $Q'_j$ in characteristic $p$. For $w'_j=h_j\lceil\log Q'_j\rceil$,
+\begin{equation}\label{eq:smallchange}
+ \begin{aligned}
+       \sum_j w'_j&=O(W_a),&
+       U'=\sum_j h_j^2\log Q'_j&\Le C_3 U/t,\\
+       \log|G'_j|&=O(\mathfrak r^{7/8}w'_j),&
+       b'_j=\log\max_{g\in G'_j}|g|&=O(w'_j).
+ \end{aligned}
+\end{equation}
+The new active list satisfies the width, log count and order conditions in \eqref{eq:framebounds} with $r'_0=O(r_0)$ and absolute constants. Construction before enumeration and direct work per coset each take $2^{O(r_0^2)}N^{O(1)}$ bit operations.
+\end{lemma}
+
+\begin{proof}
+Perfect subgroups have trivial solvable image. Thus the gap covers every nontrivial perfect subgroup of $J$. The central kernels, widths and characteristic now permit \citep[Proposition~21.5]{YCL}. Take its subgroup $B$ with the stated index, a normal $p$-subgroup $D$ of $B$ and an epimorphism
+\begin{equation*}
+                  \alpha:R\times\prod_j G'_j\twoheadrightarrow B/D ,
+\end{equation*}
+where $R$ is solvable on the current domains. Each listed group covers a nonalternating simple section $T_j$ of $J$ with central kernel. We get the cost, width and log count bounds, contraction of $U$, the bound on $b'_j$ and
+\begin{equation*}
+            \log|G'_j|=O(\log|T_j|),\qquad
+            \log|T_j|\Le h_j^2\log Q'_j\Le64\log|T_j|.
+\end{equation*}
+
+By closure the $T_j$ and their central covers are small. The stronger order bound in \eqref{eq:smallchange} follows from
+\begin{equation*}
+       \log|T_j|\Le\sqrt{B_*}\sqrt{\log|T_j|}
+           \Le\sqrt{B_*}\,h_j\sqrt{\log Q'_j}
+           =O(\mathfrak r^{7/8}w'_j).
+\end{equation*}
+
+Traverse all left cosets $aB$ by Lemma~\ref{lem:index}. Use the fixed coset encoding of Lemma~\ref{lem:presentation} in an ordered dictionary. The key length and $\log[J:B]$ are polynomial in the original data. As in \citep[Proposition~21.5]{YCL}, the work per coset is polynomial in the presentation size. Compress generators as ties occur.
+
+Move the input by $a$ in the original space. Apply Proposition~\ref{prop:centraldescent} on $B$ with $N_1=D$ and $M=1$. For each requested subgroup of $B/D$ take its full preimage under $\alpha$, pulling the action back as in Lemma~\ref{lem:changecover}. Only this preimage needs an action. The sum of dimensions is at most $m$ per coset, with direct work polynomial in the constructed data.
+
+Project the replies and restore the labels of $B$ through the descent. Use Lemma~\ref{lem:branches} on $J$ with the same $B$, epimorphisms and list on every branch. If $D$ moves the original cyclic subspace, that motion has already been handled in the descent before making any quotient request.
+\end{proof}
+
+\begin{theorem}\label{thm:smallsections}
+For a small-section input the cyclic problem, with all its outputs, has a deterministic algorithm of bit cost $2^{O(W+\mathfrak r^2)}N^{O(1)}$.
+\end{theorem}
+
+\begin{proof}
+Declare all listed groups active, put $t=\lceil\mathfrak r^{1/8}\rceil$ and start a tree of Definition~\ref{def:frametree}. At each residual request use Lemma~\ref{lem:smallchange} to start new trees, stopping these changes after the eighth along any path. All new listed groups are active. Only the solvable factor is passive. Keep the threshold $B_*$.
+
+Initially $r_0=\mathfrak r$. At most eight constant factor increases give $W_a=O(W)$ and a choice $\mathfrak r\Le r_0=O(\mathfrak r)$ in every tree. Deletions only lower the sums. Initially powers of a matrix in dimension $n_i$ lie in an algebra of dimension at most $n_i$ by Cayley--Hamilton, so faithfulness gives $b_i\Le w_i$. At subsequent changes \eqref{eq:smallchange} gives $b_i=O(w_i)$. The initial order bound of \eqref{eq:smallinput} and its preservation give, for the parameters in \eqref{eq:treethreshold},
+\begin{equation*}
+       A=O(\mathfrak r^{7/8} W),\qquad
+       e=O(\mathfrak r^{15/8}),\qquad v=O(\mathfrak r^{9/8}) .
+\end{equation*}
+Hence $te=O(\mathfrak r^2)$ and $Av/M_0\Le\sqrt{Av}=O(\mathfrak r\sqrt W)$. Using $2\mathfrak r\sqrt W\Le\mathfrak r^2+W$ gives
+\begin{equation*}
+                      M_0+te+v+Av/M_0=O(W+\mathfrak r^2).
+\end{equation*}
+
+Initially $U_0\Le\mathfrak r W$. On a path making eight changes the new quadratic sum satisfies
+\begin{equation*}
+              U_8\Le (C_3/t)^8 U_0
+                  \Le C_3^8\mathfrak r W/t^8=O(W).
+\end{equation*}
+The active order condition gives total log order $O(W)$ there. Enumerate the actual active image at this point or at a terminal of an earlier tree, where the image has size at most $2^{M_0}$. Move the entire input by a joint lift for each value. The kernel embeds in the solvable factor. Use Theorem~\ref{thm:solvable} on the ordinary subspace $xC$ with its projective action, combine the ties by Lemma~\ref{lem:branches} and apply Lemma~\ref{lem:cycliccoordinates}. This also settles an empty list.
+
+Take $c_i=2b_i$ and $c_0=0$ in Proposition~\ref{prop:frametree}. In a tree with input dimension $m$ the sum of node dimensions is at most $m2^{O(W+\mathfrak r^2)}$. At each node the one possible change uses at most $2^{O(W)}$ cosets since $\log^3(r_0+2)/t=O(1)$. Per coset its outgoing dimensions sum to at most the node dimension. Thus even the sum of the dimensions through all eight changes is bounded by $m2^{O(W+\mathfrak r^2)}$ in the initial parameters. This also counts the positive-dimensional nodes.
+
+Within each tree keep the retained domains, compress generators and evaluate the new matrices on them. Rebuild the algebra and field in current basis coordinates. A positive prime dimension bounds the absolute degree and matrix dimension. Each description in a tree has length bounded by a fixed polynomial in that tree's initial data, independently of depth. A change rebuilds the solvable domain, lists and action in size $2^{O(\mathfrak r^2)}$ times a fixed polynomial in the current data. Only eight such substitutions are needed, leaving an absolute polynomial exponent. The direct work and all terminal calculations therefore fit the bound. Correctness follows by induction on the number of remaining changes and then the remaining active mass.
+\end{proof}
+
+\section{Two representations on the active list}
+
+A constant factor increase in total width at each of $\lceil\log\mathfrak r\rceil$ changes could cost a power of $\mathfrak r$. We will keep the widths of newly passive and newly active positions within the old sum. At the same time we need the quadratic sum measuring the sizes of active groups to decrease.
+
+\begin{definition}\label{def:tworeps}
+As in \citep[Definition~22.1]{YCL}, take the actual passive image $P_0$ on the solvable factor and the passive listed groups. Assume $P_0$ small at the original threshold. Give each active position two representations with central kernels in characteristic $p$,
+\begin{equation*}
+        \psi_i:G_i\to\GL_{a_i}(q_i),\qquad
+        \eta_i:G_i\to\GL_{n_i}(Q_i).
+\end{equation*}
+
+The first gives the inherited width. Use the second for \eqref{eq:framebounds}, the quadratic sum and the movement gap, testing only perfect subgroups trivial on $P_0$. Write
+\begin{equation}\label{eq:twoweights}
+     w_i=a_i\lceil\log q_i\rceil\Le\mathfrak r,\quad
+     W_a=\sum_i w_i,\quad U=\sum_i n_i^2\log Q_i,\quad
+     z=\sum_i\log|\ker\psi_i| .
+\end{equation}
+These sums refer just to the active list.
+\end{definition}
+
+\begin{proposition}\label{prop:twochange}
+Let $\mathfrak r$ be sufficiently large, and let the current label subgroup $J$ of the product in Definition~\ref{def:tworeps} have the movement gap. A cyclic problem in prime dimension $m$ reduces to cyclic problems in subgroups of a new product with passive image $P'_0$ and new active groups $G'_j$. The passive image is small. It keeps the old passive positions and adds small faithful matrix positions of widths $v_i\Le\mathfrak r$ and log orders $O(\mathfrak r^{7/8}v_i)$. With primes for the new active data and absolute constants we have
+\begin{equation}\label{eq:change}
+ \begin{aligned}
+     \sum_i v_i+\sum_j w'_j&\Le W_a,& w'_j&\Le\mathfrak r,\\
+     n'_j\lceil\log Q'_j\rceil&=O(w'_j),& U'&\Le C_4 U/t,\\
+     z'&=O(W_a/\sqrt{\mathfrak r}),& b'_j&=O(w'_j),\\
+     \log|G'_j|&=O\bigl((n'_j)^2\log Q'_j\bigr).
+ \end{aligned}
+\end{equation}
+
+The requests have prime dimensions satisfying
+\begin{equation}\label{eq:twosum}
+                   \sum_\nu m_\nu\Le 2^{2z+O(W_a/\sqrt{\mathfrak r})}m .
+\end{equation}
+The answer recovers all original labels and a correcting unit. The remaining bit cost is $2^{O(\mathfrak r^2+z+W_a/\sqrt{\mathfrak r})}N^{O(1)}$.
+\end{proposition}
+
+\begin{proof}
+We describe precisely the group data we use from \citep[Lemmas~22.4 and~22.5 and Proposition~22.6]{YCL}. The passive image is small, the two actions have central kernels, the first satisfies the width bound in \eqref{eq:twoweights} and the gap on the passive kernel uses the second action. Thus the proposition supplies $H_0\unlhd J$ and
+\begin{equation*}
+                     \pi:H_0\twoheadrightarrow P'_0\times\prod_j T_j,
+\end{equation*}
+with large simple $T_j$. For $N_1=\ker\pi$ there is a normal $p$-subgroup $D$ of $H_0$ in $N_1$ with
+\begin{equation}\label{eq:groupchange}
+ \begin{aligned}
+      \log[J:H_0]&=O(W_a/\sqrt{\mathfrak r}),\qquad
+      N_1/D\Le Z(H_0/D),\\
+      \log|N_1/D|&\Le z+O(W_a/\sqrt{\mathfrak r}).
+ \end{aligned}
+\end{equation}
+At position $i$ the construction uses the actual projection of $J$ and semisimplifies its first matrix image over the original field. The fixed summand for the large components supplies a faithful image $L_i$ of width $v_i$ equal to its dimension times $\lceil\log q_i\rceil$. Omit zero summands. These are precisely the small images with the order bound given by the cited Lemma~22.5. The group $P'_0$ is the joint image of $H_0$ in $P_0\times\prod_i L_i$.
+
+The listed groups $G'_j$ over $T_j$ come with two representations and exactly the bounds in \eqref{eq:change}. The width inequality counts disjoint summands of the first representations. The contraction uses movement in the second ones. We use the construction bound $2^{O(\mathfrak r^2)}N^{O(1)}$ before enumeration. In particular the new product is given by individual domains and generators, with the passive positions still on their joint domains.
+
+Traverse the cosets $aH_0$ by Lemma~\ref{lem:index}. First move the input by $a$. Use Proposition~\ref{prop:centraldescent} on $H_0$ with $M=|N_1/D|$. For each actual image subgroup $Y\Le P'_0\times\prod_j T_j$ use its full preimage under
+\begin{equation*}
+           \alpha:P'_0\times\prod_j G'_j\twoheadrightarrow P'_0\times\prod_j T_j .
+\end{equation*}
+Even though the target of $\pi$ is a product, $Y$ can impose new relations between the factors. Only $\alpha^{-1}(Y)$ needs the pulled-back action. Both epimorphisms and the choice of positions are fixed before moving the input. Later subgroups and origins depend on fixed data and the chosen prefixes in that branch.
+
+Project the answers by $\alpha$ and restore the original labels through $\pi$, including the scalar corrections of Proposition~\ref{prop:centraldescent}. Every branch gives a canonical answer for the same $H_0$ action. Combine them by Lemma~\ref{lem:branches} and recover the original unit by Lemma~\ref{lem:cycliccoordinates}. By \eqref{eq:centralcharge} the total dimension is at most
+\begin{equation*}
+                [J:H_0]\,|N_1/D|^2 m
+                    \Le 2^{2z+O(W_a/\sqrt{\mathfrak r})}m ,
+\end{equation*}
+using \eqref{eq:groupchange}. The other work per coset is polynomial in the constructed data and $M$, as claimed.
+\end{proof}
+
+\section{Counting several trees together}
+
+Begin with all positions active and use the given faithful matrices for both representations. Keep $B_*$ fixed. Take an integer $t\Ge\max(1,2C_4)$ and assume $\mathfrak r$ is sufficiently large for Proposition~\ref{prop:twochange} and at least $t$. Put $k=\lceil\log\mathfrak r\rceil$. An entry at level $j<k$ starts a frame tree. Complementary calls stay in the tree. Each residual call uses Proposition~\ref{prop:twochange} and sends its requests to level $j+1$. At a terminal enumerate the remaining active image and use the passive calculation in its kernel. At level $k$ go directly to this enumeration.
+
+At a node $c$ let $W_c$ sum the inherited widths of active positions and the widths of all retained passive listed positions. Use $U_c,z_c$ from \eqref{eq:twoweights} on its active list and write $m_c$ for its prime dimension.
+
+\begin{lemma}\label{lem:levelwidth}
+At a node $c$ of level $j$ we have
+\begin{equation}\label{eq:levelwidth}
+       W_c\Le W,\qquad U_c\Le 2^{-j}\mathfrak r W,\qquad
+       z_c=O(W/\sqrt{\mathfrak r}).
+\end{equation}
+For absolute $C_0,C_1$ the choice $r_0=C_0\mathfrak r$ meets all frame bounds, and at each active position
+\begin{equation*}
+            2b_i\Le C_1 w_i,\qquad \log|G_i|\Le C_1 n_i^2\log Q_i.
+\end{equation*}
+Each terminal kernel embeds faithfully in a small-section input of total width at most $W$ with parameter $O(\mathfrak r)$.
+\end{lemma}
+
+\begin{proof}
+Initially $W_c=W$, $z_c=0$ and $U_c\Le\mathfrak r W$. The local bounds follow by counting matrices and using Cayley--Hamilton for a single matrix. Complementary calls delete the batch and leave the passive positions unchanged. Taking subgroups does not enlarge the lists.
+
+At a residual node use the actual passive projection. It is small by closure. The gap tests exactly the perfect subgroups trivial there. By Proposition~\ref{prop:twochange} the new passive positions are faithful images on fixed summands, small and satisfying the stronger order bound in \eqref{eq:smallinput}. Keep every old passive position. The disjoint width inequality in \eqref{eq:change} gives $W_{\rm next}\Le W_c$, while the new quadratic sum is at most $C_4 U_c/t\Le U_c/2$. The new sum of log kernel orders is $O(W_a/\sqrt{\mathfrak r})$ and replaces the previous one since only the newly constructed groups are active. The local bounds in \eqref{eq:change} have absolute constants independent of the incoming list.
+
+Every listed position has positive width. The number is at most $W\Le s\mathfrak r$ for the initial count $s$, so its rounded log count with two added is $O(\mathfrak r)$. The second matrix widths are bounded by a fixed multiple of the inherited ones. This supplies a single $r_0$ and proves \eqref{eq:levelwidth} by induction.
+
+At enumeration the kernel embeds in the passive product, with the original solvable permutation domain and all retained small positions. Keep its actual image. Treat those listed groups as the active list of Theorem~\ref{thm:smallsections} with parameter
+\begin{equation*}
+          \mathfrak r_{\rm pass}=\max(\mathfrak r,\lceil\log(W+2)\rceil)
+                                  =O(\mathfrak r).
+\end{equation*}
+Increasing the threshold in this separate calculation preserves smallness and the order bounds.
+\end{proof}
+
+\begin{lemma}\label{lem:levelsums}
+For initial prime dimension $m_{\rm in}>0$ the sum of the prime dimensions of all nodes through level $k$, including terminals and excluding the separate passive calculations, is at most
+\begin{equation*}
+                       m_{\rm in} 2^{O(W+\mathfrak r^2)} .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Give node $c$ the weight $\Psi_c=m_c2^{C_1W_c}$ from Lemma~\ref{lem:levelwidth}. Inside a tree the passive width is fixed and contributes the constant exponent $c_0$ in \eqref{eq:linearweight}. Deleting a batch removes at least twice the corresponding sum of the $b_i$ in the exponent. At the root of a tree of level $j<k$ we have
+\begin{equation*}
+           A=O(2^{-j}\mathfrak r W),\qquad
+           e=O(\mathfrak r^2),\qquad v=O(\mathfrak r).
+\end{equation*}
+Indeed $1+\lceil\log|G_i|\rceil=O(n_i^2\log Q_i)$ and the second widths are $O(\mathfrak r)$. The threshold is fixed within the tree. By \eqref{eq:treeweight} and $Av/M_0\Le\sqrt{Av}$ the total weight in that tree divided by the incoming weight is at most
+\begin{equation*}
+                 2^{O(v+Av/M_0)}
+                       \Le 2^{O(\mathfrak r+2^{-j/2}\mathfrak r\sqrt W)} .
+\end{equation*}
+
+At any node there is at most one residual problem. By \eqref{eq:twosum} and \eqref{eq:levelwidth} the sum of all prime dimensions sent to the next level from $c$ is at most $2^{O(W/\sqrt{\mathfrak r})}m_c$, including all cosets and field extensions. Since every new width sum is at most $W_c$, the outgoing weight is at most $2^{O(W/\sqrt{\mathfrak r})}\Psi_c$.
+
+First sum the trees of one level, then multiply their total weight by the outgoing factor to bound the next level's entry weight. The logarithm of the product of all tree and change factors is
+\begin{equation*}
+       O\Bigl(k\mathfrak r+\mathfrak r\sqrt W
+                 \sum_{j=0}^{k-1}2^{-j/2}
+                           +k W/\sqrt{\mathfrak r}\Bigr)
+                       = O(W+\mathfrak r^2).
+\end{equation*}
+Here $k=O(\sqrt{\mathfrak r})$ and $2\mathfrak r\sqrt W\Le\mathfrak r^2+W$. Sum over the levels with a further factor $k+1$ and include the initial weight $m_{\rm in}2^{C_1W}$. The weight at every node is at least its prime dimension, giving the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:named}]
+For the cyclic problem return zero and all labels if $x=0$. With no listed groups use Theorem~\ref{thm:solvable} on $xC$ and Lemma~\ref{lem:cycliccoordinates}. For $\mathfrak r$ in the bounded initial range excluded above, the log order of all listed groups together is at most $\mathfrak r W=O(W)$. Enumerate their actual joint image and use the solvable kernel on the original permutation domain.
+
+In the remaining range use the levels above. Lemma~\ref{lem:frameresidual} gives the gap required for Proposition~\ref{prop:twochange}. At level $k$, Lemma~\ref{lem:levelwidth} gives $U_c\Le W$, so the active projection has order at most $2^{O(W)}$. Enumerate its actual elements and lift them to the node labels. At earlier terminals use the bound $2^{M_0}$. In both cases the kernel satisfies the hypotheses of Theorem~\ref{thm:smallsections} on the passive positions. Merge its answers by Lemma~\ref{lem:branches}.
+
+Induct on the number of remaining changes and then the active mass. The changes project the auxiliary cover answers and restore the label kernels at the appropriate objects. Lemma~\ref{lem:frameresidual} restores the perfect subgroup omitted in the remaining calculation. Each alignment retains a full target stabilizer. Lemma~\ref{lem:cycliccoordinates} gives the generator and unit. This proves the single-input assertion in the setting of \citep[Theorem~22.9]{YCL}.
+
+For the bit cost rebuild each problem on the solvable domain and the disjoint union of the individual regular domains. Every listed group has size at most $2^{O(\mathfrak r^2)}$ by the passive matrix and active order bounds. There are at most $W$ positions. The original solvable permutation domain stays unchanged until the separate passive calculation. Compress generators on this joint domain by Lemma~\ref{lem:presentation}, evaluate lifts at the caller and supply the new matrices directly. Keep the return maps at the caller.
+
+Store the field by a prime basis and multiplication table, the space in basis coordinates and the commuting algebra by a matrix basis. At a positive node both the absolute field degree and the matrix dimension are at most $m_c$. The description size is therefore bounded by a fixed polynomial in the original data, $2^{O(\mathfrak r^2)}$, $W$ and $m_c$. By Lemma~\ref{lem:levelsums} it is $2^{O(W+\mathfrak r^2)}N^{O(1)}$ directly in the original parameters. The temporary extension degrees in the central calculation are at most $2^{O(W/\sqrt{\mathfrak r})}$ by \eqref{eq:groupchange} and \eqref{eq:levelwidth}.
+
+The frame parameters give $M_0=O(\mathfrak r^2+\mathfrak r\sqrt W)$ and $te=O(\mathfrak r^2)$. Thus the work per node, including changes of group and the entire passive calculation on each terminal branch, fits $2^{O(W+\mathfrak r^2)}N^{O(1)}$. Multiplication by the node bound leaves this form unchanged.
+
+Finally apply Lemma~\ref{lem:stack} for an ordinary subspace. This increases the prime dimension to at most its square at the entrance, without changing the groups or widths. Rank zero is immediate.
+\end{proof}
+
+\section{When the larger positions have fixed names}
+
+For the next chapter we allow some names to move. Positions whose matrix widths exceed the logarithmic scale will still be fixed. We explain how to choose an ordinary subspace on a batch that contains all those positions, and how to use that calculation on the span of the complementary translates of one vector.
+
+\begin{definition}\label{def:mixed}
+Partition $k$ positions into letter sets $\Omega_i$ of size at least five and sets $\Lambda_j$ of local positions with identical matrix group, field and basis in each type. At each local position use a listed group $G_i\Le\GL_{n_i}(E_i)$ with $n_i\Ge1$ and its regular domain. Write $L_j$ for the common group on $\Lambda_j$. Use the actual subgroup and the ambient group
+\begin{equation}\label{eq:mixed}
+          H\Le\widehat G=\prod_i\Alt(\Omega_i)\times
+                      \prod_j\bigl(L_j\wr\Sym(\Lambda_j)\bigr).
+\end{equation}
+The wreath factors act by local arrows and permutations of positions. Give a projective action of the entire $\widehat G$ on an $F$-space $V$ with $p=\operatorname{char}F$. Assume lifts of disjointly supported elements in the product of local wreath factors commute as matrices. Use the scalar algebra $F1_V$.
+
+For widths give each letter a trivial group on a binary line. As in \citep[Definition~24.1]{YCL} put
+\begin{equation}\label{eq:heavy}
+ \begin{aligned}
+         w_i&=n_i\lceil\log|E_i|\rceil,& W&=\sum_i w_i,\\
+         u&\Ge\max(5,k),&\lambda&=\lceil\log(u+2)\rceil,\\
+         \mathfrak r&\Ge\max\bigl(\{3,\lambda\}\cup\{w_i:1\Le i\Le k\}\bigr),&
+         \cH&=\{i:w_i\Ge\lambda\}.
+ \end{aligned}
+\end{equation}
+The integers $u,\mathfrak r$ and local data count in $N$. The heavy positions in $\cH$ have separate singleton types and fields of characteristic $p$. Light positions have unrestricted field characteristics.
+\end{definition}
+
+For a nonempty $B$ containing $\cH$ and at most $12\mathfrak r\lambda^2$ light positions, let $M_B$ be the product on $B$ of alternating groups on its letter parts and full wreath groups on its local parts. Let $\widehat Y_B$ be the product on the complement of full local wreath groups and alternating groups on complementary letter parts of size at least five. Fix shorter complementary letter parts pointwise. As in \citep[Definitions~6.34 and~6.35]{YCL} use
+\begin{equation}\label{eq:batchspan}
+ \begin{aligned}
+          H_B&=\{h\in H:B^h=B\},\qquad
+          H_B^\circ=H\cap(M_B\times\widehat Y_B),\\
+          U_B(x)&=\Span_F\{x\rho(v):v\in\widehat Y_B\}.
+ \end{aligned}
+\end{equation}
+The span uses the full ambient complement even if the actual projection there is small.
+
+\begin{corollary}\label{cor:heavy}
+A subgroup of the product of fixed heavy matrix groups with a supplied projective action can canonize an ordinary subspace with all its transporting labels in $2^{O(W+\mathfrak r^2)}N^{O(1)}$ bit operations. For any $R\Le M_B$ the corresponding bound is
+\begin{equation*}
+                         2^{O(W+u+\mathfrak r^2)}N^{O(1)} .
+\end{equation*}
+For $L\Le H_B^\circ$ the same cost gives a canonical image $U^0$ of $U_B(x)$ under $L$, the full transporter in $L$, the actual target stabilizer $L_{U^0}$ and the ambient stabilizer $P_B=(M_B)_{U^0}$. No complementary calls are needed.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:named} on the heavy product with trivial solvable factor. The widths sum to at most $W$, the log count is bounded by $\lambda$ and the characteristic agrees at every heavy position. Only the actual subgroup needs an action for this assertion.
+
+For $R\Le M_B$ project onto the light positions inside $B$, with both permutations and local arrows. Call the map $\ell$ and let $R_H$ be its kernel. Each light position has local log order at most $w_i^2\Le\lambda^2$ and at most $k$ possible images. As in \citep[Lemma~24.3]{YCL},
+\begin{equation*}
+            \log|\ell(R)|\Le 12\mathfrak r\lambda^2(\lambda^2+\lambda)
+                              =O(\mathfrak r^2+u),
+\end{equation*}
+using $2\mathfrak r\lambda^4\Le\mathfrak r^2+\lambda^8$ and $\lambda^8=O(u)$. Enumerate this image with lifts to $R$. For each left coset of $R_H$ move the subspace by the entire lift, including its heavy part. The kernel embeds in the heavy product since all its other coordinates are trivial. Use the first assertion in this fixed kernel, retaining all relations between heavy coordinates. With no heavy positions the kernel is trivial. Combine the ties by Lemma~\ref{lem:branches}.
+
+The lifts of the two sides in \eqref{eq:batchspan} commute. Disjoint local moves commute by hypothesis. Across a split letter set the retained complementary alternating group is trivial or perfect, so its scalar commutator character is trivial. For distinct factors involving letters use the original perfect letter factor likewise. Close $Fx$ linearly under the ambient complement generators to obtain $U_B(x)$. For $(g,v)\in L$ we have
+\begin{equation*}
+                    U_B(x\rho(g,v))=U_B(x)\rho(g),
+\end{equation*}
+since $v$ permutes the complementary translates up to scalar. Apply the ordinary calculation with $R=\operatorname{pr}_{M_B}L$. Pull the transporter to $U^0$ back to $L$ including the full projection kernel. To move $x$ use an actual joint lift.
+
+Next use $R=M_B$ on input $U^0$. Its source stabilizer gives $P_B$ independently of the second image. The first target stabilizer is
+\begin{equation*}
+                         L_{U^0}=\{(g,v)\in L:g\in P_B\}.
+\end{equation*}
+Two joint transporters $h_1,h_2$ to $U^0$ satisfy $h_1^{-1}h_2\in L_{U^0}$. Thus the moved vectors lie in one orbit under this group up to scalar, as needed to continue on the line through the vector.
+\end{proof}
+
+For example, take $F=\F_3$, $k=3$, $u=5$ and $\mathfrak r=4$. Give the first position the group of order two generated by $\diag(1,-1)$, and the two remaining positions identical groups $\GL_1(3)$. Their widths are $4,2,2$ and $\lambda=3$. On $V=F^3$ let the respective generators $h,a,v$ change the sign of one coordinate each. Let the light transposition exchange the last two coordinates. Take $H=L=\langle hav\rangle$, let $B$ consist of the first two positions and put $x=(1,1,1)$. The span $U_B(x)$ is the plane generated by $(1,1,0)$ and $(0,0,1)$. The actual projection $\langle ha\rangle$ preserves this plane, while the full batch group moves it by $h$. Even the allowed projected label $ha$, applied alone, changes the line through $x$. Its joint lift $hav$ fixes that line.
+
+If we start in the setwise stabilizer $H_B$, record the sign on the batch part of each cut letter set. For a complementary part of size below five record its full permutation as well. The common kernel is $H_B^\circ$. Each cut contributes at most $2\cdot4!=48$ values. Hence
+\begin{equation*}
+              [H:H_B]\Le 2^k,\qquad [H_B:H_B^\circ]\Le48^{|B|},
+\end{equation*}
+as in \citep[Lemma~6.36]{YCL}. The first index counts possible names of the batch. After moving the name to its reference, enumerate the left cosets of $H_B^\circ$ in $H_B$. Since $H_B$ normalizes the ambient complement, apply the same calculation in each coset and merge by Lemma~\ref{lem:branches}. Both indices fit the bound in Corollary~\ref{cor:heavy}.
+
+For later use suppose there are $b\Ge1$ invocations with input lengths at most $(\Qd N_0)^{O(1)}$, where $N_0$ is the original length. If each invocation satisfies
+\begin{equation*}
+            \log b+W+u+\mathfrak r^2=O(r_d^2+\log N_0),
+\end{equation*}
+the total cost is $(\Qd N_0)^{O(1)}$. Thus the local exponent can use part of the logarithm of the original size.

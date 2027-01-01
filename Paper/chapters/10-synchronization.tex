@@ -1,0 +1,388 @@
+\chapter{One map at every occurrence}\label{ch:synchronization}
+
+A vertex can occur in many pairs in Chapter~\ref{ch:paths}. Each pair may give a good condition, yet the endpoint map has to be the same in all of them. We combine conditions by temporarily separating copies of the vertex. Whenever the resulting table is fixed, a calculation with units places a new condition on the original map. A table that moves gives a restriction on the labels.
+
+There are two sources of savings. For a large orbit of conditions we charge the calculation to a smaller dimension. For the few conditions left at the end, we divide the letters of the permutation group. The latter step requires a separate argument even for one center.
+
+\section{Eliminating the ambiguity on words}
+
+Start with the leaves of Definition~\ref{def:leaf} satisfying \eqref{eq:leafsize}. Keep $u,w,v=uw,p,\ell$ throughout this chapter for the original parameters. The center field at $i$ is $K_i$. At first the reference cosets may depend on the word representing a permutation. The discrepancy is common to all leaves at a center and will cancel when we compare two of them.
+
+\begin{lemma}\label{lem:leafpairs}
+In local work without recursive requests one can restrict the labels, restrict one side, or obtain a transitive family of leaf conditions with the same centers and at most $w^2$ leaves per center, whose algebras contain the center fields and whose reference cosets depend only on the permutation. For the size estimates we retain \eqref{eq:leafsize} with the original $v$.
+\end{lemma}
+
+\begin{proof}
+At a leaf $z$ over $i$ write $K=K_i$. If $KC_z$ is proper in $\End_K P(i)$, replace $C_z$ by this span at all leaves. The test is uniform by transitivity and \eqref{eq:reference}. The equations still hold. Since identity words now have the trivial reference coset, the new cosets descend to permutations.
+
+Suppose $KC_z$ is full. We recall the subfield argument of \citep[Lemma~15.16]{YCL}. The $K$-span of the radical of $C_z$ is a nilpotent ideal of the full matrix algebra and hence zero. The center of $C_z$ centralizes its span, so is contained in $K$ and is a field $K_0$. Thus $C_z$ is a matrix algebra over $K_0$. Its rank $r$ satisfies $r\Le p$ by the orthogonal diagonal idempotents, and $r^2\Ge p^2$ by spanning. The matrix units therefore give $K$-coordinates in which $C_z=\Mat_p(K_0)$. Every leaf over $i$ has the same $K_0$ by transitivity and uniqueness of a subfield of given order. The bases can differ.
+
+For each ordered pair $q=(z,y)$ over $i$, form the class
+\begin{equation*}
+                    C_z^\times V_z V_y^{-1} C_y^\times .
+\end{equation*}
+This is a complete invariant of the two leaf cosets under a common linear change on the right. Setting the second matrix to the identity leaves precisely its left units acting on the first from the right. Use Lemma~\ref{lem:pure} over $F$ for a representative. Modulo the new units, the word $g$ acts on a middle matrix $D$ by
+\begin{equation*}
+                        D\longmapsto U_{z,g}^{-1}D U_{y,g}.
+\end{equation*}
+The two reference maps have the same field type. The original common map $S_i$ cancels in \eqref{eq:leaf}, and the common scalar at every identity word cancels as well. We have a genuine action on the table.
+
+Let $J$ stabilize the ordered pair. Its commutator subgroup $J'$ acts trivially on $K$. A reference map over $J'$ is linear and normalizes the appropriate subfield matrix algebra. It fixes $K_0$ pointwise. Remove an inner automorphism of that algebra by matrix units. The remaining map commutes with the $K$-span, hence is scalar. Thus $J'$ acts on the pair classes by scalar multipliers. Its commutator subgroup $J''$ acts trivially. By two applications of \citep[Lemma~14.22]{YCL}, $[J:J'']\Le 2^{2s}$. We may traverse every row orbit at a reference name. If the table moves, apply Lemma~\ref{lem:rowtable} and stop with a strict restriction.
+
+In a fixed table choose a model $(F_z^q,F_y^q)$ at each pair, for example the chosen middle matrix and the identity, using two identities on the diagonal. Its projected algebra on the common right coordinate is
+\begin{equation*}
+             D_q=(F_z^q)^{-1} C_z F_z^q\cap(F_y^q)^{-1} C_y F_y^q .
+\end{equation*}
+This follows by intertwining the right endomorphism with the two independent left endomorphisms, allowing singular maps as well. Every witness conjugates this intersection to the new one, by the two intertwining equations. In particular the actual map $S_i$ works simultaneously in both equations of each pair by \eqref{eq:leaf}. The identity-word scalars work with the same choices as in the original leaves. Apply Lemma~\ref{lem:models} separately on each orbit of ordered pairs. Each such orbit projects onto all centers.
+
+If the two factors of an intersection differ, then $\dim_{K_0} D_q<p^2$, so $KD_q$ is proper. Use the first such pair orbit and enlarge its projected algebras to their spans over the center fields. We obtain the last alternative with at most $w^2$ leaves per center.
+
+Otherwise, transporting each model back to the actual pair shows that all $V_z^{-1}C_z V_z$ over $i$ are equal. For a word $g$ with permutation $h$, consider all the sets
+\begin{equation*}
+                    V_z^{-1} C_z^\times U_{z,g} V_{z^h}
+                       \qquad(z\text{ over }i).
+\end{equation*}
+Every two meet, since the pair table is fixed. They are translates of one subgroup acting on the left on maps of the given type. Hence they coincide. Thus the whole tuple at a center, modulo independent left units and one common right unit, gives a fixed table. Take its model by Lemma~\ref{lem:pure}. The same calculation with the full intersection shows that its projected algebra is proper. Again the actual endpoint in \eqref{eq:leaf} and the scalars in \eqref{eq:identityword} work at every entry with exactly that common map. Lemmas~\ref{lem:models} and~\ref{lem:oneleaf} give a side restriction.
+\end{proof}
+
+\section{An indexed cover at each level}
+
+It may already be too expensive to put all leaves at a center into one recursive request. We will merge smaller collections first. We use overlapping subsets from Lemma~\ref{lem:cover}, counting distinct occurrences even when they refer to the same underlying leaf.
+
+Let $n\Le w^2$ be the number of leaves per center after Lemma~\ref{lem:leafpairs}. For the constant $C$ in case~\ref{case:component3}, set
+\begin{equation*}
+                      R_0=2^{Cs},\qquad R_1=2^{8s}.
+\end{equation*}
+Make the centers the roots of a forest. At a root with $u<R_0$ use threshold $R_0$. Elsewhere use $R_1$. If a parent contains at most the threshold number of leaves, make the individual occurrences its children and stop, even for a singleton. Otherwise apply Lemma~\ref{lem:cover} at the threshold to its stabilizer on the leaves it contains. Make each index a child with the corresponding subset, and continue. Each child has only one parent.
+
+\begin{lemma}\label{lem:levelsize}
+Each level is transitive and every node stabilizer is transitive on the subset it carries. The number $b$ of nodes at any level satisfies
+\begin{equation}\label{eq:levelsize}
+                       b\Le u n^{8/7}\Le v^{16/7}.
+\end{equation}
+Except for the roots with $u<R_0$, each internal level has at least $R_0$ nodes and each parent there has at most $s^2 R_1$ children. At the exceptional roots the child bound is $s^2 R_0$.
+\end{lemma}
+
+\begin{proof}
+Transitivity follows by induction from the coset indices of Lemma~\ref{lem:cover}. All members of a level make the same kind of step. In a cover step with $k$ children the subset size drops from $n_0$ to at most $2^s n_0/k$, with $k$ between the threshold and $s^2$ times the threshold. The decrease factor is at least $2^{7s}$, while the product of level size and subset size grows by at most $2^s$. The final subdivision preserves this product. Thus at most $(\log n)/(7s)$ cover steps give the first inequality, as in \citep[Lemma~15.20]{YCL}. The second uses $n\Le w^2$ and $v=uw$. A small root either finishes with individual occurrences or has at least $R_0$ children. Level size never decreases. There is one more internal level than cover steps, then a level of singleton occurrences.
+\end{proof}
+
+\section{Replacing children by maps}
+
+At each parent over $i$ we use a copy of $P(i)$. Temporarily allow independent maps on these copies. We describe the data to be attached to a parent whose children already have leaf conditions over the center fields. These conditions can be the ones at singleton occurrences, or the output of a previous step.
+
+\begin{definition}\label{def:arrow}
+An arrow indexed by $z$ at a parent over $i$ has a target $Q_z\otimes_{E_z} D_z$ with nonzero factors over an extension $E_z/K_i$. It is given by a fixed surjection $\pi_z$ and a current $K_i$-linear map
+\begin{equation*}
+               N_z=V_z^{-1}\pi_z:P(i)\longrightarrow Q_z\otimes_{E_z} D_z,
+\end{equation*}
+where $V_z$ is the matrix of the associated child. A label $h$ moves $E_z$ to $E_{z^h}$ by a specified isomorphism extending $\gamma_{i,h}$. These isomorphisms multiply exactly. Invertible semilinear maps $d_{z,h}:D_z\to D_{z^h}$ of the specified types are prescribed up to scalar and multiply up to scalar, with $d_{z,1}=1$. For the list of all arrows at the parent require
+\begin{equation}\label{eq:arrow}
+                     N_z(T_z\otimes d_{z,h})=S_i N'_{z^h},
+\end{equation}
+where $S_i$ is common to the list and the $T_z:Q_z\to Q_{z^h}$ are independent invertible maps of the prescribed types. We call such a list a \emph{batch}.
+\end{definition}
+
+\begin{lemma}\label{lem:arrows}
+Local work gives a transitive family of arrows covering all children. At each child the target dimensions over $K_i$ sum to at most $p$. Each arrow has a proper projected algebra on the domain. The prescribed data depend only on the child models. Every actual transition satisfies \eqref{eq:arrow} with its original $S_i$.
+\end{lemma}
+
+\begin{proof}
+We give the construction of \citep[Lemma~15.14]{YCL} in the coordinates of the leaf models. Initially $z$ denotes a child. If $J_z=\rad C_z\ne0$, the subspace $P(i)J_z$ is nonzero by faithfulness and proper by nilpotence. Take $Q_z=P(i)/P(i)J_z$ and $E_z=K_i$. Give the one-dimensional second factor the entrywise field motion. Reference maps take radicals to radicals. A homogeneous endomorphism of the domain must preserve the kernel of the quotient, giving a proper algebra.
+
+In the semisimple case use matrix units to decompose the action as
+\begin{equation}\label{eq:child}
+ P(i)=\bigoplus_a Q_{z,a}\otimes_{E_{z,a}} D_{z,a},\qquad
+ C_z=\prod_a\bigl(\End_{E_{z,a}}Q_{z,a}\otimes 1\bigr).
+\end{equation}
+Each $E_{z,a}$ is the center of a simple factor and $D_{z,a}$ is the image of its first diagonal matrix unit. Every factor occurs by faithfulness. Reference maps transport factors and centers. Remove the field map and an implementation of the matrix algebra isomorphism on the first factor. The remaining map commutes with the matrix units. It preserves the diagonal images and is the same on all of them under the identifications by off-diagonal units. Restoring the field map gives a tensor of two semilinear maps of the indicated type.
+
+The first implementation is unique up to scalar, so the second map is determined projectively. A change by a child unit changes only the free first factor. This proves the required multiplication rules on permutations. Take a fixed orbit on the pairs $(z,a)$ and use the corresponding summand projections. The orbit meets every child and the sum of target dimensions at each child is at most $p$. If there is more than one summand, the domain endomorphisms preserve a nonzero proper kernel. For a single summand their algebra in reference coordinates is exactly the given proper $C_z$.
+
+Finally \eqref{eq:leaf} gives $V_z S_i=c U_{z,h}V'_{z^h}$ with $c\in C_z^\times$. In either case we have
+\begin{equation*}
+       S_i (V'_{z^h})^{-1}\pi_{z^h}=V_z^{-1}c U_{z,h}\pi_{z^h}.
+\end{equation*}
+This gives \eqref{eq:arrow}, since $cU_{z,h}$ induces the requisite quotient or tensor map. Replacing $V_z$ by a different representative changes only the free output map. Conjugating the proper domain algebra by the coordinate change preserves properness.
+\end{proof}
+
+\begin{lemma}\label{lem:batchfixed}
+For the arrows constructed in Lemma~\ref{lem:arrows}, the batch classes at the parents form an equivariant table. A fixed table gives new leaf conditions at the parents with proper algebras over the center fields and reference cosets on permutations. This takes local work without recursive requests.
+\end{lemma}
+
+\begin{proof}
+For a prescribed movement use arbitrary maps of the correct types on the common domain and the free first factors. Two choices differ by the independent output units and the common domain unit. The first factors absorb the scalar discrepancies of the second ones. Thus the classes have genuine movement, and \eqref{eq:arrow} proves equivariance. After the indicated movement, tests and representatives use Lemma~\ref{lem:pure} with the full domain algebra and the separate first-factor algebras.
+
+For a fixed table take a model at every parent. Its homogeneous equations and the transport of their solutions under a batch witness are
+\begin{equation*}
+          aN_z=N_z(b_z\otimes 1),\qquad
+          a\longmapsto S^{-1}aS,\qquad
+          b_z\longmapsto T_z^{-1}b_z T_z .
+\end{equation*}
+Substitution works also for singular solutions, and the inverse gives equality of the algebras. On the domain the projection is the intersection of the individual proper algebras since the $b_z$ are independent. It contains the center field. Every projected unit lifts by Lemma~\ref{lem:unitlift}. An identity-word scalar works by taking the same scalar on every first factor. Lemma~\ref{lem:arrows} supplies the original $S_i$ on every arrow at every copy. Hence the full hypothesis of Lemma~\ref{lem:models} holds, even for overlapping subsets. The new cosets descend to permutations since the algebras contain the scalars.
+\end{proof}
+
+\section{A moving table on a large level}
+
+A failure of the test in Lemma~\ref{lem:batchfixed} calls for canonical representatives under a row stabilizer. The free maps in \eqref{eq:arrow} need not commute with the label action. We make them part of a larger conjugation problem, with a single variable operator describing all the current arrows.
+
+\begin{lemma}\label{lem:batchvector}
+For the family of Lemma~\ref{lem:arrows}, fix a reference parent over $i$ and let $G$ be the kernel of its stabilizer on $K=K_i$. Let $L$ be the total target dimension over $K$ at that parent. In local work one can encode the batch for $G$ by a vector as in Definition~\ref{def:units} over $K$ of dimension at most $2^{O(s)}(p+L)^2$. The data of the action are fixed. The equivalence \eqref{eq:decoding} holds for each label of $G$.
+\end{lemma}
+
+\begin{proof}
+Put $W_1=\bigoplus_z Q_z\otimes_{E_z}D_z$ at this parent. The maps of $G$ on the $E_z$ are over $K$ and the second factors have prescribed projective motion by Lemma~\ref{lem:arrows}. This is precisely the motion in \citep[Definitions~14.10 and~14.11]{YCL}. By \citep[Proposition~14.15]{YCL} obtain a space $U$ with summand $W_1$, a permutation module $B$ and fixed operators $\eps:B\to\End_K U$ with
+\begin{equation*}
+              \dim_K U\Le 2^{O(s)}L,\qquad
+              \dim_K B\Le 2^{O(s)}+\lceil\log q\rceil ,
+\end{equation*}
+where $q$ is the number of $G$-orbits of arrows at the parent. The arrows belong to one transitive family under $H$, so $q\Le |H|\Le s!$. Fixed parameters specify the identity and the projection onto $W_1$. For each $h\in G$, consider the intertwining equations
+\begin{equation*}
+                       \eps(t)D=D\eps(t^h)\qquad(t\in B).
+\end{equation*}
+Restriction to $W_1$ maps their solutions bijectively onto the maps $\bigoplus_z T_z\otimes d_{z,h}$ with arbitrary first factors of the given types. This includes singular factors and preserves invertibility in both directions. The construction has not used the current values of the arrows.
+
+On $P(i)\oplus U$ extend the operators by zero and add three fixed parameters. They specify the identity, the projection onto $P(i)$ and a map with sole nonzero block given by the list of arrows from $P(i)$ to $W_1$. Only the value at the last parameter varies. The new operator map $E_N$ is a vector in
+\begin{equation*}
+                  \Hom_K\bigl(B\oplus K^3,\End_K(P(i)\oplus U)\bigr).
+\end{equation*}
+Labels act on the argument by $t\mapsto t^{h^{-1}}$. It commutes with left and right multiplication on the operator values by the two full matrix algebras, using opposite multiplication on the left.
+
+The identity parameter forces the two units to be inverses. For right unit $S_*$ we get
+\begin{equation*}
+                 E_N(t) S_*= S_* E_{N'}(t^h)\qquad(t\in B\oplus K^3).
+\end{equation*}
+The projection forces $S_*=S\oplus D$. The operators on $U$ give precisely the allowed output maps and the last parameter imposes \eqref{eq:arrow}. Conversely the output map of a batch witness has an invertible extension to $U$, giving such an $S_*$. This proves the equivalence. The dimension is $(\dim_K B+3)(p+\dim_K U)^2$, as required.
+\end{proof}
+
+\begin{proposition}\label{prop:largelevels}
+For a sufficiently large absolute integer $C$ process internal levels of size at least $R_0$ from the bottom up. A moving table gives a strict restriction within case~\ref{case:component3}. Success through the roots gives a side restriction. If only the small roots remain, each of the $u<R_0$ roots has at most $s^2R_0$ children with proper algebras over the center fields, transitive as a single family. Successful levels use no recursive requests.
+\end{proposition}
+
+\begin{proof}
+Start each singleton occurrence with its underlying leaf. At a level of $b\Ge R_0$ parents use Lemmas~\ref{lem:arrows} and~\ref{lem:batchfixed}. Upon success keep only the new conditions. Inductively every actual transition uses its original map at all copies. If the roots succeed use Lemma~\ref{lem:oneleaf}. Lemma~\ref{lem:levelsize} bounds the small roots.
+
+At the first moving table choose a reference parent. Its stabilizer acts on the field with cyclic image of size at most $2^s$ by \citep[Lemma~14.22]{YCL}. Test the field map on a basis to compute the kernel $G$ and the cosets $rG$ by Lemma~\ref{lem:index}. On each coset first move the batch by $r$ and then use Lemma~\ref{lem:batchvector} with the same action data. Apply Lemmas~\ref{lem:decode} and~\ref{lem:rowtable}, comparing the recovered batch classes in the original reference coordinates and retaining all attaining labels. Even allowing a calculation per ordered pair of parents, there are at most $2^s b^2\Le b^3$ exact requests.
+
+Here $L\Le s^2 2^{8s}p$ by the child bound, independent of $C$. After charging the degree $\ell$ over $F$, the requested dimension $m'$ satisfies, by \eqref{eq:leafsize} and \eqref{eq:levelsize},
+\begin{equation*}
+    m'\Le 2^{D_1 s}\ell p^2
+       \Le 2^{(D_0+D_1)s}\mu v^{-1/2}
+       \Le 2^{(D_0+D_1)s}\mu b^{-7/32},
+\end{equation*}
+for an absolute $D_1$ independent of $C$. Choose $C\Ge8$ with $5C\Ge32(D_0+D_1)$. Since $b\Ge 2^{Cs}$ we get $m'\Le\mu b^{-1/16}$. The possible squaring of the number of leaves was charged only once, in \eqref{eq:levelsize}.
+
+The level sizes are polynomial in the original number of leaves. At every level the models use the original center spaces. Discard the temporary arrow spaces after each step. The level count in Lemma~\ref{lem:levelsize} therefore keeps the remaining work local.
+\end{proof}
+
+\section{The small roots}
+
+There are now $u<2^{Cs}$ centers with $n\Le s^2 2^{Cs}$ children per center, relabeling $n$ to count these children. We still have $\ell p^2\Le\mu$. A dimension decrease is no longer assured. We shall use the three independent parts of the permutation domain in Proposition~\ref{prop:normalization}.
+
+At a reference center $i_0$ put $K=K_{i_0}$ and
+\begin{equation*}
+          J=H_{i_0},\qquad J_0=\ker(\gamma:J\to\Aut_F K).
+\end{equation*}
+For any product $X$ of the three parts put $X_0=X\cap J_0$, normal in $J$. For a split $H=X\times Y$ we have
+\begin{equation}\label{eq:rootindex}
+ [H:J_0]\Le u2^s,\qquad [X:X_0]\Le u2^s,\qquad [H:X_0Y_0]\Le(u2^s)^2.
+\end{equation}
+Indeed the field image is abelian and the last index is the product of the two factor indices. Membership is tested on the support, the center and a field basis. Lemma~\ref{lem:index} gives the needed generators and cosets in the indicated ambient groups.
+
+Fix $g_j$ taking $i_0$ to $j$, with $g_{i_0}=1$. Identify fields by the given transports and natural spaces by fixed semilinear isomorphisms of these types. For spaces with genuine prescribed motion use the maps of $g_j$. For $h$ taking $j$ to $l$ the local label is $g_j h g_l^{-1}\in J$. Consecutive changes of coordinates cancel.
+
+\begin{lemma}\label{lem:smalloperators}
+Suppose the child algebras are semisimple. At each center one can construct a fixed space $D_i$ over $K_i$ of dimension $2^{O(s)}$ with genuine semilinear movement and a distinguished vector $1$ preserved by movement. There is a current linear map
+\begin{equation*}
+               \eps_i:D_i\longrightarrow\End_{K_i}P(i),
+\end{equation*}
+which takes $1$ to the identity and has a nonscalar value. Every actual transition satisfies
+\begin{equation}\label{eq:evaluation}
+                  \eps_i(t) S_i=S_i\eps'_{i^h}(t^h)\qquad(t\in D_i).
+\end{equation}
+This calculation is local and uses no recursive requests.
+\end{lemma}
+
+\begin{proof}
+Let $E_z$ be the centralizer of $C_z$ in $\End_{K_i}P(i)$. In \eqref{eq:child} it is the product of full matrix algebras on the multiplicity spaces over the corresponding extensions. Indeed a commuting map preserves the summands, respects each center and acts identically on the diagonal images under their identifications. Thus $E_z$ is semisimple. If it consisted only of $K_i$-scalars, there would be one summand, its field would be $K_i$ and its multiplicity one. This would make $C_z$ full.
+
+Conjugation by $U_{z,h}$ transports $E_z$ genuinely and semilinearly since the discrepancies in $C_z^\times$ centralize $E_z$. At a reference child the kernel of the stabilizer on $K_i$ has index at most $2^s$ and acts on $E_z$ by $K_i$-algebra automorphisms. Apply \citep[Lemma~14.28]{YCL} with $E_z$ and the one-dimensional scalar algebra, with the same identity. It gives an invariant subspace of dimension $2^{O(s)}$ containing a nonscalar. Take the $K_i$-span of its images under a transversal for the kernel to obtain a stabilizer-invariant space $T_z$ within the same bound. Transport it to all children.
+
+Use the direct sum and linear evaluation
+\begin{equation*}
+      D_i=K_i\oplus\bigoplus_{z\text{ over }i}T_z,\qquad
+      \eps_i(1)=1,\qquad
+      \eps_i(t)=V_z^{-1}tV_z\quad(t\in T_z).
+\end{equation*}
+Use the field movement on the first summand and the model conjugations on the others. The $T_z$ centralize $C_z$, so this is independent of the left unit choice in $V_z$. Substitute $V_z S_i=c U_{z,h} V'_{z^h}$ from \eqref{eq:leaf} to obtain \eqref{eq:evaluation}. A nonscalar remains nonscalar, and $n\Le 2^{O(s)}$ gives the bound.
+\end{proof}
+
+\section{Two ways to split the letters}
+
+The evaluations may still depend on all the letters. We seek a test in which the allowed changes of basis absorb the action of one part of the group. The choice of this part must agree on equivalent inputs.
+
+Write $D=D_{i_0}$, $a=\dim_K D$, $C_*=\Mat_p(K)$, and use common coordinates at the centers. On $Z=\Hom_K(D,C_*)$ we have the genuine semilinear right action
+\begin{equation*}
+                 (z\rho(h))(t)=\gamma_h\bigl(z(t^{h^{-1}})\bigr)
+                      \qquad(h\in J),
+\end{equation*}
+where $\gamma_h$ acts entrywise. Let $R_c,L_b$ act by right and left multiplication of values, so $(zL_bR_c)(t)=b z(t)c$. Denote the current evaluations in common coordinates by $z_j$. For an actual transition with local label $h$ and map given by field movement followed by a linear matrix $S$, equation \eqref{eq:evaluation} gives
+\begin{equation}\label{eq:local}
+               z'_l=S^{-1}(z_j\rho(h))S,\qquad
+               (h,S)(k,R)=(hk,\gamma_k(S)R).
+\end{equation}
+
+In what follows we may replace $Z$ by a fixed subspace stable under $\rho(J)$ and both multiplication algebras and containing all the evaluations. The evaluation map $\Lambda:Z\to C_*$, given by $\Lambda(z)=z(1)$, satisfies
+\begin{equation*}
+        \Lambda(z_j)=1,\qquad
+        \Lambda(zL_bR_c)=b\Lambda(z)c,\qquad
+        \Lambda(z\rho(h))=\gamma_h(\Lambda(z)).
+\end{equation*}
+Both multiplication actions remain faithful by applying them to $z_j$. Moreover the two independent units in a transition between evaluations must be inverse matrices.
+
+\begin{lemma}\label{lem:rootsplit}
+In local work without recursive requests we can restrict the labels or one side, or choose two splits $H=X\times Y$ into products of the three parts. Each side uses between $s/4$ and $3s/4$ letters. For each split define the unital algebras on the current $Z$ by
+\begin{equation}\label{eq:rootut}
+  A_0=R_{C_*},\quad B_0=L_{C_*},\quad
+  U=\langle A_0,\rho(X_0)\rangle_K,\quad
+  T=\langle B_0,\rho(Y_0)\rangle_K .
+\end{equation}
+Then $U$ and $T$ commute and are normalized semilinearly by $\rho(J)$. For every nonzero $z\in Z$ at least one of the two splits has $zU\cap zT\ne Z$.
+\end{lemma}
+
+\begin{proof}
+We adapt the two splits of \citep[Proposition~15.3]{YCL}, choosing both from fixed data. For each part $H_d$ inspect $\rho(H_d\cap J_0)$ on the current space. If all three images are abelian, each has order at most $2^s$ by \citep[Lemma~14.22]{YCL}. Their joint source has index at most $(u2^s)^3$ in $H$ by \eqref{eq:rootindex}. Hence $|\rho(J)|\Le 2^{6s}u^3$.
+
+In this case form the table of evaluations modulo simultaneous conjugation at each center. Its movement is given by \eqref{eq:local}. Conjugation can be handled by Theorem~\ref{thm:units} on the full map space with its two actions of $C_*$. Traverse the row orbits by Lemma~\ref{lem:rowtable}, using the original labels, including the kernel. A moving table gives a strict restriction. In a fixed table take conjugation models. The stabilizer algebra centralizes all model values, so is proper by Lemma~\ref{lem:smalloperators}. The whole algebra is transported by semilinear conjugation by \eqref{eq:local}. Every actual endpoint intertwines all values by \eqref{eq:evaluation} and every identity-word scalar does so at the identity. Lemmas~\ref{lem:models} and~\ref{lem:oneleaf} give a side restriction.
+
+Otherwise select a part $H_d$ with nonabelian image of $H_d\cap J_0$. For the first $X$ take another part alone. For the second $X$ add $H_d$ to it. Each $Y$ is the complementary product. The groups $X_0,Y_0$ commute, act linearly with trivial field motion and are normal in $J$. The multiplication algebras are preserved by semilinear conjugation. These facts give the claimed properties of \eqref{eq:rootut}.
+
+If both intersections were full, evaluation at $z$ on the larger first algebra would be injective. As in \citep[Proposition~14.23]{YCL}, $zf=0$ for an element $f$ of this algebra implies $(zT)f=0$ by commutation and $zT=Z$. The smaller first algebra is contained in the larger one and already has image $Z$ at $z$. They must coincide. But the added nonabelian image lies in the larger algebra and centralizes the smaller one. It would therefore be abelian, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:rootfeatures}
+For a split in Lemma~\ref{lem:rootsplit} form the two tables on centers with rows
+\begin{equation*}
+                z_jT\pmod{R_{C_*^\times}},\qquad
+                z_jU\pmod{L_{C_*^\times}} .
+\end{equation*}
+These tables have genuine movement. A moving table gives a strict restriction in case~\ref{case:component4}. If both are fixed, local work alone gives a side restriction or one common subspace equal to both $z_jT$ and $z_jU$ at every center, stable under both multiplication algebras and $\rho(J)$ and fixed across equivalent inputs.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:local} the actual subspaces move as
+\begin{equation}\label{eq:rootfeatures}
+              z'_lT=(z_jT)\rho(h)R_S,\qquad
+              z'_lU=(z_jU)\rho(h)L_{S^{-1}} .
+\end{equation}
+In the first identity $L_{S^{-1}}\in T^\times$ and $R_S$ commutes with $T$. The other identity exchanges the roles. The semilinear action preserves each multiplication algebra, so the classes have genuine motion. Specified tests use Corollary~\ref{cor:subspaces} after the known movement.
+
+If the first table moves use left cosets $r(X_0Y_0)$ in $J$. First apply $\rho(r)$. For $\sigma\in X_0$ and $\tau\in Y_0$,
+\begin{equation*}
+            (zT)\rho(r\sigma\tau)R_S
+                    =\bigl((z\rho(r))\rho(\sigma)R_S\bigr)T.
+\end{equation*}
+Indeed $\rho(r)$ normalizes $T$, $\rho(\sigma)$ and $R_S$ commute with $T$ and $\rho(\tau)\in T^\times$. By Lemma~\ref{lem:unitlift} two vectors generate the same cyclic $T$-space precisely when they differ by a unit of $T$. Thus a vector problem on $Z$ with group $X_0$, coefficients $A_0,T$ and vector $z\rho(r)$ preserves equivalence for each $\sigma$. The group acts linearly and commutes with both algebras. A different generator of the subspace gives the same unit class. For the second table use $Y_0$ and coefficients $B_0,U$.
+
+Apply Lemma~\ref{lem:decode}. For an exact transporter $D_r$ in the retained group the whole label set of the branch is $rD_rY_0$ for the first table and $rX_0D_r$ for the second. In each case the omitted factor is restored in full. Compare the recovered classes by Lemma~\ref{lem:branches} and use Lemma~\ref{lem:rowtable}. By \eqref{eq:rootindex} there are at most $u^2(u2^s)^2$ exact requests, allowing one calculation per ordered pair of centers. Each uses a faithful permutation representation on the retained part, at most $3s/4$ letters, and charged dimension at most $\ell p^2a\Le 2^{O(s)}\mu$.
+
+Suppose both tables are fixed. At an actual position the two homogeneous algebras are
+\begin{equation*}
+        C_{j,1}=\{c\in C_*:z_j R_c\in z_jT\},\qquad
+        C_{j,2}=\{b\in C_*:z_j L_b\in z_jU\}.
+\end{equation*}
+These are the full preserving algebras because the multiplications commute with the respective cyclic algebras. Formula \eqref{eq:rootfeatures} transports either coefficient algebra by $a_0\mapsto S^{-1}\gamma_h(a_0)S$, including the singular elements. Properness of either algebra is uniform over the centers by fixedness.
+
+If one is proper take the corresponding subspace models by Corollary~\ref{cor:subspaces}. Read the endpoint as the field motion followed by $S$. In the second table one must invert the coefficient acting on the left to read $S$. This convention respects composition, since $L_aL_b=L_{ba}$ and
+\begin{equation*}
+                 L_{\gamma_k(S^{-1})} L_{R^{-1}}
+                          =L_{(\gamma_k(S)R)^{-1}} .
+\end{equation*}
+The algebra itself is computed by the displayed inclusions, and inverting units preserves the stabilizer. Both algebras contain the center field. Equation \eqref{eq:rootfeatures} supplies the original endpoint in either convention, including on identity words. Apply Lemmas~\ref{lem:models} and~\ref{lem:oneleaf}.
+
+If both are full, all the corresponding pure units preserve the two subspaces. The tables are fixed. The move $g_j^{-1}g_l$ from $j$ to $l$ has trivial local label, so in the chosen coordinates all $z_jT$ agree and all $z_jU$ agree. Each common space is stable under $\rho(J)$ by the same argument with arbitrary local labels. Thus $z_jT$ is stable under $U$ as well as $T$, and $z_jU$ under $T$ as well as $U$. Each contains $z_j$, giving the two inclusions and equality. The subspace is unchanged on equivalent inputs by \eqref{eq:rootfeatures}.
+\end{proof}
+
+\begin{proposition}\label{prop:semisimpleroot}
+For small roots with semisimple children one can restrict one side or give a strict label restriction within case~\ref{case:component4}. All other work is local.
+\end{proposition}
+
+\begin{proof}
+Use Lemma~\ref{lem:smalloperators} and common coordinates. At every current space apply Lemma~\ref{lem:rootsplit} afresh. If it supplies two candidates try them in fixed order. For each candidate test the two entire tables of Lemma~\ref{lem:rootfeatures}. A moving table or a proper preserving algebra ends the calculation. Otherwise pass to the common subspace if it is proper, and try the next candidate if it is all of $Z$.
+
+These choices depend only on fixed data and invariant table outcomes. In particular we do not select a split by inspecting one source evaluation before the tests. If neither candidate gave an answer or a proper subspace, both intersections in Lemma~\ref{lem:rootsplit} would be full at the same nonzero evaluation. This is impossible. In a smaller space use a fixed basis and retain the evaluations and identity coordinate. The image of $\rho$ can shrink, which accounts for the repeated test.
+
+Every repetition strictly lowers the dimension, initially $p^2 a$ with $a\Le2^{O(s)}$. All work remains local apart from the possible requests on exit at the first moving table.
+\end{proof}
+
+\section{Children with a nonzero radical}
+
+When the child algebras have a radical, a single invariant subspace per child replaces the small spaces of operators. We first relax the common map separately on blocks of children. We can then remove one entire factor of the group in each of two successive table tests.
+
+\begin{lemma}\label{lem:subspacetuple}
+Let a group act trivially on $K_i$ and permute $n'$ indices. A tuple of subspaces $L_z\Le P(i)$ modulo a common linear unit has an encoding satisfying \eqref{eq:decoding} for every label, with the total dimension of the subspaces as a mark and charged vector dimension at most $\ell(n')^2p^2$.
+\end{lemma}
+
+\begin{proof}
+Take a row basis $D$ of the external direct sum $\bigoplus_z L_z$ in $n'$ copies of $P(i)$. Keep the rank $r$ as the mark. At rank zero no further condition is needed. Otherwise the vector transitions are
+\begin{equation*}
+               D\longmapsto B D P_h\diag(S,\ldots,S),
+               \qquad B\in\GL_r(K_i),\quad S\in\GL_p(K_i),
+\end{equation*}
+where $P_h$ permutes the blocks. The left algebra uses opposite multiplication. Both algebras commute with the label action and with each other. A basis change is absorbed in $B$. Equality of row spaces gives equality of all their projections, and conversely equality of the moved subspaces gives equality of the direct sums. The charged dimension is $\ell r n'p$ with $r\Le n'p$.
+\end{proof}
+
+\begin{proposition}\label{prop:radicalroot}
+Proposition~\ref{prop:semisimpleroot} extends to small roots with nonsemisimple child algebras.
+\end{proposition}
+
+\begin{proof}
+At a child $z$ over $i$ use
+\begin{equation*}
+                         L_z=P(i)(\rad C_z)V_z .
+\end{equation*}
+This subspace is nonzero by faithfulness and proper by nilpotence. The radical is an ideal, so the choice of left unit on $V_z$ has no effect. Conjugation transports radicals, giving $L_z S_i=L'_{z^h}$ by \eqref{eq:leaf}.
+
+Take $H=X\times Y$ with one part for $X$. At $i$ let $X_i,Y_i$ be the subgroups of the two factors fixing $i$ with trivial field motion. They commute and $[H:X_iY_i]\Le(u2^s)^2$ by \eqref{eq:rootindex} at $i$. The two families transport by conjugation. The $X_i$-orbits $B$ of children at $i$ therefore form, over all $i$, a transitive family of blocks.
+
+First use the tuple of subspaces in each block modulo one common unit per block. For specified tests apply the known permutation and field movement and then Corollary~\ref{cor:subspaces}. If the table moves, fix a reference block $B$ at $i$ and $z_0\in B$. In its stabilizer $H_B$ use
+\begin{equation*}
+                        N_B=X_i(Y_i)_{z_0}.
+\end{equation*}
+The second factor fixes every $z=z_0^x$ for $x\in X_i$ by commutation. Both factors fix the field pointwise and $[H_B:N_B]\Le(u2^s)^2 n$. On a coset $rN_B$ move the row by $r$ first. Apply Lemma~\ref{lem:subspacetuple} on $X_i$ alone. An exact label set $D_r$ gives the branch set $rD_r(Y_i)_{z_0}$. Restore and merge rows by Lemmas~\ref{lem:decode} and~\ref{lem:rowtable}.
+
+If the block table is fixed, choose subspace models $(L_z^0)_{z\in B}$ with preserving algebras
+\begin{equation*}
+       C_B=\{a\in\End_{K_i}P(i):L_z^0a\subseteq L_z^0
+                                      \text{ for all }z\in B\}.
+\end{equation*}
+They are proper since each subspace is nonzero and proper. The equations transport by conjugation, including singular solutions. The original $S_i$ works on the entire tuple in every block, and scalars preserve all subspaces. Lemma~\ref{lem:models} gives new leaf conditions at the blocks with witnesses $V_B$. If the $C_B$ are semisimple, apply Proposition~\ref{prop:semisimpleroot} with these children. Their number has not increased.
+
+Otherwise form $P(i)(\rad C_B)V_B$ for each block. Test the table at the centers with a common map for all blocks at a center. If it moves, take cosets $rX_iY_i$ in $H_i$ at a reference center. After the move by $r$, the group $X_i$ fixes every block and acts trivially on the field. Use Lemma~\ref{lem:subspacetuple} on $Y_i$ and restore the label set as $rX_iD_r$. For a fixed table the same subspace calculation gives a proper preserving algebra, this time one per center. The original map still works on every block by \eqref{eq:leaf} for $V_B$. Lemmas~\ref{lem:models} and~\ref{lem:oneleaf} give the side restriction.
+
+Transitivity makes each radical test uniform. At most one step uses recursive requests. In either subspace test, even for all row pairs, there are at most $(un)^2(u2^s)^2 n=2^{O(s)}$ requests. Each has charged dimension at most $\ell n^2p^2\Le 2^{O(s)}\mu$ and uses at most $3s/4$ letters.
+\end{proof}
+
+\section{The component calculation}
+
+The three tests require different information. A restriction needs a condition respected by all actual transitions. A recursive computation of a row class needs equivalence for every label in the row group. A certificate of fullness requires the simultaneous realization of all the conditions used in the test.
+
+\begin{proposition}\label{prop:synchronize}
+A leaf family satisfying \eqref{eq:leafsize} gives a side restriction or a strict label restriction within case~\ref{case:component3} or~\ref{case:component4}, possibly without requests. All other work is local.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:leafpairs} and then Proposition~\ref{prop:largelevels} to the forest of occurrences. At any remaining small roots all child algebras are semisimple or all have nonzero radical, by conjugacy and transitivity. Use Proposition~\ref{prop:semisimpleroot} or~\ref{prop:radicalroot}. At every successful step the new condition still holds with the original map in all occurrences. Only the first moving table needing recursive row calculations uses any requests.
+\end{proof}
+
+\begin{theorem}\label{thm:component}
+For a component in Definition~\ref{def:component} one can deterministically certify fullness, give a strict restriction on the labels or restrict one side as in Definition~\ref{def:side}. The requests obey cases~\ref{case:component1}--\ref{case:component4}. All remaining work takes $2^{O(s)}N^{O(1)}$ bit operations.
+\end{theorem}
+
+\begin{proof}
+Zero is full. Otherwise apply Lemma~\ref{lem:rectangle}. For a fixed table inspect the edge algebras of its models in fixed order. A proper projection gives Lemma~\ref{lem:properend}. If all projections are full, use Lemmas~\ref{lem:edgemaps}, \ref{lem:options} and~\ref{lem:proportional}. Unless this gives a strict restriction or proves fullness, apply Proposition~\ref{prop:pairrows} to the first failing orbit. Both constructions of leaves give \eqref{eq:leafsize} with a common absolute constant. Apply Proposition~\ref{prop:synchronize}.
+
+In the fullness test the simultaneous equations suffice by independence of endpoint choices at a fixed word. For side restrictions we used necessity with the original maps. Graph and model choices come from fixed data or tables already fixed as indexed classes. Only previously fixed ratios enter the motion of an option prefix. A step using requests always gives a strict restriction and ends the calculation. In particular a direct singleton request is known nonfull, and all other recursive comparisons recover the complete label sets.
+
+There are at most as many path stages as vertices and polynomially many options and pairs at a stage. Leaf pairs and the forest of occurrences have polynomial total size in the explicit dimensions. In \eqref{eq:child} every extension has degree at most $p$ over its center field $K_i$. Enlarged spaces serve only for local work and the specified requests. The stated bound follows from the preceding estimates and Lemmas~\ref{lem:pure} and~\ref{lem:rowtable}.
+\end{proof}

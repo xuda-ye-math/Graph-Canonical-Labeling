@@ -1,0 +1,307 @@
+\chapter{Choosing an image and retaining the maps}\label{ch:choices}
+
+Suppose that the first part of an object has been put in canonical form. Two ways of reaching that form may give different values for the next part. We describe precisely which maps must remain available, and how they can be represented when a group is given on a larger set than the one on which it acts. We first fix the cost of manipulating these representations.
+
+\section{Bit cost and the parameter}
+
+We use adjacency lists at the graph interface. A concrete encoding is useful for specifying the cost of the group output, even when the graph has no edges. Put $u(i)=1^i0$ for a nonnegative integer $i$. Encode a label $i$ by $u(i+1)$ and a list of length $k$ by $u(k)$ followed by the codes of its entries. A vector includes its length. The graph word consists of $u(n)$ and the vector of its rows in vertex order. The output consists of the graph word of $C(G)$ with each row sorted increasingly, the image vector of $\lambda_G$ and a list of image vectors of generators of $\Aut(G)$. No bits follow these fields. The empty graph has input $00$ and output $0000$.
+
+Use a deterministic machine with a fixed finite number of bit stacks and initially zero memory indexed by bit strings. The first stack holds the input initially and the second gives the output at termination. A push, pop, test or elementary control step costs one. Reading or writing a bit at address $w$ costs $|w|+2$. Include both the input and output lengths in the charge.
+
+% PP 1_model/1_target::def::uniform
+The bound to be proved for a single program, with absolute positive integers $C_0,a,C$, is
+\begin{equation}\label{eq:strict}
+         T(n,d)\Le C_0\,2^{a\lceil\log(d+2)\rceil^2}(n+2)^C
+                 \qquad(n,d\Ge0).
+\end{equation}
+Here $T(n,d)$ takes the maximum over all presentations of graphs of order $n$ and maximum degree at most $d$. The program can compute $D=\max\{5,\Delta(G)\}$.
+
+\begin{lemma}\label{lem:coding}
+A bound polynomial in $Q_D(n+2)$ for the calculation with binary coordinates suffices for \eqref{eq:strict}. The same bound applies with binary row lengths and labels at the interface.
+\end{lemma}
+
+\begin{proof}
+The graph word has length at most $2(n+1)+n(n+1)^2$. Each permutation vector uses at most $b=(n+1)^2$ bits. The remaining output needs at most $b+(b+1)+b^2$ bits. Reading the degree, checking reciprocity, sorting the final lists and converting encodings take polynomial time in $n+2$. One can retain $u(n)$ and use $\lceil\log(n+2)\rceil$ bits per label and row length and $\lceil\log(b+1)\rceil$ bits for the generator count. Finally,
+\begin{equation*}
+             \lceil\log(D+2)\rceil^2\Le 9+\lceil\log(d+2)\rceil^2 .
+\end{equation*}
+The first summand contributes an absolute factor.
+\end{proof}
+
+For the other algorithms take $N$ to be 16 plus the total bit length of the explicit data, the degrees of the permutation covers, the sizes of the sets on which actions are supplied, the dimensions of the spaces and the values of the parameters in the bound. For a finite field include the characteristic $p$ and its absolute degree at value. We count group orders in binary. For a family given by lists we count all the lists. In particular $N\Ge d+2$ for \eqref{eq:qd}. Internal words have binary length fields with a self-delimiting encoding. We compare words lexicographically, sort sets without repetitions, and use the reduced row echelon basis of a subspace in the given coordinates. The description of a field includes a prime-field basis and the coordinates of all products of its basis vectors. Multiplication in these coordinates, powering by repeated squaring and solving linear systems have polynomial bit cost in the given sizes and the bit lengths of the exponents.
+
+When using a procedure whose cost will be established later, distinguish its fixed data from its moving input. On fixed data a canonical choice must use one rule throughout the calculation. A witness for this choice can be arbitrary. Each caller must work for every permitted witness. We include the cost of forming a request and of using its answer in the local work of the caller. Writing the answer belongs to the callee.
+
+% PP 1_model/2_machine::lem::accounts
+\begin{lemma}\label{lem:account}
+Suppose a calculation takes local work $w$ and makes at most $b$ requests. If each request is implemented with local work at most $w'$ and at most $b'$ further requests, each of size at most $h'$, the resulting bounds are $w+bw'$ for local work, $bb'$ for the number of requests and $h'$ for their size.
+\end{lemma}
+
+\begin{proof}
+Fix the choice rules. Insert the actual computations in the order in which the calls occur. Each reply is valid for the continuation reached, even when it determines the next request. Sum the local work and concatenate the lists of further requests, counting every occurrence.
+\end{proof}
+
+For a common parameter $d$, a fixed number of such substitutions preserves polynomial cost in $\Qd N$ when the intervening sizes are polynomial in $\Qd N$. We often need the count bound in a smaller variable. In particular a faithful double coset request with groups $H,A,B$ and member $x$ on $s$ points can be sent as three compressed generating lists of at most $(s+1)^2$ permutations each and a single further permutation. Their bit length is $O((s+2)^3\log(s+2))$. The caller keeps the maps to the previous action.
+
+\begin{lemma}\label{lem:paths}
+In a rooted tree of height $h$, give the root weight one and divide each internal weight among the children in positive proportions summing to one. If along every path from root to leaf the proportions $q$ satisfy $\sum\log(1/q)\Le B$, there are at most $2^B$ leaves and at most $(h+1)2^B$ vertices.
+\end{lemma}
+
+\begin{proof}
+The leaf weights sum to one and each is at least $2^{-B}$. Root-to-leaf paths cover the tree.
+\end{proof}
+
+For equal shares at a split into $k$ children the summand is $\log k$. In applying this estimate we first add all local costs, including data movement. A computation of total bit cost $B$ on the explicit tables, stacks and subroutine records can be realized on the stated machine with polynomial overhead in $B+1$. Number the records as they are created and keep return addresses and record numbers on stacks. Even a scan of the occupied address-value pairs, comparing addresses bit by bit, has polynomial cost per access since all allocations and all bits written were charged. We apply this simulation once to the entire computation.
+
+\section{Fibers and subgroups}
+
+Let $G$ act on the right on encoded objects. The ambient coordinates, action and distinguished subgroups are fixed while $x$ varies. A canonical image $z=c(x)$ lies in $x^G$ and is constant on that orbit. A \emph{full answer} also includes a map $t$ with $x^t=z$ and generators of either stabilizer. For the set $T_G(x,z)$ of maps from $x$ to $z$,
+\begin{equation}\label{eq:transport}
+          T_G(x,z)=G_x t=tG_z,\qquad G_z=t^{-1}G_xt .
+\end{equation}
+Composition with $t^{-1}$ gives both identities. The kernel of the action belongs to both stabilizers.
+
+% PP 2_groups/1_actions::lem::fiber
+\begin{lemma}\label{lem:fiber}
+Let $f$ be equivariant and let $f(x)^t=z$ be a canonical choice for the projection. Then
+\begin{equation*}
+                     x^G\cap f^{-1}(z)=(x^t)^{G_z}.
+\end{equation*}
+A canonical choice in this last orbit with fixed target data gives a canonical image of $x$. Its stabilizer in $G_z$ is its full stabilizer in $G$.
+\end{lemma}
+
+\begin{proof}
+An element $u$ reaches the fiber if and only if $t^{-1}u\in G_z$. The intersection is the same for $x$ and $x^g$, and a map fixing a point of the intersection fixes its projection. Multiplication on the left by $t$ gives all transporters from $x$ to the final choice.
+\end{proof}
+
+We may therefore process a fixed list of projections in order. At every step we move the entire object and retain the stabilizer of all chosen targets. If these projections separate the objects, the last image is determined by its projections.
+
+\begin{lemma}\label{lem:branches}
+Fix $K\Le G$ and take one $r$ from each coset $rK$. Compute the same $K$-canonical choice for every $x^r$. Compare only the images and retain all branches attaining the least encoded image. That image is canonical for $G$. From full answers in the tied branches one obtains a full answer for $G$.
+\end{lemma}
+
+\begin{proof}
+Left multiplication by $g$ permutes the cosets, so the multiset of $K$-orbits reached by $x^g$ is unchanged. A branch can reach the least answer $z$ precisely when it belongs to the same $K$-orbit as a winning branch. Every such branch returns $z$.
+
+Multiply the branch transporters on the left by the respective $r$. Write the resulting cosets as $L_i t_i$ over all winning indices and choose $t$ in their union. This union is $T_G(x,z)$. Translating it on the right by $t^{-1}$ gives $G_x$. Each $t_i t^{-1}$ belongs to $G_x$, so each $L_i$ does as well, and
+\begin{equation*}
+                        G_x=\langle L_i,t_i t^{-1}:i\text{ wins}\rangle .
+\end{equation*}
+Conjugation gives the target stabilizer by \eqref{eq:transport}.
+\end{proof}
+
+If an object $w$ includes a name $i$ on which the group acts, first send $i$ to the first name in its orbit. Choose the rest under that name stabilizer by Lemma~\ref{lem:fiber}. For $w^t=z$ store the record
+\begin{equation}\label{eq:named}
+                          \bigl(z,G_z t^{-1}\bigr).
+\end{equation}
+It determines $w$, since every element of the second entry sends $z$ to $w$. Under $w\mapsto w^g$ this entry becomes $G_z t^{-1}g$. This construction includes an action on the content of the record by the stabilizer of its name.
+
+\begin{definition}\label{def:restriction}
+A \emph{strict restriction} for an orbit of size greater than one consists of a coset $C(x)=t_x K_x$ with $K_x<G$ such that
+\begin{equation}\label{eq:restriction}
+                C(x^g)=g^{-1}C(x)\qquad(g\in G).
+\end{equation}
+A restriction procedure either reports a singleton orbit correctly or returns such a coset.
+\end{definition}
+
+The subgroup $C(x)^{-1}C(x)$ is constant on the orbit. Fixing a canonical value of any equivariant projection that is nonconstant on the orbit gives an example.
+
+\begin{lemma}\label{lem:restart}
+A strict restriction on an equivariant projection through a quotient lifts to one on the original object. If restriction is available also for the successive subgroups acting on that object, at most $\lfloor\log |G|\rfloor$ strict steps suffice for a full answer.
+\end{lemma}
+
+\begin{proof}
+Under a surjection the full preimage of a proper coset is a proper coset. Equivariance gives \eqref{eq:restriction} for this preimage. For a single step we have
+\begin{equation*}
+             K_{x^g}=K_x,\qquad t_x^{-1}g t_{x^g}\in K_x .
+\end{equation*}
+Thus $x^{t_x}$ and $(x^g)^{t_{x^g}}$ are in one orbit of the same subgroup. Recompute the fixed data from that subgroup and use the entire object in its new position. Taking $g\in G_x$ shows that the stabilizer of $x^{t_x}$ in $G$ lies in $K_x$. The same holds at every point of its $K_x$-orbit by conjugation. Consequently all maps to a later target lie in $t_xK_x$. Induction gives the full answer, using the identity and the current group for a singleton. Each strict step at least halves the group order.
+\end{proof}
+
+\section{Permutation quotients}
+
+An action can have a large kernel. We keep a cover on which the group operations are effective, and apply the hypothesis on composition factors at the quotient where a choice or intersection takes place.
+
+\begin{definition}\label{def:quotient}
+A permutation presentation of $H$ consists of $L\Le S_v$ and $R\unlhd L$ given by generators, with $H=L/R$ and quotient map $\pi$. The presentation is faithful if $R=1$. Elements of $H$ are given by lifts and subgroups by their full preimages. A coset is given by its subgroup and one representative. A section $U/B$ of $H$, where $B\unlhd U\Le H$, is presented by lifting both subgroups. A supplied homomorphism gives images of the generators satisfying the relations and killing the denominator.
+\end{definition}
+
+The ordered cover, denominator, coordinates and maps describing an action are part of its fixed data. Whenever a new group is determined by the fixed data or by an already chosen target, use the fixed encoding below before making choices with it. A change of generators alone must have no effect on those choices.
+
+\begin{lemma}\label{lem:closure}
+The class $\Gd$ is closed under sections, extensions and finite direct products. Every prime divisor of the order of a member is at most $d$.
+\end{lemma}
+
+\begin{proof}
+For a simple section $T$ of $S_d$ choose $Y\Le S_d$ of least order admitting a surjection onto $T$. The stabilizer in $Y$ of a moved point has proper image, of index at most $d$. The coset action of $T$ is nontrivial and therefore faithful. Intersecting a composition series with a subgroup gives successive factors embedded in the old factors. Refinement now gives simple sections of $S_d$, which embed in $S_d$ by the preceding argument. In a quotient some of the original factors disappear and in an extension the two lists concatenate. The assertion about primes follows from divisibility by $d!$ for the order of each factor.
+\end{proof}
+
+\begin{lemma}\label{lem:presentation}
+On a permutation cover of degree $v$, membership, order, point orbits, pointwise stabilizers and constructive membership have deterministic polynomial cost. Every subgroup has a computable fixed encoding by at most $(v+1)^2$ generators, and every coset has a fixed encoding. For homomorphisms between permutation presentations we can compute images, kernels, lifts of elements of the image and full preimages of subgroups and cosets contained in the image in polynomial time.
+\end{lemma}
+
+\begin{proof}
+Use the stabilizer chain and straight-line programs of \citep[Lemmas~3.3 and~3.4]{YCL}. An instruction can use any earlier value, so one can evaluate the programs in a supplied action without expanding words.
+
+At level $i$ of a chain fixing the preceding points, take for each feasible image of point $i$ the lexicographically first permutation having that image. With a prefix fixed, the feasible images at the next point are a point orbit transported by one solution of the prefix. Update that solution by a point transporter and continue with the next pointwise stabilizer. This computes the least completion and works also inside a given coset. To generate the subgroup, cancel the next image by multiplying on the right by the inverse of the representative for that image. This fixes one more point. At most $v^2$ representatives suffice, and an empty chain represents the trivial group. For a quotient apply this procedure to the full preimages. Use the least element of the lifted coset as its representative.
+
+For a map $L/R\to M/S$ form the subgroup on disjoint covers generated by paired generators and by $R\times 1$ and $1\times S$. The second projection is the full preimage of the image. The pointwise stabilizer of the second cover projects onto the full preimage of the kernel on the first. Constructive membership in the second projection gives lifts. For a subgroup in the image lift its generators and adjoin the kernel. Lift a coset representative as well. For a subgroup of the codomain we may first have to intersect it with the image.
+\end{proof}
+
+\begin{lemma}\label{lem:index}
+Given a membership test for $U\Le H$ of index $b$, generators of $U$ and representatives for all $rU$ can be computed with polynomially many group operations and tests in $b$ and the presentation size. For orbit traversal and stabilizer recovery use the orbit size and the costs of action and comparison.
+\end{lemma}
+
+\begin{proof}
+Traverse the cosets by left multiplication by a symmetric generating set, starting at $U$ with representative $1$. Test equality of $rU,r'U$ by membership of $r^{-1}r'$ in $U$. For an edge $srU=r'U$ record $r'^{-1}sr$. A word returning to $U$ is a product of these elements by cancellation of successive representatives. For a right action compare the images under the inverse representatives. Lift the recorded generators to the cover, adjoin the generators of the denominator and compress by Lemma~\ref{lem:presentation}.
+\end{proof}
+
+A chief series of $H$ is a series of subgroups normal in $H$ with each successive factor minimal normal in the corresponding quotient of $H$. The next results allow any denominator.
+
+\begin{proposition}\label{prop:structure}
+On a permutation presentation the following calculations take deterministic polynomial time in the size of the data and supplied actions.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item Compute chief and composition series, the solvable radical, a Sylow subgroup for a specified prime, and the normalizer of a Sylow subgroup of a normal subgroup.
+\item Find a minimal normal subgroup of the ambient group in a specified nontrivial normal subgroup. If the radical is trivial, list the minimal normal subgroups and their simple direct factors.
+\item Compute the centralizer of a normalized section, the kernel of a given linear action, normal closures, derived series and coordinates and induced actions in elementary abelian sections.
+\item Intersect two subgroups when one normalizes the other, and form the group of pairs with equal images under maps onto a common group.
+\end{enumerate}
+Subgroup answers are returned on the original cover.
+\end{proposition}
+
+\begin{proof}
+The first two assertions and the centralizer and linear kernel computations are \citep[Proposition~4.17]{YCL}. Let $B\unlhd A$ and suppose $D$ normalizes both $A$ and $B$. The centralizer consists of those $g\in D$ with $[g,A]\Le B$. One can work in $\langle D,A\rangle/B$ and pull back. Homogeneous coordinates give a linear action for affine maps. For a projective action conjugation on the endomorphism space kills exactly the scalars.
+
+The other operations on sections are given in \citep[Lemma~3.4]{YCL}. In particular one can adjoin missing conjugates in forming a normal closure, each enlargement at least doubling the order. Applying this to commutators of generators gives the derived subgroup. For elementary abelian coordinates select a basis by membership tests. Evaluate a straight-line program in the basis and the denominator by adding coefficient vectors modulo the prime, giving the denominator zero coordinates.
+
+If $A$ normalizes $B$, take the kernel of $A\to\langle A,B\rangle/B$. For a common image pair lifts of the same generators and include both independent kernels. Every pair with equal images differs from a word in the paired lifts by these kernels. All lifts and compressions are covered by Lemma~\ref{lem:presentation}.
+\end{proof}
+
+\section{Transport to a prescribed target}
+
+We often know which value is required in one projection before making the next choice. To find all lifts of that value we use a result for two given objects. We state it also for constraints on the group elements themselves.
+
+\begin{definition}\label{def:compatible}
+Suppose $H$ acts on $\Lambda$. A \emph{compatible table} assigns to $i,j\in\Lambda$ an empty set or a right coset $T_{ij}$ in $H$, subject to
+\begin{equation*}
+          g\in T_{ij}\ \Longrightarrow\ i^g=j,\qquad
+          T_{ij}T_{i'j}^{-1}T_{i'j'}\subseteq T_{ij'} .
+\end{equation*}
+A solution is a $g$ satisfying $g\in T_{i,i^g}$ for every $i$.
+\end{definition}
+
+The inclusion follows a forward, a backward and a forward step. Applied to solutions $a,b,c$ it gives another solution $ab^{-1}c$, so the nonempty solution set is a coset.
+
+\begin{proposition}\label{prop:transport}
+For $H=L/R\in\Gd$ the following tasks take deterministic time $(\Qd N)^{O(1)}$ in bit operations. Intersect two cosets in $H$, solve compatible tables, or compute all maps from one given string to another in any supplied action of $H$. A nonempty answer $Kz$ gives a lift of $z$ and generators of $\pi^{-1}(K)$.
+\end{proposition}
+
+\begin{proof}
+Apply \citep[Corollary~24.12]{YCL} with parameter $d$ and the given denominator. Its size parameter is at most $N$. For $x,y$, use all maps sending $i$ to $j$ when $x(i)=y(j)$ and the empty set otherwise. Three successive color equalities give compatibility. Any nonempty answer gives the full source stabilizer of $x$.
+\end{proof}
+
+Repeated intersections in one group can be made successively, compressing each answer. If a constraint is given in a larger group, we first intersect there under the hypotheses for that larger group. The proposition requires the target of a transport computation to be specified.
+
+\section{Double cosets and pairs}
+
+A choice for two independent actions is useful also when the two actions are coupled. The diagonal subgroup converts the latter question into the former on a product.
+
+\begin{definition}\label{def:double}
+Fix $A,B\Le H$. Given $x\in H$, the problem $D(H)$ asks for $c_{A,B}(x)$ such that
+\begin{equation*}
+       c_{A,B}(x)\in AxB,\qquad c_{A,B}(a x b)=c_{A,B}(x)\quad(a\in A,\ b\in B).
+\end{equation*}
+Fix the rule for each ordered presentation and pair of subgroups. Return only the element.
+\end{definition}
+
+\begin{lemma}\label{lem:pullback}
+For a section $J=Y/R$ of $H$, one call to $D(H)$ solves $D(J)$ with polynomial additional work.
+\end{lemma}
+
+\begin{proof}
+Take the full preimages $\widetilde A,\widetilde B$ in $Y$ and any lift $\widetilde x$. The double coset $\widetilde A\widetilde x\widetilde B$ in $H$ lies in $Y$ and is the full inverse image of $AxB$, since $R\Le\widetilde B$. Select a member and project. Lemma~\ref{lem:presentation} applies throughout.
+\end{proof}
+
+\begin{lemma}\label{lem:pairs}
+Let $P\Le H^2$ act by $x^{(a,b)}=a^{-1}xb$. One call to $D(H^2)$ gives a canonical image. If $P=A\times B$, one call to $D(H)$ suffices. For $H\in\Gd$ a full answer costs an additional $(\Qd N)^{O(1)}$.
+\end{lemma}
+
+\begin{proof}
+Write $\Delta_H=\{(h,h):h\in H\}$. A pair $(u,v)=(ha,hxb)$ in $\Delta_H(1,x)P$ decodes to $u^{-1}v=a^{-1}xb$. This double coset is unchanged upon replacing $x$ by $a^{-1}xb$ for $(a,b)\in P$, since
+\begin{equation*}
+               (1,a^{-1}xb)=(a^{-1},a^{-1})(1,x)(a,b).
+\end{equation*}
+For independent sides the orbit is $AxB$. The pairs reaching $y$ satisfy $a=xby^{-1}$ and form
+\begin{equation}\label{eq:diag}
+                  P\cap (x,1)\Delta_H(y^{-1},1).
+\end{equation}
+The second set is a right coset of a conjugate diagonal. In $H^2$ apply Lemma~\ref{lem:closure} and Proposition~\ref{prop:transport}.
+\end{proof}
+
+In particular, suppose $H$ embeds by two projections into $J\times M$, with all three presented groups in $\Gd$. Choose the first projection under the image of $P$. Recover all maps to it by \eqref{eq:diag}, lift a witness and take the full preimage of its target stabilizer in $P$. Now choose the second projection under the image of this stabilizer. Lemma~\ref{lem:fiber} applies twice. Injectivity makes the resulting member unique, and the final group in $P$ is its full stabilizer. The extra work takes $(\Qd N)^{O(1)}$ operations. The projections of $P$ may be dependent.
+
+For a group $W\Le S_q$ on $q\Ge1$ positions, use the wreath product with the multiplication
+\begin{equation}\label{eq:wreath}
+      H\wr W=H^q\rtimes W,\qquad
+      ((u_i),\pi)((v_i),\sigma)=((u_i v_{i^\pi}),\pi\sigma).
+\end{equation}
+If $H$ acts faithfully on $s$ letters, take $q$ copies with a marker in each copy. A letter in copy $i$ is moved by $u_i$ into copy $i^\pi$, and the marker goes to the marker of that copy. The degree $q(s+1)$ is faithful even for $s=0$.
+
+\begin{lemma}\label{lem:wreath}
+For a section $Y/R$ of $H$, a request for $D((Y/R)\wr W)$ reduces to one for $D(H\wr W)$ with polynomial work in the explicit sizes including $q$. For $H,W\in\Gd$ the latter group belongs to $\Gd$.
+\end{lemma}
+
+\begin{proof}
+Coordinate projection and the identity on $W$ give a surjection from $Y\wr W$ with kernel $R^q$ by \eqref{eq:wreath}. Apply Lemma~\ref{lem:pullback}. On the marked copies include the base generators independently at each position and lift $W$ with all local maps trivial. For a quotient base use the product of its denominators. The membership assertion follows from Lemma~\ref{lem:closure}.
+\end{proof}
+
+\section{Small permutation domains}
+
+A large group can act on an auxiliary set much smaller than its cover. In that case we can use a canonization algorithm with a quasipolynomial dependence on the size of this set. We will also need small sets on which the automorphisms of nonabelian simple factors act faithfully.
+
+\begin{definition}\label{def:short}
+A domain of size $m$ is \emph{short} at $(d,N)$ if, for an absolute $c$ fixed in the application,
+\begin{equation*}
+                   m\Le\bigl((d+2)(1+\log(N+2))\bigr)^c.
+\end{equation*}
+The exponent is uniform over the recursion.
+\end{definition}
+
+\begin{proposition}\label{prop:short}
+For any supplied action of any permutation quotient on $m$ points there is a deterministic algorithm for a canonical string and a full answer on the original cover in time
+\begin{equation*}
+                    2^{O(\log^2(m+2))}N^{O(1)} .
+\end{equation*}
+On a short domain this is $(\Qd N)^{O(1)}$.
+\end{proposition}
+
+\begin{proof}
+Take the actual image $P\Le S_m$ with its fixed generating list. The cases $m\Le 1$ are immediate. By Lemma~\ref{lem:closure}, $P$ belongs to $\widehat\Gamma_b$ for $b=\max\{6,m\}$. For binary strings apply \citep[Theorem~C and Sections~2.1 and~6]{Ganz} at $b$. The binary input length is polynomial in $m+2$, so $m^{O(\log b)}$ gives the first bound.
+
+Although the cited result gives the transporter coset, the choice alone suffices. At a level $U$ of a point stabilizer chain with next group $U'$, a map from $z$ to $w$ in $rU'$ exists precisely when $z^r,w$ have equal $U'$-canonical images. Test the at most $m$ cosets and descend through one successful coset to find a witness. To obtain the stabilizer of $z$, put $w=z$ at each level and obtain one witness per successful coset. In that coset all solutions differ on the right by the stabilizer in $U'$. Induction up the chain gives the generators, with $O((m+2)^4)$ binary calls including a witness to the chosen image.
+
+For general colors sort the set of names that occur. Choose the characteristic strings in that order, moving the whole object and keeping the stabilizer after each step. The indicators separate strings and the color set is invariant, so Lemma~\ref{lem:fiber} applies. Lift a witness and the entire target stabilizer by Lemma~\ref{lem:presentation}. There are at most $m$ full binary problems, hence $O((m+2)^5)$ calls if only binary images are supplied. On a short set,
+\begin{equation*}
+       \log^2(m+2)=O_c\bigl(r_d^2+\log^2(2+\log(N+2))\bigr)
+                  =O_c\bigl(r_d^2+\log(N+2)\bigr),
+\end{equation*}
+which proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:graphs}
+For $P\Le\Sym(E)\times\Sym(F)$ acting on bijections $x:E\to F$ by $x^{(u,v)}=u^{-1}xv$, a full canonical answer reduces to one binary string problem on $E\times F$. This also applies to a supplied action through $P$.
+\end{lemma}
+
+\begin{proof}
+The graph of $x$ moves to the set of pairs $(i^u,i^{xv})$ for $i\in E$. This is exactly the graph of $u^{-1}xv$. Decode the selected graph and lift the answer. Keep both coordinates even when $E=F$.
+\end{proof}
+
+\begin{lemma}\label{lem:compact}
+For explicitly presented nonabelian simple sections $T$ of members of $\Gd$, one can represent $\Aut(T)$ faithfully on sets $Y(T)$ of size at most $3d\log d$. Isomorphisms between copies act by bijections compatible with composition and inversion. A product of $b$ such factors uses at most $3bd\log d$ letters. The cost for a polynomial list of given sections and maps is $(\Qd N)^{O(1)}$.
+\end{lemma}
+
+\begin{proof}
+Use the identification algorithm and compact action of \citep[Proposition~4.18 and Lemma~4.20]{YCL}. The minimum faithful permutation degree $\mu(T)$ is at most $d$ and equals the least index of a proper subgroup. Indeed, every faithful action has a nontrivial orbit, and every proper subgroup has trivial core by simplicity. For $A_j$ with $j\Ge7$ use the $j$ letters. Otherwise take the orbit under $\Aut(T)$ of a subgroup of index $\mu(T)$. It is maximal and self-normalizing, so its inner orbit has size $\mu(T)$. The bound $|\Out(T)|\Le3\log\mu(T)$ gives the size claim. The action is faithful on the inner group. Its kernel therefore centralizes that normal subgroup, and is trivial since $T$ is centerless.
+
+Fix one model $T_0$ per isomorphism type and identifications $j_T:T\to T_0$ from the fixed data. Represent $f:T\to U$ by the action of $j_T^{-1} f j_U$ with the two copies tagged. Intermediate identifications cancel. If a normal subgroup $M$ of the product projects nontrivially onto $T_i$, it projects onto all of $T_i$ by simplicity. Hence $[M,T_i]=[T_i,T_i]=T_i$ lies in $M$. Thus the simple factors are precisely the minimal normal subgroups. Thus an isomorphism permutes the factors. Membership tests identify the images, and the restrictions on the disjoint union determine the map.
+\end{proof}

@@ -1,0 +1,299 @@
+\chapter{Cyclic subspaces at moving positions}\label{ch:light}
+
+Consider a vector whose translates by a group span the whole space. Any linear map commuting with this group is determined by its value on the vector. We will use this fact to replace an intersection of algebras by a table of smaller problems. We can choose the table image before the final choice on the vector.
+
+\section{The order of a local group}
+
+Use the positions of \eqref{eq:mixed} with an arbitrary listed finite group $L_j$ on each local type. We retain the projective action of the whole ambient group on $V$ and the commutation for disjoint local supports of Definition~\ref{def:mixed}. In place of the scalars allow any unital algebra $C\Le\End_F(V)$ commuting elementwise with the lifts. Give it by a basis. The question concerns the cyclic subspace $xC$ under the actual group $H$. The answer for zero or no positions is immediate.
+
+On the regular fibers a move takes $(i,z)$ to $(i^g,zg_i)$, so that $(gh)_i=g_i h_{i^g}$. A letter has a trivial group. A position is fixed \emph{trivially} if its name is fixed and its arrow is the identity. A subgroup's support consists of positions it does not fix trivially. Let $\ell_i$ be the log order at $i$. As in \citep[Definition~7.25]{YCL}, use
+\begin{equation}\label{eq:orderwidth}
+          a_i=\max(1,\lceil\ell_i\rceil),\qquad
+          h(a)=1+\lfloor\log a\rfloor,\qquad
+          \omega=\sum_i h(a_i).
+\end{equation}
+The largest order enters separately in the following bound.
+
+\begin{theorem}\label{thm:light}
+For $k\Ge1$ put $a_{\max}=\max_i a_i$. A full answer for $xC$ under $H$ has deterministic bit cost
+\begin{equation*}
+                     2^{O(\omega+a_{\max}^3)}N^{O(1)}.
+\end{equation*}
+There is no condition on the composition factors of $H$.
+\end{theorem}
+
+In particular if $u\Ge\max(5,k)$ and $a_{\max}\Le\lceil\log(u+2)\rceil^2$, the cost is $2^{O(\omega+u)}N^{O(1)}$. We first choose several spans. Chapter~\ref{ch:coordinates} uses this method for much larger matrix groups.
+
+\section{The two entries at a batch}
+
+Different cyclic subspaces can give the same span of complementary translates. We retain a second subspace inside that span to restrict the remaining labels.
+
+Let $\cB$ be an $H$-invariant family of nonempty subsets of positions. Call its members batches. Use $M_B,\widehat Y_B,H_B,H_B^\circ,U_B(x)$ from \eqref{eq:batchspan} for any such $B$, without a width condition. Fix the letters of each complementary part of size less than five individually. For the moment abbreviate
+\begin{equation*}
+           M=M_B,\qquad Y=\widehat Y_B,\qquad
+           Q=\operatorname{pr}_M H_B^\circ,\qquad U=U_B(x).
+\end{equation*}
+The commutation and index arguments after Corollary~\ref{cor:heavy} apply to these groups. In particular $[H_B:H_B^\circ]\Le48^{|B|}$. For $c\in C^\times$ and $h\in H$ we have
+\begin{equation}\label{eq:movingspan}
+              U_{B^h}(x\rho(h)c)=U_B(x)\rho(h)c .
+\end{equation}
+Indeed $h^{-1}Yh=\widehat Y_{B^h}$ and scalar factors leave the span unchanged. The same identity holds inside the batch for $h\in M$. We now assume $x\ne0$.
+
+\begin{definition}\label{def:batchtests}
+Use the corrected lifts of \citep[Definition~6.37]{YCL}. For one span put
+\begin{equation}\label{eq:batchlifts}
+ \begin{aligned}
+            P=P(U)&=\{g\in M:U\rho(g)c_g=U\text{ for some }c_g\in C^\times\},\\
+            C_U&=\{c\in C:Uc\subseteq U\},\qquad A=A(U)=C_U|_U,\\
+            s(g)&=(\rho(g)c_g)|_U\qquad(g\in P),\qquad s(1)=1 .
+ \end{aligned}
+\end{equation}
+A test consists of a name $q$ and a subgroup $L_q(U)\Le P_q$. Use a finite nonempty set of names on each batch, transported by $H$ with the batch and by $M$ inside it. The names are fixed by the complement. For $b=\rho(h)c$ as in \eqref{eq:movingspan}, including the actions within the batch, require
+\begin{equation*}
+                   L_{q^h}(Ub)=h^{-1} L_q(U) h .
+\end{equation*}
+Require the name laws and this covariance for products of the allowed changes as well. In $\End_F(U)$ put
+\begin{equation}\label{eq:testalgebras}
+                   D_q=\sum_{\ell\in L_q(U)}s(\ell)A,\qquad
+                   D_*=\bigcap_q D_q .
+\end{equation}
+\end{definition}
+
+\begin{lemma}\label{lem:batchlifts}
+The corrected lifts for $g$ form $s(g)A^\times$. They satisfy \eqref{eq:liftlaw} and normalize $A$. Each $D_q$ in \eqref{eq:testalgebras} is a unital algebra containing $A$ and commuting elementwise with the lifts of $Y$ on $U$. Under a change $b:U\to Ub$ as above, conjugation carries $A,D_q,D_*$ to their counterparts on $Ub$, with $q$ replaced by $q^h$. These constructions take polynomial time in the data and test list given generators for $P$ and the $L_q$.
+\end{lemma}
+
+\begin{proof}
+The action on unit orbits is well defined by commutation. Thus $P$ in \eqref{eq:batchlifts} is the stabilizer of $[U]_C$ in $M$. An ambient unit preserving $U$ has inverse preserving $U$ by dimension. Restriction maps $C_U^\times$ onto $A^\times$ by Lemma~\ref{lem:unitlift}. For two corrections $c_g,c'_g$ we have $c_g^{-1}c'_g\in C_U^\times$, and multiplying on the right by any such unit is possible. Conjugation by $\rho(g)c_g$ preserves $C_U$. A product of corrected lifts is a corrected lift of the product, absorbing the scalar into $C^\times$. This proves the assertions on lifts without interchanging the two corrections.
+
+Consequently $(s(\ell)A)(s(\ell')A)\subseteq s(\ell\ell')A$, giving the algebra assertion. The matrices in each summand commute with the complementary lifts by the cut and by commutation with $C$. Conjugation by $b$ carries $C$ onto itself and the ambient batch group to the new one up to scalars on lifts. It thus takes corrections bijectively to corrections for the conjugate elements. Covariance gives the claim for the sums and intersection.
+
+Compute $C_U$ by making the induced map from $U$ to $V/U$ zero. For any prescribed $g\in P$, Corollary~\ref{cor:subspaces} supplies a correcting unit by comparing $U\rho(g)$ and $U$ to their common image. Close $A$ linearly under left multiplication by corrected generator lifts of $L_q$ and their inverses. The product law gives exactly $D_q$, using at most $(\dim_F U)^2$ independent matrices. Compute the intersection by linear equations.
+\end{proof}
+
+Write $[(U,Z)]_C$ for the set of pairs $(Uc,Zc)$ using one common $c\in C^\times$. The outer row with name $B$ is
+\begin{equation}\label{eq:outerrow}
+                  R_B(x)=\bigl(B,[(U_B(x),xD_*(U_B(x)))]_C\bigr).
+\end{equation}
+This array is an equivariant function of $xC$. In fact $b=\rho(h)c$ takes the pair to $(Ub,(xD_*)b)$ by \eqref{eq:movingspan} and Lemma~\ref{lem:batchlifts}. The simultaneous unit orbit removes the last unit and any scalar ambiguity. Every change of generator of $xC$ arises from such a unit by Lemma~\ref{lem:unitlift}.
+
+\section{Choosing the array}
+
+Two computations enter the choice of a single row. The first chooses a subspace before any recursion. The second uses the remaining positions. It will be important that the cost of the first computation is paid only once for each group for which we need it in a branch.
+
+For $R=Q$ and $R=M$ assume that we can choose an actual $U^0$ constant on the orbit of $U$ under $R$ and $C^\times$, with a pair $g_0,c_0$ taking $U$ to $U^0$ and all $g\in R$ taking $[U]_C$ to $[U^0]_C$. Fix the representative under the units by Corollary~\ref{cor:subspaces}. The second computation asks for a full canonical answer for a cyclic subspace on $U^0$ with coefficient algebra $D_q(U^0)$, ambient group $Y$ and a specified subgroup of $Y$. We require the tests to be computable in $P$ and the same conditions on a projection to be enforceable in a subgroup of $P\times Y$. We account for the tests separately.
+
+\begin{lemma}\label{lem:batchalign}
+After choosing $U^0$ with $R=Q$, the group left for the row under $H_B^\circ$ is
+\begin{equation*}
+                  J=\{(g,v)\in H_B^\circ:g\in P(U^0)\}.
+\end{equation*}
+In this fiber the objects are the actual second subspaces. The action of $(g,v)\in J$ in $U^0$ coordinates is
+\begin{equation}\label{eq:batchfiber}
+                 w D_*\longmapsto (w s(g)\rho(v)) D_* .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The complementary coordinate preserves $U$. Lift $g_0$ to a joint $h_0=(g_0,v_0)\in H_B^\circ$ and put $x_0=x\rho(h_0)c_0$. Then $U_B(x_0)=U^0$ by commutation, and the second entry is $x_0D_*(U^0)$. The target stabilizer for the first calculation is $Q\cap P(U^0)$. Its full preimage gives $J$. Use the first calculation once more on $U^0$ with $R=M$. The source stabilizer gives all of $P(U^0)$ for the tests. Neither step requires a general intersection of subgroups.
+
+Now work on $U^0$ and compute the algebras there. A unit preserving $U^0$ acts by $A^\times\Le D_*^\times$ and thus preserves every second subspace $wD_*$. Equality of pair orbits with the first representative fixed is therefore equality of second subspaces. A correction for $(g,v)$ acts as $s(g)\rho(v)$ up to scalar. Lemma~\ref{lem:batchlifts} gives \eqref{eq:batchfiber}.
+
+Suppose two alignments $(h_i,c_i)$ give $x_i=x\rho(h_i)c_i$ on the same $U^0$. Then $h_1^{-1}h_2=(g,v)\in J$ and
+\begin{equation*}
+        x_2=x_1s(g)\rho(v)e,\qquad
+        e=\bigl.(\zeta c_g^{-1}c_1^{-1}c_2)\bigr|_{U^0}\in A^\times
+                         \quad(\zeta\in F^\times).
+\end{equation*}
+Indeed, factor the transition through $\rho(g)c_g\rho(v)$ on the left. Both the transition and this factor preserve $U^0$, so the remaining unit does also. For related inputs first compose their given change with the second alignment. Hence the remaining orbit in its fixed coordinates is independent of the witness.
+\end{proof}
+
+\begin{lemma}\label{lem:evaluation}
+Let the $Y$-translates of $w$ span $U^0$. Then
+\begin{equation}\label{eq:intersection}
+                     w D_*=\bigcap_q wD_q,\qquad
+                     w D_q=(wD_*)D_q .
+\end{equation}
+Here a product of spaces means the span of the products. The subspace $wD_*$ and the inner array $(q,wD_q)_q$ determine one another equivariantly under $J$.
+\end{lemma}
+
+\begin{proof}
+Evaluation at $w$ is injective on the commutant of the complementary lifts. Indeed a map in this commutant vanishing on $w$ vanishes on every $w\rho(v)$ for $v\in Y$. All $D_q$ are in that commutant. An injective linear map on their common ambient space takes their intersection onto the intersection of their images. The second identity follows from $1\in D_*\subseteq D_q$.
+
+The spanning property holds for $x_0$ and persists under $w\mapsto ws(g)\rho(v)$ since $s(g)$ commutes with all complementary lifts. The name $q$ moves to $q^g$, and
+\begin{equation*}
+                wD_q s(g)\rho(v)=w s(g)\rho(v)D_{q^g}.
+\end{equation*}
+The error under multiplication of lifts lies in $A^\times$, which preserves each destination subspace. Thus the action on named rows is genuine, and \eqref{eq:intersection} gives equality of all transporters.
+\end{proof}
+
+\begin{lemma}\label{lem:complementary}
+To obtain a full answer on one named inner row under $J$ takes at most $[P:L_q]$ complementary calls for a reference name $q$.
+\end{lemma}
+
+\begin{proof}
+Move the name to the first in its orbit, using both coordinates of a transporter. Write $q,w$ for the resulting data. In $J$ form the name stabilizer and the subgroup
+\begin{equation*}
+         N_q=\{(g,v)\in J_q:g\in L_q\},\qquad
+         \pi_q:N_q\twoheadrightarrow Y_q=\operatorname{pr}_Y N_q .
+\end{equation*}
+Test the indicated conditions in the joint group. The batch projection injects left cosets of $N_q$ in $J_q$ into left cosets of $L_q$ in $P$. Enumerate the former by Lemma~\ref{lem:index}. For $r=(g_r,v_r)$ representing one such coset and $n=(\ell,v)\in N_q$ we have
+\begin{equation*}
+          (wD_q)^{rn}
+             =\bigl(w s(g_r)\rho(v_r)D_q\bigr)\rho(v) .
+\end{equation*}
+Indeed $g_r$ fixes $q$ and $s(\ell)\in D_q^\times$. Here we used the fact that an invertible matrix in a unital matrix algebra has its inverse in the algebra by Cayley--Hamilton.
+
+Take one complementary call on $w s(g_r)\rho(v_r)$ with algebra $D_q$, subgroup $Y_q$ and the action of the whole $Y$ on $U^0$. Its hypotheses hold by Lemma~\ref{lem:batchlifts}. A different cyclic generator defines the same input subspace. If $T\subseteq Y_q$ is the transporter, take all of $r\pi_q^{-1}(T)$, including the kernel even for trivial $Y_q$. Compare the images in $U^0$ by Lemma~\ref{lem:branches} and restore the name transporter on the left. This argument allows $L_q<P_q$.
+\end{proof}
+
+\begin{proposition}\label{prop:outertable}
+With the two computations above we can obtain a full answer for the array \eqref{eq:outerrow} under $H$. For each row with reference batch $B$ the number of complementary calls is at most
+\begin{equation}\label{eq:complementary}
+                   48^{|B|}\max_{U^0}\sum_q [P(U^0):L_q(U^0)],
+\end{equation}
+where the maximum runs over the aligned spaces of the row. There are two first-span computations per branch. Besides the explicit group, test and algebra calculations we need tables as in Theorem~\ref{thm:listed} on at most $k$ positions with the original local groups.
+\end{proposition}
+
+\begin{proof}
+Move the batch to the first in its orbit by an element of $H$ and enumerate the left cosets of $H_B^\circ$ in $H_B$. Move the input in each branch. Complete the first choice of Lemma~\ref{lem:batchalign}, merging all its internal branches before proceeding with one vector $x_0$ and the group $J$.
+
+For each inner row use Lemma~\ref{lem:complementary}. For a witness $b$ taking it to the named target $z$, store the record
+\begin{equation*}
+                         \bigl((z,J_z),J_z b^{-1}\bigr).
+\end{equation*}
+Use fixed encodings and include the target name. By Lemma~\ref{lem:encode} this table encodes the whole inner array injectively and equivariantly. Represent $J$ on the original positions and regular fibers, with trivial groups on letters. Adjoin the markers in \eqref{eq:listed} and apply Theorem~\ref{thm:listed}. The permutation on the row names may depend on the entire element of $J$. Apply the table witness to the second subspace. By Lemma~\ref{lem:evaluation} the resulting target is definite and the returned transporters are exact.
+
+Restore the first witness on the left. The pair of reduced row bases of $U^0$ and the chosen second subspace encodes the branch target. Indeed the first is normalized under $C^\times$, and its stabilizer among the units fixes the second. Compare these codes and combine the ties by Lemma~\ref{lem:branches}. Also restore the name transporter.
+
+Now encode the outer rows by Lemma~\ref{lem:encode} with group $H$ and apply Theorem~\ref{thm:listed} to their table. This supplies one label moving every batch. Neither table calculation needs further calls for the records already constructed. Each takes $2^{O(k)}M_0^{O(1)}(N')^{O(1)}$ operations for maximum local order $M_0$ or one and explicit table input length $N'$. Conjugate test subgroups have the same index, so moving the names to their references preserves the sum in \eqref{eq:complementary}. The count follows from the cut index.
+\end{proof}
+
+\section{Exactness after the table calculation}
+
+Apply a witness for the outer array to $x$ to obtain $x'$, using any lift. Let $S$ be the stabilizer in $H$ of the target array. The following observation will also handle groups with fixed heavy positions.
+
+\begin{lemma}\label{lem:batchsupport}
+If $Z\Le S$ lies in $M_B$ for one batch $B$, then on $U=U_B(x')$ we have $Z\Le P$ and $s(Z)\subseteq D_*^\times$. If $s(Z)\subseteq A^\times$, then $Z$ fixes $x'C$.
+\end{lemma}
+
+\begin{proof}
+For $z\in Z$ the row at $B$ has the same name and pair orbit. A common correcting unit on both entries witnesses $z\in P$ and gives $x's(z)\in x'D_*$, since any two corrected lifts differ on the right by $A^\times$. Both $s(z)$ and the elements of $D_*$ commute with the complementary lifts. Injectivity of evaluation at $x'$ on this commutant gives $s(z)\in D_*$. It is invertible, so it lies in $D_*^\times$. If it is in $A^\times$, lift its inverse to $C_U^\times$ and append this unit to the correction for $z$. The result fixes $x'$, proving the second assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:batchrecover}
+Suppose $K\unlhd S$ fixes $x'C$ and $R\Le S$ is solvable, both computed from $S$ and the fixed ambient data. The additional cost of a full answer for $xC$ is polynomial in the explicit data and $[S:KR]$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:fiber} the remaining possibilities form the $S$-orbit of $Z=x'C$. Normality implies that $K$ fixes every member of this orbit. In each left coset $rKR$ use Theorem~\ref{thm:solvable} on $Z\rho(r)$ under $R$. The action on these subspaces is induced by the projective lifts. The $R$-orbit here equals the $KR$-orbit. For a transporter $Lw$ with $L\Le R$ in the solvable calculation the complete piece is
+\begin{equation*}
+                     r K L w=(r K L r^{-1})rw ,
+\end{equation*}
+since $Z^{rkv}=Z^{rv}$ for $k\in K$ and $v\in R$. Use Lemmas~\ref{lem:index} and~\ref{lem:branches} and restore the array witness on the left.
+\end{proof}
+
+\section{Constructing the batches}
+
+To use Lemma~\ref{lem:batchsupport} we want a batch containing each small support. We include extra positions for this purpose. Each batch also contains a set of positions of one width, so the cost of choosing the batch can be charged to positions removed by the recursion. Fix the following numbers throughout the recursion, with $k$ and $a_{\max}$ taken at the root,
+\begin{equation}\label{eq:lightbudget}
+       u=\max(5,k,a_{\max}^3),\qquad
+       \lambda=\lceil\log(u+2)\rceil,\qquad
+       t=\max(a_{\max},\lambda^2).
+\end{equation}
+Thus $t^3=O(u)$ since $\lambda^6=O(u)$. At a descendant keep the local groups of the retained positions even if their actual images have decreased.
+
+\begin{lemma}\label{lem:seed}
+With $D\Ge1$ positions take the first nonempty class $E=\{i:a_i=a\}$ in a fixed order, and put
+\begin{equation*}
+           b=\max(1,\lfloor u/a\rfloor),\qquad f=\min(b,|E|).
+\end{equation*}
+For the set $F_0$ of the first $f$ positions of $E$, take all distinct batches
+\begin{equation*}
+              B=F_0^g\cup I,\qquad g\in H,\qquad 1\Le|I|\Le t,
+\end{equation*}
+with $I$ among current positions. This invariant family covers every nonempty support of size at most $t$. Also
+\begin{equation}\label{eq:seedcount}
+ \begin{aligned}
+              \log|\cB|&=O(fh(a)+t\lambda),\\
+              |B|&\Le f+t,\qquad \sum_{i\in B}\ell_i\Le ba+t^2=O(u).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The group respects widths and $I$ can be the support itself. When $f<b$ the seed is all of $E$ with one translate. Otherwise $b\Ge u/(2a)$ and
+\begin{equation*}
+                |F_0^H|\Le\binom ub\Le(\mathrm e u/b)^b
+                             \Le(2\mathrm e a)^b ,
+\end{equation*}
+where $\mathrm e$ is the base of the natural logarithm. A padded list of $t$ positions gives at most $(u+1)^t$ choices for $I$. Enumerate the translates by generator traversal and form the unions. The seed contributes at most $ba\Le u$ to the sum of log orders, and the extras at most $t^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:firstbatch}
+For each of $R=Q,M$ the first-span computation on such a batch takes $2^{O(u)}N^{O(1)}$ bit operations and no complementary calls.
+\end{lemma}
+
+\begin{proof}
+Let $R^\circ$ be the subgroup with identity local arrows everywhere. It acts faithfully on the names in $B$. The arrow of $g^{-1}g'$ at $i^g$ is $g_i^{-1}g'_i$, so
+\begin{equation*}
+       gR^\circ=g'R^\circ\ \Longleftrightarrow\ g_i=g'_i\ \text{for all }i,
+                \qquad [R:R^\circ]\Le2^{\sum_{i\in B}\ell_i}.
+\end{equation*}
+Traverse by left multiplication, using the source arrays for equality. For an edge $sgR^\circ=g'R^\circ$ keep $(g')^{-1}sg$ as a Schreier generator, as in Lemma~\ref{lem:index}.
+
+First move the span by $\rho(g)$ in each branch. Apply Corollary~\ref{cor:commonsubspace} on $V$ to the projective action of $R^\circ$, with its faithful presentation on $|B|$ positions and commuting algebra $C$. Use Corollary~\ref{cor:subspaces} to normalize the target under the units, appending the unit to the witness. The successful labels are unchanged. Merge by Lemma~\ref{lem:branches}. By \eqref{eq:seedcount} the number of branches and the cost factor $2^{O(|B|)}$ both fit the bound. Only one target, one alignment and the full transporter pass to the next calculation.
+\end{proof}
+
+For the tests put $\kappa(s)=12\cdot4096(1+\lfloor\log s\rfloor)^3+1$ for $s\Ge1$ as in \citep[Proposition~4.14]{YCL}. Use pairs $(I,J_0)$ of disjoint subsets of $B$ with
+\begin{equation}\label{eq:positiontests}
+               1\Le |I|\Le t+1,\qquad |J_0|\Le\kappa(|B|).
+\end{equation}
+In $P$ fix $I$ trivially point by point and $J_0$ pointwise on the names alone. This gives the full family of subgroups in \citep[Definitions~6.26 and~6.37]{YCL}. Indeed we can combine the initial nonempty subset of $B$ of size at most $t$ with the one extra trivial fixation, then discard the overlapping name conditions. Conversely a set of size $t+1$ splits into a set of size $t$ and one extra point. Both kinds of fixation are preserved by conjugation. In particular the tests satisfy Definition~\ref{def:batchtests}.
+
+\begin{lemma}\label{lem:localtests}
+The name count and each test index $[P:L_q]$ are at most $2^{O(t^2)}$. The groups and joint constraints in Lemma~\ref{lem:complementary} are computable in time polynomial in this bound and the explicit data.
+\end{lemma}
+
+\begin{proof}
+Use padded lists for the two sets. Trivial fixation costs at most $u2^t$ per point in index by fixing the identity in its regular fiber. A name alone costs at most $u$. Both logarithms are thus at most
+\begin{equation*}
+             O\bigl((t+1)(\lambda+t)+\kappa(|B|)\lambda\bigr)
+                          =O(t^2).
+\end{equation*}
+In the joint group first compute $J_q$ by traversing the orbit of the ordered pair of sets by Lemma~\ref{lem:index}. This fixes each set setwise. Use the pointwise conditions inside $J_q$ to obtain $N_q$ by Lemma~\ref{lem:presentation}. Keep the generators on the entire domain. The same pointwise conditions inside $P$ give $L_q$.
+\end{proof}
+
+\begin{lemma}\label{lem:positionsupport}
+For the array of Lemma~\ref{lem:seed} with tests \eqref{eq:positiontests} define the normal subgroup
+\begin{equation*}
+       K_t(S)=\langle Z\Le S:Z=[Z,Z],\ |\supp(Z)|\Le t\rangle.
+\end{equation*}
+It fixes $x'C$. We can construct it and a solvable $R\Le S$ with $[S:K_t(S)R]\Le2^{245D}$ in $2^{O(D)}N^{O(1)}$ bit operations for $D\Ge1$ current positions.
+\end{lemma}
+
+\begin{proof}
+For nontrivial $Z$ in the definition let $I_0$ be its support. It is nonempty by faithfulness. Choose $B$ containing $I_0$. Every element of $Z$ fixes the complement trivially. Its signs on the batch parts of the cut letter sets are trivial by perfectness. Thus $Z\Le M_B$ even with the short complements frozen. By Lemma~\ref{lem:batchsupport}, $Z\Le P$ and $s(Z)\subseteq D_*^\times$ on $U_B(x')$.
+
+We detail the separation used in \citep[Lemma~6.38]{YCL}. The group $L\Le P$ fixing $I_0$ trivially commutes with $Z$ by disjoint support. Take the tests with $I$ containing $I_0$, including $L$ itself. To apply Proposition~\ref{prop:separation} let $\phi:D_0\to T$ be a surjection from a subgroup of $L$ onto a nonabelian simple group. Let $D_1$ be the kernel of the name action of $D_0$ on $B$. If $\phi(D_1)=1$, apply \citep[Proposition~4.14]{YCL} to the name image. Some set of at most $\kappa(|B|)$ names has pointwise stabilizer with proper image. Omit the names already in $I_0$.
+
+Otherwise $\phi(D_1)=T$. The map on $D_1$ factors through one local position $i$. If all local projection kernels had full image, their iterated commutator would have full image by perfectness and would lie in their trivial intersection. A kernel with proper image maps trivially by simplicity. Each element of $D_0$ fixing $i$ trivially has its commutators with $D_1$ in this kernel, so its image centralizes $T$ and is trivial. Use $I=I_0\cup\{i\}$.
+
+This proves separation. By Lemma~\ref{lem:batchlifts} the lift rule holds, hence Proposition~\ref{prop:separation} gives $s(Z)\subseteq A^\times$. Apply Lemma~\ref{lem:batchsupport} again. The join is normal by transport of supports.
+
+For each set of at most $t$ positions fix all outside fibers pointwise in $S$ and take the last stable term of the derived series. This term is perfect and contains every perfect subgroup supported on that set, by induction down the series. Generate the join over at most $2^D$ sets and compress. By \citep[Lemma~6.23 and Proposition~6.24]{YCL} the desired solvable subgroup exists and is computable on these regular domains. The thresholds $t\Ge1,\log D,\ell_i$ hold by \eqref{eq:lightbudget}. These groups depend only on $S$ and the fixed ambient data.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:light}]
+At a nonzero node with positions construct the batches and apply Proposition~\ref{prop:outertable} with Lemmas~\ref{lem:firstbatch} and~\ref{lem:localtests}. For each complementary call recurse with the positions of $Y$, its action on $U^0$, subgroup $Y_q$ and algebra $D_q$. At least $B$ has been removed. The action and algebra satisfy the hypotheses by Lemma~\ref{lem:batchlifts}. This gives induction on $D$. Use Lemmas~\ref{lem:positionsupport} and~\ref{lem:batchrecover} after processing the array.
+
+Let $n$ be the number of children of the current node. By \eqref{eq:complementary}, \eqref{eq:seedcount} and Lemma~\ref{lem:localtests},
+\begin{equation*}
+                       n\Le2^{O(fh(a)+t^2)}.
+\end{equation*}
+Enumerating the first span adds no factor. Each child removes a translate of the seed. These charged positions are disjoint along a path, so $\sum fh(a)\Le\omega$. When $f=b$ we have $f\Ge u/(2t)$, hence $t^2=O(f)$ by $t^3=O(u)$. When $f<b$ the entire width class disappears. This happens at most $t$ times and contributes $O(t^3)=O(u)$ in all. By Lemma~\ref{lem:paths} with equal shares and depth at most $k$, the visit count is $2^{O(\omega+u)}$.
+
+Local work at a node outside its children is $2^{O(u)}N^{O(1)}$. Indeed the seed orbit, extra subsets and distinct batches each number at most $2^u$, and each cut contributes at most $48^u$ branches. Each inner table and the outer table use at most $u$ positions with maximum local order at most $2^t$. The explicit records have total length $2^{O(u)}N^{O(1)}$ by the test bounds and compressed group descriptions. The first-span and residual solvable calculations fit the same bound.
+
+Along a path keep the original field, a subspace of the original $V$, restricted matrices and at most $(\dim_F V)^2$ basis matrices for the current algebra. The regular domains only lose positions. Recompute the generator lifts on fixed bases, normalizing projective representatives, and compress the group answers there. Temporary lists and tables stay with the caller. Thus child descriptions have one polynomial bound in the original $N$, independent of depth. Combining the two costs and using $k\Le\omega$ and \eqref{eq:lightbudget} proves the theorem.
+\end{proof}

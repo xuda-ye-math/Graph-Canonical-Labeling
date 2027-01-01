@@ -1,0 +1,153 @@
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% Preserve large delimiters and operators when copying formulas from the PDF.
+\ifdefined\pdfglyphtounicode
+  \InputIfFileExists{glyphtounicode-cmr.tex}{}{}
+\fi
+\usepackage{amsmath,amssymb,mathrsfs}
+\usepackage{booktabs,tabularx,array}
+\usepackage[shortlabels]{enumitem}
+\usepackage[amsmath,thmmarks,framed]{ntheorem}
+\usepackage{authblk}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,backgrounds,shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[numbers,square,comma,sort&compress]{natbib}
+\usepackage[hyphens]{url}
+\definecolor{Ink}{HTML}{192F42}
+\definecolor{Accent}{HTML}{285F64}
+\definecolor{darkgreen}{rgb}{0.0,0.5,0.0}
+
+\newcommand{\PaperKeywords}{graph canonical labeling, graph isomorphism, maximum degree, fixed-parameter tractability, permutation groups, double cosets}
+
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{titlepage}
+    \renewcommand{\thefootnote}{\fnsymbol{footnote}}%
+    \centering
+    \null\vspace*{.075\textheight}
+    \vspace{20pt}
+    {\color{Ink}\fontsize{25}{31}\selectfont\bfseries\@title\par}
+    \vspace{21pt}
+    {\color{Accent}\rule{4em}{.6pt}\par}
+    \vspace{19pt}
+    {\renewcommand{\Authfont}{\Large}\@author\par}
+    \vspace{20pt}
+    {\large\@date\par}
+    \vfill
+    \begin{minipage}{.85\textwidth}
+      \centering{\large\bfseries\color{Ink}\abstractname\par}
+      \medskip
+      \begin{minipage}{\linewidth}
+        \input{abstract}
+
+        \medskip
+        {\raggedright\noindent\textbf{\color{Accent}Keywords}\quad\PaperKeywords.\par}
+      \end{minipage}
+    \end{minipage}
+    \vfill
+    \@thanks
+  \end{titlepage}
+  \setcounter{footnote}{0}%
+}
+\makeatother
+
+\usepackage[colorlinks=true,linkcolor=Accent,linktoc=all,bookmarksnumbered=true,bookmarksdepth=1,citecolor=Accent,urlcolor=Accent]{hyperref}
+\hypersetup{
+  pdftitle={Graph Canonical Labeling at Bounded Maximum Degree is FPT},
+  pdfauthor={Xuda Ye},
+  pdfsubject={Deterministic graph canonical labeling in fixed-parameter time},
+  pdfkeywords={\PaperKeywords}
+}
+\usepackage{bookmark}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+% The report class numbers equations within each chapter.
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{lemma}{Lemma}[chapter]
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theorembodyfont{\normalfont}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+\newenvironment{proof}[1][Proof]{\par\medskip\noindent\textit{#1.}\ }{\unskip\nobreak\hfill\enskip\mbox{$\square$}\par\medskip}
+
+\newcommand{\Le}{\leqslant}
+\newcommand{\Ge}{\geqslant}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\card}[1]{\lvert #1 \rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\PSU}{\operatorname{PSU}}
+\newcommand{\CI}{\operatorname{CI}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\polylog}{\operatorname{polylog}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\soc}{\operatorname{soc}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cZ}{\mathcal{Z}}
+
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+
+\newcommand{\Iso}{\operatorname{Iso}}
+\newcommand{\Trans}{\operatorname{Trans}}
+\newcommand{\Qd}{Q_d}
+\newcommand{\Gd}{\widehat\Gamma_d}
+\newcommand{\Dc}{\mathcal D}
+\newcommand{\Id}{\operatorname{Id}}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\emergencystretch=1em
+\renewcommand{\Authfont}{\large}
+\renewcommand{\Affilfont}{\normalsize}
+\setlength{\affilsep}{1.4em}
+\input{layout}

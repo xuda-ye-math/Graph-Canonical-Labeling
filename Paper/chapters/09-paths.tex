@@ -1,0 +1,244 @@
+\chapter{Rectangles and paths}\label{ch:paths}
+
+A unit in a product of matrix algebras gives one invertible map per block. We first allow a separate map at every occurrence of the block. If all labels preserve the resulting table of entry classes, there may still be a proper algebra at one endpoint or an incompatibility between two paths. We will use these obstructions either to restrict the labels or to obtain conditions of the form \eqref{eq:leaf}.
+
+\section{Independent choices on rectangles}
+
+Fix a component as in Definition~\ref{def:component}. Every pair $(j,i)$ of left and right vertices gives a rectangle and an entry
+\begin{equation*}
+                         V_{ji}=f_j V e_i,\qquad x_{ji}=f_j x e_i .
+\end{equation*}
+The rectangles sum directly to $V$ by the decompositions of the identity and \eqref{eq:component}. The maps $x\mapsto r_g^{-1}x p_g$ move them bijectively. For the table of rectangles, take the class of each entry under independent units of $f_jB$ and $e_i A$. These units absorb the lift discrepancies. A nonzero entry is an edge joining its two vertices. Once the table of classes is fixed, its nonzero support gives a fixed bipartite graph.
+
+\begin{lemma}\label{lem:signs}
+Suppose a subgroup $K$ with a large alternating series fixes specified vertices. On restriction to $K$ we can adjust the lifts within the given label fibers so that on each selected block they centralize its matrix algebra and multiply up to signs. The implementing maps on these blocks can be taken as identities on generator words, and the scalars of \eqref{eq:identityword} are signs.
+\end{lemma}
+
+\begin{proof}
+Consider a right block $e=e_i$. The corner units $ep_h=p_he$ normalize $eA$ in $eWe$. Their induced action on the center is genuine and cyclic, hence trivial by perfection of $K$. By \citep[Lemma~14.26]{YCL} a left adjustment by a unit of $eA$ makes each generator lift centralize $eA$. Products above the same label now differ in the corner by a unit of $eA$ centralizing $eA$, hence a field scalar.
+
+Adjoin all center units over the identity to the group of pairs of labels and adjusted corner products. This is a central extension of $K$ by the multiplicative group of a finite field. Apply \citep[Lemma~14.24]{YCL}, using the regular matrix representation of the corner if needed. The resulting central adjustment on generators makes each identity word a sign, equal to one in characteristic two. Each adjustment uses only one factor. Repeat on the left with $fr_h$ and $fB$. Taking identity implementing maps now gives the assertion by \eqref{eq:identityword}.
+\end{proof}
+
+\begin{lemma}\label{lem:rectangle}
+If the rectangle table is nonfixed, a strict restriction uses case~\ref{case:component1} or~\ref{case:component2}. If fixed, each entry admits a fixed model $x^0_{ji}$ with maps to the actual entry and generator maps between models, all in local work without recursive requests.
+\end{lemma}
+
+\begin{proof}
+For each generator apply its lifts and test equivalence by Lemma~\ref{lem:pure}, using left and right multiplication as commuting actions of the coefficient algebras or their opposites. On the first nonfixed row orbit of length $t$, the common dimension over $F$ is at most $\mu/t$ by directness. A zero space cannot cause failure.
+
+Move to a reference rectangle. For $t=1$ the given normalized group fixes its endpoints. Otherwise normalize inside its stabilizer and on each coset move the original row before conversion. At conversion apply Lemma~\ref{lem:signs} at the two vertices. The resulting action
+\begin{equation*}
+                     z\longmapsto(f_j r_g)^{-1}z(e_i p_g),\qquad z\in V_{ji},
+\end{equation*}
+uses corner inverses. It commutes with both coefficient algebras and multiplies up to a ratio of signs in $F^\times$. This restricts \citep[Proposition~14.27]{YCL} to the invariant space $V_{ji}$. We charge only for $V_{ji}$, even if $f_jWe_i$ is much larger. Adjusting by coefficient units preserves each label's classes.
+
+For $t=1$ return the nonfull restriction directly. Otherwise use at most $t^2$ exact row calculations of dimension at most $\mu/t$ and apply Lemmas~\ref{lem:decode} and~\ref{lem:rowtable}. For a fixed table choose the models at each name using only units. The prescribed tests recover the generator transitions between these models.
+\end{proof}
+
+\section{A proper projection at an endpoint}
+
+Suppose the rectangle table is fixed. At an edge $z=(j,i)$ the algebra of the model is
+\begin{equation}\label{eq:edgealgebra}
+                E_z=\{(b,a)\in f_jB\times e_iA:b x^0_{ji}=x^0_{ji}a\}.
+\end{equation}
+Write $V_{z,j},V_{z,i}$ for the endpoint maps of a witness from the model to the current entry at the empty word. Thus $x_{ji}=V_{z,j}^{-1}x^0_{ji}V_{z,i}$ in block notation. A zero entry imposes no condition. We need a collection of leaves of controlled size when a projection of the edge algebra is proper. We first recall a way to group incidences without selecting one of them.
+
+\begin{lemma}\label{lem:cover}
+Suppose $J\Le S_s$, $s\Ge1$, acts transitively on $n$ explicit objects. For an integer $1\Le R\Le n$ one can construct in local work an equivariant cover indexed by a transitive set of size $k$ with
+\begin{equation*}
+                R\Le k\Le s^2 R,\qquad
+                \text{size of each subset}\Le 2^s n/k .
+\end{equation*}
+Each index stabilizer is transitive on its subset. Different indices may give the same subset. The construction extends equivariantly over a transitive family of parents.
+\end{lemma}
+
+\begin{proof}
+Following \citep[Lemma~15.13]{YCL}, at $z$ set $K=J_z$. For an initial segment $D$ of letters put
+\begin{equation*}
+            J(D)=\{g\in J_D:g|_D\in K_D|_D\},
+\end{equation*}
+with setwise stabilizers. The indices start at one and end at $n$. To append a letter, first fix it in $J(D)$ and then require the restriction on $D$ to come from a member of $K_D$ fixing it. Both changes cost index at most $s$ and the resulting subgroup lies in the new $J(D)$. Thus the first index at least $R$ is at most $s^2R$.
+
+At the crossing put $U=J(D)$. Assign $(z^U)^g$ to $Ug$. Its stabilizer acts transitively on this set of size
+\begin{equation*}
+                [U:U\cap K]=n[K:K_D]/[J:U]\Le 2^s n/k .
+\end{equation*}
+If $J$ stabilizes a parent in a larger group, use the same cosets of $U$ in that group with their projection to the parents. To compute $J_D$ and $K_D$ traverse the orbits of the letter subset $D$, each of size at most $2^s$. Test the restrictions by membership in the images. Lemma~\ref{lem:index} up to the first crossing gives the stated cost.
+\end{proof}
+
+\begin{lemma}\label{lem:properend}
+If an edge algebra has a proper projection at some endpoint, local work without recursive requests gives a strict label restriction or a transitive family of leaf conditions satisfying \eqref{eq:leafsize}.
+\end{lemma}
+
+\begin{proof}
+We adapt the endpoint construction of \citep[Lemmas~15.28 and~15.29]{YCL} to fixed models of the entries. Choose the first edge orbit and side with proper projection. A model transition sends every solution $(b,a)$ of \eqref{eq:edgealgebra} to $(R^{-1}bR,P^{-1}aP)$ in the next model, including singular solutions. Thus the property is constant on the orbit. Every actual transition restricts to the corresponding entry with both of its actual endpoint maps. Keep the chosen side as center and allow independent opposite endpoints at different occurrences. The restriction just described still uses exactly the original map at the center. Thus Lemma~\ref{lem:models} gives the leaf equations. The actual identity pair is available at each identity word.
+
+Let $u$ be the number of centers, $w$ the number of chosen edges per center, and $p,\ell$ the rank and center degree. The rectangle as a module on the chosen side consists of $r\Ge1$ copies of the natural module, by splitting with diagonal matrix units and identifying their images by the other units. This multiplicity is constant on the orbit. The rectangle and coefficient dimensions give
+\begin{equation}\label{eq:edgebudget}
+                     uw\ell pr\Le\mu,\qquad u\ell p^2\Le\mu .
+\end{equation}
+If $r\Ge p$ keep all $uw$ leaves. This gives \eqref{eq:leafsize} immediately.
+
+Suppose $r<p$. At a right endpoint replace an actual entry by the span of its $r$ rows. This is the set of rows killed by its right annihilator. At a left endpoint write the entry as $r$ columns and take their common kernel on rows. It is the sum of the row images of all matrices in the left annihilator, since each of their rows is in the kernel and every such row can occur. These descriptions are intrinsic. The opposite endpoint is invertible, so each annihilator moves by conjugation by the indicated endpoint map. The subspace therefore moves by that same map. Its dimension on the right or codimension on the left lies between one and $r$.
+
+Set $R_*=\lceil2^{s+1}\max(1,wr/p)\rceil$. For $R_*\Le w$ apply Lemma~\ref{lem:cover} at a center stabilizer with this threshold. At each index take the sum on the right or the intersection on the left. The dimension or codimension, respectively, is positive and at most $2^s wr/R_*\Le p/2$. For $R_*>w$ use the $w$ singletons with bound $r<p$. Every resulting subspace is nonzero and proper.
+
+Test the dimension table. If it moves, Lemma~\ref{lem:rowtable} on the integer marks gives a strict restriction without further requests. Otherwise use coordinate subspaces of the specified dimensions with the given field maps between them. The algebra preserving such a subspace is proper and contains the center scalars. Take a linear witness to the current subspace. The original endpoint moves the actual subspace, giving \eqref{eq:leaf}.
+
+In the cover case $k\Le s^2 R_*$ and for singletons $k=w<R_*$. By \eqref{eq:edgebudget} the new leaf count $v=uk$ satisfies
+\begin{equation*}
+       \ell p^2 v\Le s^2 2^{s+2}\max\{u\ell p^2,uw\ell pr\}\Le s^2 2^{s+2}\mu .
+\end{equation*}
+Together with $\ell p^2\Le\mu$ this gives \eqref{eq:leafsize}, for example with $D_0=5$.
+\end{proof}
+
+\section{Transport along an edge}
+
+We compare inputs with the same fixed rectangle table, using the same models and model implementers at each name. Suppose every nonzero entry has two full algebra projections. We use the edge equation of \citep[Lemma~15.5]{YCL}. The endpoint maps are then tied by a semilinear isomorphism. To compare different paths we keep the scalar in this equation even when the two maps it relates would have the same projective class. Figure~\ref{fig:edge} places the scalar at the output of the moved edge.
+
+\begin{figure}[ht]
+\centering
+\input{figures/edge-square}
+\caption{The two endpoint maps on an oriented edge $e$ for a word $g$ representing $h$.}
+\label{fig:edge}
+\end{figure}
+
+\begin{lemma}\label{lem:edgemaps}
+On each connected component of the edge graph the ranks $p$ and field degrees $\ell$ agree. Each edge accounts for at least $\ell p^2$ dimensions of its rectangle. On each orientation $e:v\to w$ we can compute an invertible semilinear map $M_e:P(v)\to P(w)$ from the actual entry, with reverse map $M_e^{-1}$. There are fixed output scalars $\lambda_{e,g}\in K_{w^h}^\times$ such that the exact condition at the edge for a transition of word $g$ and label $h$ is
+\begin{equation}\label{eq:edge}
+                       M_e S_w=S_v M'_{e^h}\lambda_{e,g}.
+\end{equation}
+At an identity word $d$ the simultaneous scalars $c_{v,d},c_{w,d}$ satisfy it with the same entry on both sides.
+\end{lemma}
+
+\begin{proof}
+The kernel of either projection of $E_z$ projects to an ideal of the other simple algebra by surjectivity. A nonzero such ideal contains the identity and would force the entry to vanish. Thus $E_z$ is the graph of an algebra isomorphism. This gives equality of ranks and field degrees. Also $b\mapsto b x^0_{ji}$ is injective, since $(b,0)\in E_z$ forces $b=0$. Summing these lower bounds over unoriented edges costs at most $\mu$ dimensions.
+
+Implement the model isomorphism by $U_e^0:P(v)\to P(w)$ with $bU_e^0=U_e^0a$ on the graph for the left-to-right orientation. Take its inverse for the reverse. Use the edge name also for its endpoint witnesses and put
+\begin{equation*}
+                      M_e=V_{e,v}^{-1} U_e^0 V_{e,w}.
+\end{equation*}
+Changing the witnesses inserts a model graph unit pair which cancels. For a generator choose endpoint maps $T_v,T_w$ taking the model edge to the moved model. They transport the whole graph algebra. Hence $U_e^0 T_w$ and $T_v U_{e^h}^0$ implement the same isomorphism, giving a unique output scalar by
+\begin{equation*}
+                         U_e^0 T_w=T_v U_{e^h}^0\lambda_{e,g}.
+\end{equation*}
+A different witness differs by a model graph unit pair, so the scalar is unchanged. Use the analogous equation with inverse model maps for the reverse orientation. This takes the inverse of the whole transported map, including the scalar in its proper field. Passing the output scalar through the next endpoint map gives
+\begin{equation}\label{eq:lambdas}
+       \lambda_{e,gg'}=\lambda_{e^h,g'}\,\gamma_{w^h,h'}(\lambda_{e,g}),
+\end{equation}
+where $h'$ is represented by $g'$.
+
+For an actual transition substitute $V_{e,v}S_v(V'_{e^h,v^h})^{-1}$ and its counterpart at $w$ as model witnesses. This gives \eqref{eq:edge}. Conversely, take any pair of the prescribed types satisfying this equation. Transport back to the models and follow by the inverse of a known model witness. The resulting pair is linear and satisfies the graph equation, hence is a pair of units of $E_z$. This proves sufficiency. For an identity word the actual identity is an allowed transition, proving the last assertion.
+\end{proof}
+
+\section{Retaining only a shortest prefix}
+
+Paths may revisit vertices or edges. Multiplying \eqref{eq:edge} along a path cancels the internal endpoint maps. We use the last-edge construction of \citep[Lemmas~15.7--15.9]{YCL}. The scalar in a shortened path has to be fixed on the entire orbit before it is used to define a new action.
+
+For a path $Q$ from $v$ to $w$ write $M_Q$ for the ordered product of its edge maps. Proportional maps have the same field type and differ by an output scalar. Put
+\begin{equation}\label{eq:patheq}
+        L_g(Q)=\prod_{e\in Q}(M_{e^h}\lambda_{e,g}),\qquad
+        M_Q S_w=S_v L'_g(Q),
+\end{equation}
+using primes for the second input. Fix a shortest path $C_{vw}$ for each reachable ordered pair, empty on the diagonal. The choices use the ordered graph and need not be invariant as paths.
+
+At the beginning of stage $k\Ge1$ require the following for paths of length at most $k-1$ with the same endpoints. Their products are proportional and the ratios are individually fixed across equivalent inputs. Moreover on the current input, for every word $g$,
+\begin{equation}\label{eq:pathratio}
+             M_Q=M_R a\quad\Longrightarrow\quad
+             L_g(Q)=L_g(R)\gamma_{w,h}(a).
+\end{equation}
+Both assertions hold at length zero.
+
+\begin{lemma}\label{lem:options}
+For $(v,w)$ retain $C_{vw}$ with an old mark if its length is at most $k-1$. For each last edge $e:z\to w$ with $\operatorname{dist}(v,z)\Le k-1$ also take $C_{vz}e$, marked by $e$. The option indices $l$ move by endpoints and marks. Writing $M_l$ for their products, we can compute fixed scalars with
+\begin{equation}\label{eq:options}
+\begin{aligned}
+          L_g(l)&=M_{l^h}\mu_{l,g},&
+          \mu_{l,gg'}&=\mu_{l^h,g'}\gamma_{w^h,h'}(\mu_{l,g}),\\
+          M_l S_w&=S_v M'_{l^h}\mu_{l,g},&
+          M_l c_{w,d}&=c_{v,d}M_l\mu_{l,d}\quad(d\text{ an identity word}).
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Move the edges of an old path, pass output scalars to the end and substitute the shortest path at the moved endpoints. The ratio is fixed by the stage hypothesis. For a marked last edge do this just on the prefix. If the prefix gives $M_{C_{v^h z^h}}b$, the new scalar is $\theta_{e^h}(b)\lambda_{e,g}$, where $\theta_e$ denotes the field type of $M_e$.
+
+Under a second movement each prefix replacement remains valid with its scalar transported by the field map by \eqref{eq:pathratio}. Passing the scalar through the last edge gives the same value in either order since
+\begin{equation}\label{eq:fieldpath}
+       \gamma_{w^h,h'}\bigl(\theta_{e^h}(b)\bigr)
+              =\theta_{e^{hh'}}\bigl(\gamma_{z^h,h'}(b)\bigr).
+\end{equation}
+This follows from the types in \eqref{eq:edge} and with \eqref{eq:lambdas} gives the product rule for $\mu_{l,g}$. The transition follows from \eqref{eq:patheq}, using the same fixed ratios on the other input. The last formula uses the actual identity.
+
+For an arbitrary path of length at most $k$ shorten its prefix before the last edge. Compute any required shorter ratio from left to right, retaining a shortest prefix and one scalar and applying the next edge field map at each step. Thus only option products, their ratios and shorter prefix rules are stored. The generator calculations have polynomial size and the product rule permits straight-line words.
+\end{proof}
+
+\begin{lemma}\label{lem:proportional}
+In local work without recursive requests we can return a strict restriction, advance the stage if all options at each ordered pair are proportional, or identify a fixed orbit of pairs with nonproportional options. If the stage advances through the number of vertices, the component is full.
+\end{lemma}
+
+\begin{proof}
+Mark each ordered pair with options according to whether they are all proportional. The mark moves by the endpoint permutation by \eqref{eq:options}. If the marks move as a table use Lemma~\ref{lem:rowtable}. If fixed and some pair fails, the first failing pair orbit is common to equivalent inputs.
+
+Otherwise write $M_l=M_n a$ for each ordered option pair with common endpoints. The transition gives
+\begin{equation}\label{eq:ratiomove}
+       (l,n,a)\longmapsto
+       \bigl(l^h,n^h,\mu_{n,g}\gamma_{w,h}(a)\mu_{l,g}^{-1}\bigr).
+\end{equation}
+At an identity word the two $\mu$ values coincide, since the two types agree and the same endpoint scalars occur in \eqref{eq:options}. The product rule gives a genuine label action. The stabilizer of the pair of options has cyclic field image. The kernel on the field acts by multipliers and has abelian image. Applying \citep[Lemma~14.22]{YCL} first to the field action and then to this kernel bounds the orbit of the ratio at a reference name under its stabilizer by $2^{2s}$. Apply Lemma~\ref{lem:rowtable} without listing the field. A nonfixed table gives a strict restriction.
+
+If this table too is fixed, every ratio is fixed across equivalent inputs and \eqref{eq:ratiomove} says
+\begin{equation*}
+         M_{l^h}\mu_{l,g}=M_{n^h}\mu_{n,g}\gamma_{w,h}(a).
+\end{equation*}
+For any paths of length at most $k$, shorten prefixes as in Lemma~\ref{lem:options}. Each prefix replacement remains valid after movement by the old hypothesis and \eqref{eq:fieldpath}. Both stage requirements now extend to length $k$.
+
+Let $k$ reach the number of vertices and fix a word for any label. In each connected component choose a root $v$ and an arbitrary invertible root map $S_v$ of the required field type to the moved root. Put
+\begin{equation*}
+                    S_w=M_{C_{vw}}^{-1}S_v L_g(C_{vw}).
+\end{equation*}
+Field compatibility gives the required type. Any path of length at most $k$ with product $M_{C_{vw}}a$ gives the same map by \eqref{eq:pathratio}, since $a$ passes through $S_w$ as $\gamma_{w,h}(a)$. A shortest path to a neighbor followed by one edge has length at most $k$. Thus all edge equations hold simultaneously. Isolated vertices allow arbitrary maps. Lemma~\ref{lem:physical} realizes these maps, and sufficiency in Lemma~\ref{lem:edgemaps} gives a stabilizing transition for this label.
+\end{proof}
+
+\section{The first nonproportional paths}
+
+Suppose the marks are fixed and some pair fails at stage $k$. Choose a failing pair orbit in fixed order. Reverse direction if needed to have $|w^H|\Ge|v^H|$ for its ordered endpoints. This is possible since reverse paths have inverse products and shortening proper prefixes changes only output scalars. Write $t$ for the number of pairs in this orbit. At each pair put
+\begin{equation*}
+             z_{vw}=(M_l)_l\in Z_{vw}
+                =\bigoplus_l\Hom_{\theta_l}(P(v),P(w)),
+\end{equation*}
+where $\theta_l$ is the prescribed field type of the option. Use simultaneous left and right units at the two endpoints of a pair, allowing independent choices between different pairs.
+
+\begin{proposition}\label{prop:pairrows}
+Each $Z_{vw}$ has $F$-dimension at most $\mu/\sqrt t$. The rows form a genuine table of unit classes. A nonfixed table gives a strict restriction using case~\ref{case:component1} or~\ref{case:component2}. A fixed table gives leaf conditions with the first endpoints as centers, the ordered pairs as leaves and the bounds \eqref{eq:leafsize}.
+\end{proposition}
+
+\begin{proof}
+We give the dimension argument of \citep[Lemma~15.9]{YCL}. The distance at a failing pair is $k$. Otherwise some path of length $k$ would fail to be proportional to a shortest one, since shorter paths already agree up to scalars. Bipartiteness gives a shortest path of length at most $k-2$. Append the reverse of the last edge of the length $k$ path to that shortest path. The result and the length $k-1$ prefix have proportional products. Appending the last edge gives a contradiction.
+
+Thus $v\ne w$ and there are no old options. There are at most $\deg(w)$ last edges. The vertices in $w^H$ lie on the same side, so their incident unoriented edges are disjoint as sets. Each costs at least $\ell p^2$ dimensions. Since $t\Le |v^H|\,|w^H|$,
+\begin{equation}\label{eq:pairdimension}
+      \dim_F Z_{vw}=(\#\text{options})\ell p^2
+                  \Le \mu/|w^H|\Le\mu/\sqrt t .
+\end{equation}
+
+For a word over $h$ take arbitrary endpoint maps $S_v^0,S_w^0$ of the indicated types and move a tuple $N$ by
+\begin{equation*}
+              (N^h)_{l^h}=(S_v^0)^{-1}N_l S_w^0\mu_{l,g}^{-1}.
+\end{equation*}
+Changing maps affects only the two common unit corrections. The types match by \eqref{eq:fieldpath} and composition follows from \eqref{eq:options}. For an identity word use the actual identity's simultaneous scalars. Their equation for $M_l$ holds for every map of the same type since a source scalar crosses by $\theta_l$. Thus identity words act trivially on classes. The third relation in \eqref{eq:options} gives row equivariance. Use Lemma~\ref{lem:pure} for prescribed tests.
+
+For the nonfixed case consider a reference pair and normalize in its stabilizer as in Lemma~\ref{lem:rectangle}. Apply Lemma~\ref{lem:signs} at both endpoints. If the two endpoints are on the same side they are distinct blocks. We verify the effect of these changes as in \citep[Proposition~15.10]{YCL}. Multiplying a generator lift by a block unit and adjusting its implementing map accordingly leaves the map of an actual transition unchanged, by the inverse change of the free coefficient. Changing the implementation of the same block isomorphism then replaces $S_i$ by $S_i\eta_{i,g}$ for a fixed output scalar. These rules extend to words. In the path equation this replaces $\mu_{l,g}$ by
+\begin{equation*}
+           \mu_{l,g}\eta_{w,g}\theta_{l^h}(\eta_{v,g})^{-1}.
+\end{equation*}
+Internal scalars cancel. The rule is the same for every path of a given type, so preserves the previous replacements. On row classes the changes are absorbed by two common endpoint units.
+
+With identity implementations at the fixed endpoints, $c_{v,d},c_{w,d}$ are signs. The new $\mu_{l,d}=c_{w,d}/c_{v,d}$ is common to all options even of different types and belongs to $F^\times$. The movement on tuples now permutes the summands and multiplies their outputs by $\mu_{l,g}^{-1}$. It is projective over $F$ and commutes with the two coefficient algebras. This gives Definition~\ref{def:units} in the dimension of \eqref{eq:pairdimension}. For $t=1$ return its nonfull restriction. For $t\Ge2$ use at most $t^2$ exact row submissions, moving before conversion on each normalization branch as in Lemma~\ref{lem:decode}. Apply Lemma~\ref{lem:rowtable}.
+
+Finally suppose the table is fixed. Canonize each tuple under its two common units by Lemma~\ref{lem:pure}. For a model $(N_l)_l$ compute the entire algebra of pairs with $aN_l=N_l b$ for all $l$. Its first projection is proper. Otherwise every $a$ commutes with all $N_lN_n^{-1}$. Commuting with center scalars forces these semilinear maps to be linear. Commuting with the matrix units then forces them to be scalars, contradicting nonproportionality.
+
+Model witnesses satisfy $N_l T_w=T_v N'_{l^h}\mu_{l,g}$. Conjugating the endpoint coefficients by $T_v,T_w$ carries all solutions to solutions since output scalars commute with the linear coefficients. The inverse gives equality. Identity-word scalars work on the models by the field-type argument above. For an actual transition, cancellation at internal vertices gives \eqref{eq:options} simultaneously for every option, with exactly its original $S_v$ at every occurrence of $v$. Thus the tuple witnesses meet the compatibility requirement of Lemma~\ref{lem:models}. Apply it to the first endpoint. There are $t$ leaves and $\ell p^2\sqrt t\Le\mu$ by \eqref{eq:pairdimension}. All work in this fixed case is local.
+\end{proof}

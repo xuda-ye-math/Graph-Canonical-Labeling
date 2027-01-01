@@ -1,0 +1,120 @@
+\chapter{Reduction to strings of bounded length}\label{ch:short}
+
+We finish the reduction relative to a partition. It will be used twice on the way to a smaller faithful action. One of the two groups left by the second use can have many points but has small logarithmic order. Choice on a group of logarithmic order $\ell$ requires only strings of length polynomial in $d+\ell+2$. In particular, if $\ell$ is short in the sense of Definition~\ref{def:short}, we can avoid the recursion on degree.
+
+\section{Two chains of subgroups}
+
+The group shrinks in two ways during a block search. A quotient removes a normal subgroup of the block kernel. A restart shrinks the group of pairs on the original domain. It matters that a quotient step has at most one descendant and that the new row set has a bound in terms of the original group.
+
+\begin{proof}[Proof of Theorem~\ref{thm:partition}]
+Start with Lemma~\ref{lem:reset}, using \eqref{eq:partitionrequest} with extra factor and top trivial. Use Lemma~\ref{lem:blockrecords} each time the table of block bijections is constructed. The requests on $L_\alpha^2$ lift to $P\times L_\alpha^2$ by Lemma~\ref{lem:pullback}. For requests on sections of the base with a nontrivial top use Lemma~\ref{lem:wreath}. Each lift costs one request. This gives the selection counterpart of the reduction in \citep[Proposition~11.2]{YCL}.
+
+For a fixed paired cover we prove correctness of the search by induction on $|K|$ in \eqref{eq:searchgroup}. Return the fixedness report when the table is fixed. If $K=1$, use Theorem~\ref{thm:tables} on $P_0$ and Lemma~\ref{lem:feature}. Otherwise compute the solvable radical by Proposition~\ref{prop:structure}. If it is trivial apply Proposition~\ref{prop:nonabelian}, and if it is nontrivial apply Proposition~\ref{prop:abelian}. Each gives a strict restriction or specifies a moving table in a strictly smaller quotient. In the latter case use induction and return the lifted restriction by Lemma~\ref{lem:restart}. After each strict restriction in the original group of pairs move the member and restart on the original blocks. The final list of block bijections determines the chosen member by \eqref{eq:blockreset}.
+
+Put $c=2s\lceil\log(s+2)\rceil$. Since $|\widetilde G|\Le(s!)^2$, there are at most $c+1$ successive quotients for each paired cover, including the initial group. By Lemma~\ref{lem:restart} there are at most $c+1$ constructions of the original table. Every visit uses at most $c$ rows. Indeed it inherits the preceding row set, uses the original blocks, or uses at most $\log|K|$ vertices. The two propositions and Theorem~\ref{thm:tables} therefore give a total count polynomial in $s+d+2$ over all visits.
+
+By Lemma~\ref{lem:alphabet} we re-encode before each descent. On return the witness and subgroup are represented on the two original copies. Recompute compressed presentations before each restart by Lemma~\ref{lem:presentation}. Thus each visit starts on data of size polynomial in $s+d+2$ once the input has been compressed. Summing the local costs over at most $(c+1)^2$ visits proves both length and work estimates, since $d\Le\Qd$ and the initial compression costs polynomial time in $N$.
+\end{proof}
+
+\section{A permutation action on the summands}
+
+The number of points moved by a group can be large even when each chief factor has few simple factors. We bound the length of a string in terms of this latter number. We work with a permutation quotient $J$ in $\Gd$ whose cover need not belong to $\Gd$. Each string request asks for a full answer. The following form will be useful both before and after the proof of Theorem~\ref{thm:strings}.
+
+\begin{theorem}\label{thm:orderstrings}
+Fix a chief series of $J$ with $h$ factors, each a product of at most $k$ simple groups. For any fixed subgroup of pairs in $J^2$ acting by $x\mapsto a^{-1}xb$ on $J$, a canonical image and the full transporter reduce to at most $h(d+k+2)^{O(1)}$ binary string requests. Each is on a domain of size $(d+k+2)^{O(1)}$ under a group in $\Gd$. The local work and individual request lengths in bits are polynomial in $\Qd N$.
+\end{theorem}
+
+We first need a version for a linear image. Suppose $\Lambda\in\Gd$ is supplied as a permutation quotient with faithful irreducible matrices on $\F_p^m$, where $m\Ge1$ and $p\Le d$. For a permutation group $W\Le S_q$ in $\Gd$ with $q\Ge1$ consider $H=\Lambda\wr W$. We adapt \citep[Lemmas~11.5 and~11.7]{YCL} by choosing each residue and retaining all maps to it. The proof will use a large ambient wreath product to describe coordinates. Every actual group acting on a string will be an image of a subgroup of $H^2$.
+
+\begin{lemma}\label{lem:summands}
+One can compute a decomposition into $b$ summands of dimension $u$, with $bu=m$, and an embedding $\Lambda\to U\wr S_b$. Here $U\in\Gd$ is the faithful linear image of the stabilizer on one summand, given as a permutation quotient. There are normal subgroups $A\Le C$ of $U$ with $A$ cyclic and $|C/A|\Le u^2$. One can compute these subgroups and a permutation action of $U$ with kernel $C$. The degree of this action is at most
+\begin{equation*}
+                     u+u^2+3d(\log d)u^2\log p+1 .
+\end{equation*}
+All these computations use only the fixed data and take $(\Qd N)^{O(1)}$ bit operations.
+\end{lemma}
+
+\begin{proof}
+Apply \citep[Lemma~11.6]{YCL}. It gives the stated kernel and action or a direct decomposition into at least two summands permuted transitively, each irreducible for its stabilizer. In the latter case use Proposition~\ref{prop:structure} to factor the stabilizer of one summand by its linear kernel there. The image is a section of $\Lambda$ and belongs to $\Gd$ by Lemma~\ref{lem:closure}. Repeat on this image.
+
+Transport each new decomposition to all translates of the parent summand. It is independent as a set of the transporter, since the parent stabilizer permutes the parts. Each smaller summand determines its parent because distinct parents intersect trivially. Thus its stabilizer preserves the parent and the asserted irreducibility applies. The representative dimension at least halves at each split. Use the original cover restricted to the current stabilizer and recompute the matrices on its subspace. The input lengths at successive splits are polynomial in the original size by Lemma~\ref{lem:presentation}, giving the claimed cost.
+
+At termination fix transporters $r_i$ from the first summand to summand $i$. For $g\in\Lambda$ the local coordinate at $i$ is the image of $r_i g r_{i^g}^{-1}$ on the first summand. The intermediate transporters cancel as in \eqref{eq:wreath}. The coordinates and summand permutation determine the matrix, so the map is injective.
+\end{proof}
+
+\section{Removing the cyclic kernel}
+
+The small action in Lemma~\ref{lem:summands} can forget a cyclic group of large order. We can recover the missing information one quotient at a time. A fixed lift of a chosen tuple may be taken in an ambient product. The elements that move the input must always come from the remaining group of pairs.
+
+\begin{lemma}\label{lem:tuplereset}
+Let $B'\Le B$ be normal subgroups of $U$. Suppose a group of pairs acts on $B^t$ by
+\begin{equation}\label{eq:tuplereset}
+          k\longmapsto a^{-1}k\widehat b=k^a e,\qquad
+          e=a^{-1}\widehat b\in B^t ,
+\end{equation}
+where both coordinates are homomorphisms into $U\wr S_t$ and $k^a=a^{-1}ka$. A single binary string request on $t|B/B'|$ points chooses the tuple modulo $(B')^t$. For the full stabilizer of this choice the action in new coordinates has the same form with $B'$ in place of $B$. The other work is polynomial in the data size and the displayed domain size.
+\end{lemma}
+
+\begin{proof}
+Conjugation by $a$ takes the copy at $i$ to the copy at $j=i^a$ and induces an isomorphism $\theta_{i,a}$ on their quotient values. Record a tuple by the subset containing $(i,v_i)$ at each position, where $v_i=k_i B'$. The action on the disjoint union of the copies of $B/B'$ is
+\begin{equation*}
+                    (i,v)\longmapsto (j,v^{\theta_{i,a}}\bar e_j).
+\end{equation*}
+This is an action since \eqref{eq:tuplereset} composes on the full product and each quotient value occurs at its position in some tuple. The formula therefore also works when only some tuples come from the original input group.
+
+Enumerate the quotient values with lifts by Lemmas~\ref{lem:index} and~\ref{lem:presentation}. Choose the image of the indicator string and lift the transporter in the given pair group. Move the actual input by the witness. With $k$ now denoting the moved tuple, choose a fixed lift $k_0\in B^t$ of the selected residues and write $w=k k_0^{-1}$. The remaining pairs act by
+\begin{equation*}
+             w\longmapsto a^{-1}w(k_0\widehat b k_0^{-1}).
+\end{equation*}
+Stabilization of the chosen residues gives $a^{-1}k_0\widehat b k_0^{-1}\in(B')^t$. Conjugating the second coordinate by a fixed element preserves the homomorphism property. Lemma~\ref{lem:fiber} gives the required remaining group.
+\end{proof}
+
+\begin{proposition}\label{prop:linearstrings}
+For the above $H=\Lambda\wr W$ and any subgroup of pairs in $H^2$, a canonical image on $H$ and the full transporter reduce to at most $2+m^2\log p$ binary string requests under groups in $\Gd$. The domains have size polynomial in $m+q+d+2$. The local work and individual request lengths are polynomial in $\Qd N$.
+\end{proposition}
+
+\begin{proof}
+Using Lemma~\ref{lem:summands} embed $H$ in the wreath product on $t=bq$ copies of $U$. Use the small action of $U$ at each position and markers for the $t$ positions and the $q$ outer copies. The degree is at most
+\begin{equation*}
+         q+bq\bigl(2+u+u^2+3d(\log d)u^2\log p\bigr).
+\end{equation*}
+The kernel in $H$ is $H\cap C^t$. Choose the projected permutation by Lemma~\ref{lem:graphs} for the image of the actual pairs. Move the member by a witness and keep the full preimage of the target stabilizer.
+
+Let $x$ be the moved member and $x_0\in H$ a fixed lift of its selected permutation. Then $k=x x_0^{-1}\in C^t$. For a retained pair $(a,b_1)$ put $\widehat b=x_0 b_1 x_0^{-1}$. Its action on $k$ is \eqref{eq:tuplereset} since $a^{-1}\widehat b\in C^t$. Apply Lemma~\ref{lem:tuplereset} first to $C,A$, using $|C/A|\Le u^2$.
+
+Starting at $B=A$, for nontrivial cyclic $B$ choose the least prime $l$ dividing $|B|$. It is at most $d$ by Lemma~\ref{lem:closure}. Take $B'=B^l$, which is characteristic in $B$, normal in $U$ and of index $l$. Compute the prime by trial division. On the cover of $U$ take the $l$th powers of lifts of generators of $B$ and adjoin the denominator. Apply Lemma~\ref{lem:tuplereset} and continue with $B'$. There are at most $\log|A|\Le u^2\log p$ of these steps since $U\Le\GL_u(p)$.
+
+The last tuple is the identity. Reversing the fixed changes of origin determines the moved member uniquely by injectivity of the embedding. The lifted witnesses and final subgroup give all maps to this member by Lemma~\ref{lem:fiber}. Throughout, combine the changes of origin in the ambient product on the same covers of $U$, and compress the current pair subgroup on the original cover of $H^2$. Every action used in a string request is given by a subgroup of this pair group. This proves the class assertion and the cost bounds.
+\end{proof}
+
+\section{One coset at a time}
+
+Each chief factor of $J$ is a product of simple groups. On a nonabelian factor we can read the next residue in a small permutation action. On an elementary abelian factor the residue has an affine action with a source on two copies of the original cover. This is where the option to retain the linear image in Theorem~\ref{thm:affine} is used.
+
+\begin{proof}[Proof of Theorem~\ref{thm:orderstrings}]
+Write $J=Y/R$ on a cover of degree $a$. Take the given series or compute one by Proposition~\ref{prop:structure}. At a link $D>D'$ suppose the coset modulo $D$ has been chosen, $x$ is the current member and $P$ is the full subgroup of pairs preserving that coset. Initially $D=J$ and all pairs are available. We choose $xD'$ in its $P$-orbit and keep the full target stabilizer. This uses the chief factor construction of \citep[Definition~12.1 and Lemmas~12.2--12.3]{YCL}.
+
+If $D/D'$ is nonabelian, it is a product of nonabelian simple groups and its radical is trivial. Apply Proposition~\ref{prop:structure} to $D/D'$ itself to list its simple direct factors. Represent the conjugation action of $J$ on $D/D'$ by permutations $\kappa(g)$ of at most $3kd\log d$ letters by Lemma~\ref{lem:compact}. For members of the chosen coset, equality of the permutations is equivalent to equality modulo $D'$. Indeed their ratio is in $D$, and it acts trivially precisely when its class belongs to the center of $D/D'$, which is trivial. Choose $\kappa(x)$ under the projected pairs by Lemma~\ref{lem:graphs}. Lift the full answer to $P$.
+
+Suppose $D/D'$ is elementary abelian. Choose the least lift of the common coset and let $r\in J$ be its image. With $z=x r^{-1}$ the update under $(a_1,b_1)\in P$ is
+\begin{equation*}
+        zD'\longmapsto(z^{a_1}D')(a_1^{-1}r b_1 r^{-1}D').
+\end{equation*}
+The second factor is a residue in $D/D'$ by preservation of the coset. The first is linear. Proposition~\ref{prop:structure} gives prime-field coordinates in dimension at most $k$, of characteristic at most $d$. For the source take the full preimages $\widetilde D,\widetilde D'$ in $Y$. In $Y^2$ use the elementary abelian section
+\begin{equation*}
+       (\widetilde D\times1)/(\widetilde D'\times1).
+\end{equation*}
+Restrict its conjugation action to the preimage of $P$ and descend to $P$. This gives the linear part and hence a source on $2a$ points even if $Y$ has other composition factors.
+
+Apply Theorem~\ref{thm:affine} to $zD'$ with this source. In \eqref{eq:affinerequest} keep the faithful irreducible linear images. Their dimensions are at most $k$ and their top degrees are polynomial in $d+2$. Proposition~\ref{prop:linearstrings} therefore converts each double coset request to $(d+k+2)^{O(1)}$ binary requests on sets of size $(d+k+2)^{O(1)}$. There are at most $(d+k+2)^{O(1)}$ such double coset requests. Local work is polynomial in $\Qd N$ since the source gives $L\Le2a+2$ for the cost parameter in \eqref{eq:affinecost}. Right multiplication by $r$ recovers the desired coset.
+
+In either case move $x$ by a lifted witness. Lemma~\ref{lem:fiber} proves the induction, ending with a singleton coset. For $J=1$ there are no links and the entire pair group is returned. On each link use the original series and the updated member and compressed subgroup on the original cover. The number of links is at most $\log(a!)$. The local estimates thus sum to the asserted bound by Lemma~\ref{lem:account}. The string counts add over the links.
+\end{proof}
+
+\begin{corollary}\label{cor:shortorder}
+If each chief factor in the given series has a short number of simple factors, the entire selection under pairs takes deterministic time $(\Qd N)^{O(1)}$. In particular this holds if $\lceil\log|J|\rceil$ is short.
+\end{corollary}
+
+\begin{proof}
+Use Proposition~\ref{prop:short} for the strings in Theorem~\ref{thm:orderstrings}. Use the larger of the original and request sizes as the size bound. This keeps each domain short and each cost polynomial in $\Qd N$. The number of calls is polynomial in $N$, since we can take $k,h\Le\log|J|$ and $\log|J|\Le\log(a!)$ on a cover of degree $a$.
+\end{proof}

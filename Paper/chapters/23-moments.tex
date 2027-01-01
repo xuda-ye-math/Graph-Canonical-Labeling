@@ -1,0 +1,135 @@
+\chapter{Canonical images of families of subsets}\label{ch:moments}
+
+A refinement step can separate one color class into many new classes. The neighbor counts that distinguish these classes are indexed by old classes, whose names may still be permuted. In particular we have no preferred order in which to process the new classes. We will choose the whole family of count profiles at once, using a result for an arbitrary listed family of subsets.
+
+\begin{theorem}\label{thm:families}
+Let $H\in\Gd$, $d\Ge5$, be a permutation quotient acting on a finite ordered set $I$. Given a listed family of subsets of $I$, possibly repeated and with fixed color names, we deterministically compute a canonical image, a witness and generators of the full target stabilizer on the original cover in $(\Qd N)^{O(1)}$ bit operations.
+\end{theorem}
+
+Here the order of listing has no meaning. The group moves the points of $I$ and preserves the color names. A canonical family can be written as a sorted list. We use the incidence moments of \citep[Appendix~B]{YCZ}. In that comparison the two families are available when the field and coordinates are chosen. We need coordinates on a single input in which a choice made at one stage will apply to every member of its orbit at the next stage.
+
+\section{Coprime linear images}
+
+The compressed moments will be vectors on spaces for which we have no small permutation source. We can choose the characteristic to be prime to the group order. First we record why this suffices even for an affine calculation with translations.
+
+\begin{lemma}\label{lem:coprime}
+In a homogeneous action of dimension $m$ over a finite field of characteristic $p$ with $p\nmid|H|$, the weight \eqref{eq:slotweight} satisfies $\Sigma=O(\log m)$.
+\end{lemma}
+
+\begin{proof}
+Let $h_v$ be the dimension of the projective factor at slot $v$ in Lemma~\ref{lem:tensorcoordinates}. The simple group $T_v$ is a section of $H$. Its conjugation action on the endomorphism space of this factor is a faithful genuine representation since the projective action is faithful. By averaging in characteristic prime to $|T_v|$, it has a nontrivial simple constituent over the algebraic closure.
+
+Use the minimum index bound and the coprime comparison of irreducible degrees in \citep[Lemma~B.2 and the proof of Lemma~B.3]{YCZ}. If $D_0(T_v)$ denotes the least degree of a nontrivial irreducible complex representation, they give an absolute $c$ with
+\begin{equation*}
+                 \log\mu(T_v)\Le c\log D_0(T_v)\Le 2c\log h_v .
+\end{equation*}
+Sum over the original slots, using $\prod_v h_v\Le m$ from the proof of Lemma~\ref{lem:tensorcoordinates}.
+\end{proof}
+
+\begin{proposition}\label{prop:coprime}
+Let $H\in\Gd$ be a permutation quotient acting affinely on a given finite vector space of characteristic $p$. Suppose the linear image has order prime to $p$. A full canonical answer on points takes deterministic time $(\Qd N)^{O(1)}$, with $p$ counted at value. The affine image may have order divisible by $p$.
+\end{proposition}
+
+\begin{proof}
+Restrict scalars to $\F_p$ and use the successive simple quotients in the proof of Theorem~\ref{thm:affine}. At each stage the linear image is a section of the initial linear image. Passage to a fixed fiber changes only the translation term and restricts the linear maps. Apply Lemma~\ref{lem:translations} with the full linear kernel. Either the translations solve the current quotient or the affine action descends to its linear image $\Lambda$.
+
+In the latter case averaging the images of zero over $\Lambda$ gives a fixed point. Indeed $|\Lambda|$ is invertible and affine maps preserve averages of this form. Find a fixed point by solving the generator equations. Translate to that origin and apply the construction of Proposition~\ref{prop:simplelinear} on $\Lambda$. Here $L$ only bounds the work at a homogeneous node. The acting group at each homogeneous node is a subgroup of $\Lambda$, so its order is prime to $p$. Thus Lemma~\ref{lem:coprime} in Proposition~\ref{prop:homogeneoustable} makes that work polynomial in $\Qd N$.
+
+For positive prime dimension $u$, the successive quotient dimensions $u_j$ sum to $u$. We use at most $\sum_j(2u_j-1)\Le2u-1$ tables by Proposition~\ref{prop:simplelinear}. Solve them by Corollary~\ref{cor:fullactions}. All data are recomputed on the original cover and spaces of polynomial dimension as in Theorem~\ref{thm:affine}. Lift the full answer at each stage and use Lemma~\ref{lem:fiber}. Dimension zero is immediate.
+\end{proof}
+
+\section{How many moments distinguish a family?}
+
+Let $h=|I|$. For now take a family $\cA$ of $r$ distinct uncolored subsets of $I$. The cases $r=0$ and $r=2^h$ are fixed. For $0<r<2^h$ set
+\begin{equation}\label{eq:momentorder}
+        w=\min\{r,2^h-r\},\qquad l=1+\lfloor\log w\rfloor .
+\end{equation}
+In particular $1\Le l\Le h$. The minimum $w$ can be computed with $h+1$ bits. We need not list missing subsets.
+
+\begin{definition}\label{def:moments}
+Adjoin a fixed coordinate and put $u_A=(1,\mathbf 1_A)$ for $A\subseteq I$. The incidence moment of order $j$ and the row matrix at order $s$ are
+\begin{equation}\label{eq:moments}
+            M_j=\sum_{A\in\cA}u_A^{\otimes j},\qquad
+            B_s=(u_A^{\otimes s})_{A\in\cA}.
+\end{equation}
+Use $M_0=r$. The matrix has one row for each set, in any order. We use integer entries or reduce them in the field in question. Grouping the first $s$ and the last $s$ indices gives $M_{2s}=B_s^{\mathsf T}B_s$.
+\end{definition}
+
+\begin{lemma}\label{lem:exactmoment}
+Over every field the least order $j$ for which $M_j$ distinguishes all families of $r$ distinct subsets of an $h$-element set is $l$ in \eqref{eq:momentorder}, for $0<r<2^h$.
+\end{lemma}
+
+\begin{proof}
+Two such families have symmetric difference of size at most $2w$, by considering both the families and their complements in the power set. Apply the isolation argument of \citep[Lemma~B.8]{YCZ}. If the difference is nonempty, while more than one set remains choose a point separating two of them and keep the smaller nonempty side, breaking ties arbitrarily. After at most $\lfloor\log(2w)\rfloor=l$ tests one set remains. Multiply the tested coordinate functions or their complements according to the chosen sides. The sums of this polynomial on the two families differ by $1$ or $-1$. Its degree is at most $l$. The fixed coordinate in \eqref{eq:moments} pads every monomial to any order $j\Ge l$, proving separation.
+
+For necessity take all subsets of $l$ fixed points, separating the even sets from the odd sets. Each family has size $2^{l-1}$. For a tensor entry of order $j<l$ there is an unused point among these $l$. Toggling that point pairs the two families without changing the entry. Thus all lower moments agree over the integers. Add the same $r-2^{l-1}$ other sets to both families. This is possible since $2^{l-1}\Le w$ gives
+\begin{equation*}
+              0\Le r-2^{l-1}\Le2^h-2^l .
+\end{equation*}
+The resulting distinct families still agree at every smaller order.
+\end{proof}
+
+\section{A field chosen from the orbit}
+
+Use stages $s=1,2,4,\ldots$ through the first with $2s\Ge l$. The first tensor $M_2$ is a string on a set of size $(h+1)^2$. The full arrays at later stages may be too large to store. We need a field over which the small span of the rows of $B_s$ can be recovered from $M_{2s}$. This ensures that once the moment is chosen the space for the next choice is common to all orbit inputs.
+
+\begin{lemma}\label{lem:momentprime}
+Choose the least prime $p>h$ for which at every stage
+\begin{equation}\label{eq:momentprime}
+           \rk_{\F_p}(B_s^{\mathsf T}B_s)=\rk_{\F_p}B_s .
+\end{equation}
+This prime exists, is invariant under permutations of $I$ and of the list, and has value polynomial in $h+r+2$. It can be found in polynomial time.
+\end{lemma}
+
+\begin{proof}
+We use the prime estimate of \citep[Lemma~B.10]{YCZ}, testing the ranks themselves to obtain an invariant choice. Permutations of $I$ and of the list only permute the columns and rows of $B_s$. Over a trial field let $C$ be a column basis and write $B_s=CR$ with $R$ of full row rank. Since $R$ has a right inverse, \eqref{eq:momentprime} holds exactly when $C^{\mathsf T}C$ is nonsingular. Start with the columns of $B_1$. At each doubling the products of pairs of basis columns, taken entry by entry and including squares, span the next column space by bilinearity. Thus at most $r^2$ columns of length $r$ are needed for a doubling.
+
+Over the rationals take at each stage a basis of actual zero-one columns. Its Gram determinant is a positive integer at most $r^r$ by the Gram determinant inequality. The product $\Delta$ of these determinants has polynomial bit length since there are $O(1+\log\log(r+2))$ stages. A prime avoiding $\Delta$ passes every test. The chosen Gram minors stay nonsingular and the ranks of $B_s$ cannot increase on reduction.
+
+Put $b=h+1+\lceil\log\Delta\rceil$ and $a=8(b+1)^2$. At most $b$ primes are at most $h$ or divide $\Delta$. In the factorial formula for the valuation of $\binom{2a}a$ at a prime, each power of the prime through $2a$ contributes at most one. Hence with $\pi(x)$ the number of primes at most $x$ we have
+\begin{equation*}
+          2^a\Le\frac{2^{2a}}{2a+1}\Le\binom{2a}a
+                       \Le (2a)^{\pi(2a)}.
+\end{equation*}
+As $a/\log(2a)>b$, a prime up to $2a$ works. Test primes in increasing order without computing $\Delta$.
+\end{proof}
+
+Over this field the row inclusion and \eqref{eq:momentprime} imply
+\begin{equation}\label{eq:momentrow}
+           U_s=\operatorname{row}B_s=\operatorname{row}M_{2s}.
+\end{equation}
+The rank condition matters even for $p$ larger than $h$ and $r$. For instance, take the empty set, all four singletons and the whole set on four points as in \citep[Remark~B.9]{YCZ}. The first five rows of $B_1$ form a basis over every field. The row sums of $M_2$ are $14,7,7,7,7$, so it is singular in characteristic seven.
+
+\section{Doubling in common coordinates}
+
+Pass to the image $J$ of $H$ on $I$. It is the order of this image that divides $h!$, a fact we use at every choice in the compressed spaces. The homomorphism onto $J$ is kept for lifting at the end.
+
+\begin{lemma}\label{lem:momentdouble}
+Suppose the moments through stage $s$ have been chosen with common stabilizer $K\Le J$. If there is a next stage, $M_{4s}$ can be chosen under $K$ by one vector calculation in dimension at most $r^4$. A witness, the full new stabilizer and the coordinates for the following stage take $(\Qd N)^{O(1)}$ bit operations.
+\end{lemma}
+
+\begin{proof}
+We keep the rows $u_A^{\otimes s}$ as coordinate rows $a_A$ in a common basis of $U_s$. At $s=1$ take the reduced row basis of the chosen $M_2$ by \eqref{eq:momentrow}. A common basis means that its construction uses only the chosen moments and the preceding fixed coordinates. The group $K$ preserves the span and need not fix its basis.
+
+As in the compression of \citep[Appendix~B.4]{YCZ}, form
+\begin{equation}\label{eq:momentvector}
+                 Z=\sum_{A\in\cA}a_A^{\otimes4}\in U_s^{\otimes4}.
+\end{equation}
+With the restricted action on the row span the coordinate inclusion is $K$-equivariant. Its fourth tensor power is injective since a linear retraction tensors to a retraction. It sends $Z$ to $M_{4s}$. Thus all maps between compressed tensors are exactly the maps between their full moments. We have $\dim U_s\Le r$, $K\in\Gd$ and $p\nmid|K|$ by $p>h$. Use Proposition~\ref{prop:coprime} to choose $Z$. Move the sets and the coordinate rows by its witness and retain the full target stabilizer in $K$.
+
+Flatten the selected tensor, again called $Z$, into a matrix with two indices on each side. If $D$ denotes the row embedding of $U_s^{\otimes2}$ in the original coordinates, then
+\begin{equation*}
+                         M_{4s}=D^{\mathsf T}ZD .
+\end{equation*}
+Since $D$ has a right inverse, $Z$ and $M_{4s}$ have equal rank. By \eqref{eq:momentrow} at $2s$ this is the dimension of the span of the moved rows $a_A^{\otimes2}$, since $D$ embeds those rows as the rows of $B_{2s}$. Every row of $Z$ belongs to that span by \eqref{eq:momentvector}. The reduced row basis of $Z$ thus gives a common basis of $U_{2s}$ in the old coordinates.
+
+Express the new rows in this basis. Restrict to their span the tensor square of the old action of the retained group. To obtain the old matrices on new generators use Lemma~\ref{lem:presentation}. We construct only the compressed matrices just described. The maps into the original tensor powers serve to prove the identities. All stored dimensions and the sizes of the generator lists are polynomial in $h+r+2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:families}]
+For each distinct set take the vector of multiplicities of its colors in the list. Use one color for uncolored input. Group the sets by equal vectors and process the classes in lexicographic order of the vectors, using the ordered dictionary of occurring colors. These data are constant on the orbit. Move the whole list after each choice and continue in the target stabilizer by Lemma~\ref{lem:fiber}. Thus it suffices to treat an uncolored family of distinct subsets. Empty and full families are fixed, even for an empty ground set.
+
+For the remaining case use the invariant prime of Lemma~\ref{lem:momentprime}. Choose $M_2$ over $\F_p$ as a string on ordered pairs of the augmented set by Theorem~\ref{thm:strings} in the actual image on $I$. Move the family by the witness and retain the target stabilizer. Apply Lemma~\ref{lem:momentdouble} through the last stage. By Lemma~\ref{lem:exactmoment} the last moment determines the family uniquely. Return the moved family without inverting a moment map.
+
+Every permutation fixing this family fixes all its moments. Conversely every element of the final stabilizer fixes the family by separation. Lift the witness and this full subgroup by Lemma~\ref{lem:presentation}. The number of classes and stages is polynomial in $N$. At each stage recompute generators on the original point set and use the bounded coordinate arrays of Lemma~\ref{lem:momentdouble}. The total cost follows by Lemma~\ref{lem:account}.
+\end{proof}

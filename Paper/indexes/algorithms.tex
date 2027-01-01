@@ -1,0 +1,78 @@
+\IndexHeading{Index of algorithms}{idx:algorithms}
+Each link leads to the hypotheses or the construction. A full answer for an orbit gives a chosen image, one map to it and generators determining all such maps. Transport to a prescribed target may fail. In reductions we count requests separately.
+
+\begin{ProcedureList}
+\AlgorithmBlock{From a graph to strings}
+\Procedure{Canonical labeling}{One graph in adjacency lists}{Canonical copy, labeling and generators of the automorphism group}{proof:main}
+\Procedure{One more layer}{Labeled rooted ball, its group and the next layer}{Enlarged labeled ball, witnessing map and full new group}{lem:extend}
+\Procedure{Removing a root}{A connected graph and its rooted answers}{Unrooted copy and all labelings onto it}{lem:roots}
+\Procedure{Disjoint union}{Full answers on the components}{Ordered copies and maps including exchanges of equal components}{lem:disconnected}
+\Procedure{String selection}{Action of a quotient and one string}{Canonical string, lift of a witness and full target stabilizer on the cover}{proof:strings}
+\AlgorithmBlock{Choices and permutation groups}
+\Procedure{Projection}{Full answer for an equivariant projection}{Remaining orbit under the stabilizer of the projection}{lem:fiber}
+\Procedure{Subgroup change}{Full answers on translates indexed by cosets}{Least chosen image and all maps to it from the tied branches}{lem:branches}
+\Procedure{Restart}{Restrictions for successive subgroups}{Canonical image and full transporter}{lem:restart}
+\Procedure{Permutation cover}{Generators and specified images}{Membership programs, fixed encodings, kernels and lifts}{lem:presentation}
+\Procedure{Coset traversal}{Subgroup membership test}{Generators and one representative per coset}{lem:index}
+\Procedure{Prescribed target}{Cosets, compatible constraints or two strings}{Intersection or full set of maps satisfying the constraints}{prop:transport}
+\Procedure{Pairs}{Member of $H$ and subgroup of $H^2$}{Choice from one double coset calculation in $H^2$}{lem:pairs}
+\Procedure{Short domain}{String on a small ordered set}{Full answer on the original cover}{prop:short}
+\Procedure{Bijections}{Bijection and a group acting at its two ends}{One binary string problem on pairs of points}{lem:graphs}
+\Procedure{Simple factors}{Simple nonabelian sections with isomorphisms}{Faithful actions on letters and compatible bijections}{lem:compact}
+\AlgorithmBlock{Tables of records}
+\Procedure{Ordered records}{Tuple of right cosets}{Full answer by successive double coset choices}{lem:ordered}
+\Procedure{Named record}{Full answer on an object with a moving name}{Equivariant record from which the object is recovered}{lem:encode}
+\Procedure{Few rows}{Table on at most $(d+2)^c$ rows}{One double coset request in a wreath product}{prop:smalltable}
+\Procedure{Ordered factors}{Product of symmetric groups on short domains, with fixed factor order}{Choice and full transport under a subgroup of pairs in a quotient}{prop:orderedfactors}
+\Procedure{Fragments}{Labels with a common restriction}{Subproblems for the smaller group and recovery of ties}{lem:fragments}
+\Procedure{Arbitrary rows}{Table under a supplied row action}{Full answer using double cosets with small top groups}{thm:tables}
+\Procedure{Listed groups}{Wreath factors with individually listed local groups}{Selection under pairs or on the tables specified in the theorem}{thm:listed}
+\AlgorithmBlock{Unit groups and solvable groups}
+\Procedure{Conjugation}{Point of a bimodule}{Chosen conjugate, witnessing unit and centralizer algebra}{thm:units}
+\Procedure{Subspace tuple}{Subspaces in fixed order and a matrix algebra}{Chosen tuple under units and stabilizer algebra}{cor:subspaces}
+\Procedure{Solvable group}{Affine point or projective action on subspaces}{Full answer for the given permutation group}{thm:solvable}
+\Procedure{Two unit groups}{Vector, two commuting algebras and projective labels}{Chosen vector, witnesses and all labels reaching its unit class}{thm:twounits}
+\Procedure{Normalization}{Permutation group on the labels' domain}{Subgroup with disjoint supports and large alternating series}{prop:normalization}
+\Procedure{Leaf comparisons}{Leaf cosets at common centers}{Restriction or new leaf family with reference cosets on permutations}{lem:leafpairs}
+\Procedure{Synchronization}{Leaf family satisfying the dimension bounds}{Restriction of a side or of the labels}{prop:synchronize}
+\Procedure{Component}{Semisimple algebras at the two ends of an entry}{Certificate of fullness, label restriction or side restriction}{thm:component}
+\Procedure{First residue}{A stage on two parts}{Restriction, smaller stage or alignment modulo the radical}{prop:firstresidue}
+\Procedure{Next radical layer}{Aligned data modulo a radical power}{Restriction, smaller stage or alignment to the next power}{prop:advancelayer}
+\Procedure{Subspace class}{Subspace with a commuting algebra and projective labels}{Canonical image up to units and the transporting labels}{cor:commonsubspace}
+\AlgorithmBlock{Fixed and moving positions}
+\Procedure{Named positions}{Matrix positions, a solvable factor and an action}{Full answer for a cyclic or an ordinary subspace}{thm:named}
+\Procedure{Ordinary subspace}{Subspace in a projective action}{Irreducible requests of no greater total charge}{lem:ordinary}
+\Procedure{Central kernel}{Cyclic problem and a quotient with the specified kernel}{Cyclic problems in the quotient with total prime dimension at most $M^2m$}{prop:centraldescent}
+\Procedure{Common span}{Cyclic input and a fixed batch}{Aligned span, stabilizer and corrected lifts}{lem:alignspan}
+\Procedure{One batch}{A span and its family of rows}{Full answer using cyclic problems on complementary positions}{prop:onebatch}
+\Procedure{Small sections}{Cyclic input with small simple sections and the local order bound}{Full answer with fixed position names}{thm:smallsections}
+\Procedure{Changing groups}{Active positions with a movement gap}{New cyclic requests with reduced group parameters}{prop:twochange}
+\Procedure{Outer table}{Named batches with a pair of subspaces modulo a common unit}{Full answer using span and complementary calculations}{prop:outertable}
+\Procedure{Listed local groups}{Cyclic input with the ambient action on moving positions}{Full answer with cost controlled by the local group orders}{thm:light}
+\Procedure{Line selection}{Projective action with heavy positions movable within types}{Full answer on the span of one vector}{thm:lines}
+\Procedure{Homogeneous case}{Vector and homogeneous representation}{Full answer with at most one table request}{prop:homogeneoustable}
+\Procedure{Affine selection}{Affine action on a prime field space and a point}{Full answer using tables and double coset requests}{thm:affine}
+\Procedure{Displacements}{Simple affine case without a fixed point after removing the linear kernel}{Linear problems indexed by a conjugacy class and one table}{prop:displacements}
+\AlgorithmBlock{Reduction of the faithful degree}
+\Procedure{Block action}{Double coset and invariant partition}{List of block bijections under a paired cover}{lem:reset}
+\Procedure{Block records}{Named restrictions of the bijection}{One record per block for the group of pairs}{lem:blockrecords}
+\Procedure{Partition}{Faithful problem and invariant partition}{Requests on the block image with an extra factor and a small top group}{thm:partition}
+\Procedure{Rooted links}{Skeleton and isomorphisms on edges}{Table with one record per vertex}{prop:rootrecords}
+\Procedure{Trivial radical}{Moving table with nontrivial block kernel of trivial radical}{Restriction or descent with rows indexed by old rows or vertices}{prop:nonabelian}
+\Procedure{Row origins}{Table with fixed row orbits under translations}{Point of a direct sum and affine action on it}{lem:origins}
+\Procedure{Nontrivial radical}{Moving table with nontrivial radical in the block kernel}{Restriction or descent with rows indexed by old rows or blocks}{prop:abelian}
+\Procedure{Chief factors}{Quotient with a chief series and specified pairs}{Binary domains controlled by $d$ and the maximum multiplicity}{thm:orderstrings}
+\Procedure{Two partitions}{Compressed faithful instance of degree $s>d$}{Faithful instances of degree at most $\sqrt s\,\sigma_s^{C_1}$}{prop:degrees}
+\Procedure{Faithful selection}{Two subgroups of a faithful group and one member}{Canonical member of the double coset}{thm:faithful}
+\Procedure{Quotient selection}{A member of a quotient and a group of pairs}{Canonical image and full transporter}{cor:allquotients}
+\AlgorithmBlock{Families of subsets and color refinement}
+\Procedure{Set family}{List of subsets with fixed color names}{Canonical family, witness and target stabilizer}{thm:families}
+\Procedure{Coprime image}{Affine point with linear image of order prime to the characteristic}{Full answer independent of a permutation source}{prop:coprime}
+\Procedure{Prime selection}{Augmented incidence rows}{First prime above the ground set size passing every rank test}{lem:momentprime}
+\Procedure{Doubling}{Chosen lower moments and common stabilizer}{Next chosen moment and updated coordinates and stabilizer}{lem:momentdouble}
+\Procedure{Complementation}{Stable color partition and graph}{Colored graph with bounded degree per color and a matrix for recovery}{lem:restore}
+\Procedure{Refinement round}{Numbered history and a proper refinement}{Extended history and its full group by a family of subsets}{lem:round}
+\Procedure{Splitting}{Classes at or below the threshold}{Extended history and its full group including independent permutations}{lem:simultaneous}
+\Procedure{Final adjacency}{Rooted colored graph and a successful threshold}{Rooted copy, labeling and full group}{prop:rootedhistory}
+\Procedure{Threshold method}{One graph with no threshold supplied}{Full graph answer with $t(G)$ as parameter}{thm:refined}
+\end{ProcedureList}

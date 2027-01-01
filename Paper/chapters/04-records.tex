@@ -1,0 +1,245 @@
+\chapter{Tables of cosets}\label{ch:records}
+
+When several objects move under the same group element, choosing their images separately can give incompatible witnesses. We record an object by one fixed image and the coset of all maps back to the object. A common right multiplication then moves an entire family of such records. This will let us combine choices made in different parts of a permutation domain.
+
+\section{Encoding the contents of a row}
+
+Fix an explicit permutation quotient $H$ and $G\Le H$ acting on $m$ ordered rows $\Omega$. The order specifies coordinates only. The action need extend neither to $H$ nor to the groups used in the contents of a row.
+
+\begin{definition}\label{def:table}
+A \emph{record} consists of a type $\tau$ specifying a subgroup $U_\tau\Le H$, and a right coset $U_\tau a$ in $H$. A table $X$ has one record at each row. Its action is
+\begin{equation}\label{eq:table}
+    X_i=(\tau_i,U_{\tau_i}a_i)
+    \quad\Longrightarrow\quad
+    (X^g)_{i^g}=(\tau_i,U_{\tau_i}a_i g)\qquad(g\in G).
+\end{equation}
+We also allow a row to carry an ordered tuple of records, with every entry multiplied by the same $g$. The tuple length moves with the row.
+\end{definition}
+
+A fixed color has $U_\tau=H$. In general $U_\tau$ need not lie in $G$. We seek a canonical image and the full answer in $G$. For no rows the answer consists of the empty table, the identity and $G$.
+
+For the reduction to double cosets assume $H\in\Gd$ and use requests for
+\begin{equation}\label{eq:table-request}
+              D(H\wr W),\qquad W\Le S_q,\qquad W\in\Gd,\qquad
+              1\Le q\Le(d+2)^c,
+\end{equation}
+with an absolute constant $c$. For $H=Y/R$ the quotient is $(Y\wr W)/R^q$ on the marked copies in Chapter~\ref{ch:choices}. We count requests separately from the local bit work. The final table reduction will have local cost polynomial in $\Qd N$. Intermediate estimates retain the row image order or the weight of a subdivision until those quantities are bounded. Each request gives only a member of a double coset, with one rule for fixed group data.
+
+\begin{lemma}\label{lem:ordered}
+For $B\Le H$, the choice of a coset in the orbit of $Ua$ under $B$ with all maps to it takes one request for $D(H)$ and one internal coset intersection. An ordered tuple of $s$ records under $B$ takes at most $s$ such operations and polynomial extra work.
+\end{lemma}
+
+\begin{proof}
+For a selected member $c\in UaB$, choose $Uc$. The transporter is
+\begin{equation*}
+       T_B(Ua,Uc)=B\cap a^{-1}Uc=B\cap(a^{-1}Ua)a^{-1}c .
+\end{equation*}
+It gives the full target stabilizer $B\cap c^{-1}Uc$ and a witness by Proposition~\ref{prop:transport}. For the tuple move all entries by this witness and continue in the retained subgroup. Lemma~\ref{lem:fiber} gives the assertion, including an empty tuple with subgroup $B$. The case $q=1$ of \eqref{eq:table-request} suffices throughout.
+\end{proof}
+
+\begin{lemma}\label{lem:encode}
+Suppose $P\Le H$ acts on objects with a fixed encoding, and a full canonical answer is available for an object $w$ under $P$. Then $w$ admits an injective equivariant encoding by a single record under $P$. This applies to an object with a moving name and to a tuple.
+\end{lemma}
+
+\begin{proof}
+For $w^b=z$ the chosen image, put $U=P_z$ and use
+\begin{equation*}
+                         \bigl((z,U),U b^{-1}\bigr),
+\end{equation*}
+with the kind of object and the action included in the type. Every member of the coset sends $z$ to $w$. For $p\in P$ it becomes $U b^{-1}p$ by \eqref{eq:named}. If there is a moving name, first send it to the first name in its orbit and work under the reference stabilizer. Include that reference in $z$. For tuples in fixed order use Lemma~\ref{lem:ordered}. Injectivity and equivariance identify all transporters, so any witness for a chosen encoded target gives the same decoded target when applied to the original input.
+\end{proof}
+
+\begin{lemma}\label{lem:marker}
+Let $L\Le P\Le H$. Suppose $e$ encodes $L$-objects injectively and $L$-equivariantly in a nonempty table for $P$, with an additional distinguished record $L$ in each row. A full canonical answer under $P$ for this table gives one under $L$ for the object.
+\end{lemma}
+
+\begin{proof}
+Write $Y=e(X)^h$ for the chosen table and $T$ for its transporter from $e(X)$. All markers are $Lh$. Let $r$ be the fixed representative of that coset from Lemma~\ref{lem:presentation}. Then $hr^{-1}\in L$ and $Y^{r^{-1}}=e(X^{hr^{-1}})$. Decode this table to $Z$. Equivalent inputs give the same $Y$ and $r$. Every member of $Tr^{-1}$ lies in $L$ by its effect on the markers and sends $X$ to $Z$. Conversely, if $g\in L$ sends $X$ to $Z$, then $e(X)^{gr}=Y$. Thus $T_L(X,Z)=Tr^{-1}$. If tuples were compressed, first undo their encoding to read the markers.
+\end{proof}
+
+\begin{lemma}\label{lem:forest}
+Suppose $G$ acts on a fixed rooted forest with the rows as leaves, preserving the parent relation and fixing the roots individually. Fix a reference in each node orbit. A full canonical procedure at a reference leaf, and one for the table of child records at an internal reference, each under the reference stabilizer, suffice for the whole table. Use one application per node and at most one single-record operation per root.
+\end{lemma}
+
+\begin{proof}
+Work upwards. At a node send its name to the reference, moving its data. At a leaf use the given calculation. At an internal node the named restrictions to the children have already been encoded under $G$ by Lemma~\ref{lem:encode}. Move the existing records by the preliminary map. The reference stabilizer acts on the resulting rows by \eqref{eq:table}. The child restrictions determine the data on all descendant leaves, so the answer for the child table gives a full answer for this named restriction. Encode it under $G$ for use at the parent.
+
+The root records in fixed order determine the whole table. Impose one common map on them by Lemma~\ref{lem:ordered}. Each passage to records preserves the full transporter.
+\end{proof}
+
+We must compare types from different nodes. At entry to a procedure sort the distinct types by their fixed encodings, assign consecutive indices and keep the inverse dictionary. Translation preserves the set of types. For an intermediate node store the name, the selected translate of its restriction in the entrance dictionary and its compressed stabilizer. To obtain the translate, apply a returned witness directly to the retained restriction. Its entries use original type indices and cosets normalized on the original cover.
+
+When grouping several nodes, restore types in a common dictionary before comparing them and assign indices for the entire layer. Each caller retains the inverse table for the child and can discard all deeper dictionaries on return. Unordered arrays are sorted by actual names and records. Thus the size of each new type is polynomial in the array length with type indices, the name length and the cover degree. A type never has to contain the sequence of intermediate descriptions that produced its target.
+
+\section{A table with few rows}
+
+When the number of rows is polynomial in $d+2$, one wreath product can express the whole problem. The columns of the base group describe changes of coset representative. The top group must preserve the subgroup associated with each row after that row is moved. For this reason we choose the type string first.
+
+\begin{proposition}\label{prop:smalltable}
+Suppose $G\Le H\in\Gd$ acts on $q$ rows, with $1\Le q\Le(d+2)^c$ and one record per row. One request of the form \eqref{eq:table-request} and $(\Qd N)^{O(1)}$ local work suffice for a canonical table and a full answer. The top group is the row image of a subgroup of $G$.
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{prop:short} to the type string, using the ordered dictionary of types. Move the table by the witness $p$ and let $B\Le G$ be the full stabilizer of the chosen type string, including the row kernel. By Lemma~\ref{lem:fiber} equivalent tables now lie in one $B$-orbit. Write the moved records as $(\tau_i,U_i a_i)$ and the row permutation of $b\in B$ as $\sigma_b$. For $W=\{\sigma_b:b\in B\}$ we have $U_{i^\pi}=U_i$ for every $\pi\in W$. In $H\wr W$ put
+\begin{align*}
+            A&=\Bigl(\prod_i U_i\Bigr)\rtimes W,& x&=((a_i)_i,1),\\
+       \psi(b)&=((b)_i,\sigma_b),& R&=\psi(B).
+\end{align*}
+The map $\psi$ is an injective homomorphism by \eqref{eq:wreath} and $q>0$. Generate $A$ by the separate base groups and the pure top permutations, and $R$ by applying $\psi$ to generators of $B$. If $H=Y/D$, include $D^q$ in both subgroup preimages. The group $W$ belongs to $\Gd$ by Lemma~\ref{lem:closure}.
+
+Decode $z=(v,\delta)$ by placing $U_i v_i$ at row $i^\delta$ with its prescribed type. In the double coset
+\begin{equation*}
+        z=(u,\pi)x\psi(b)=\bigl((u_i a_{i^\pi}b)_i,\pi\sigma_b\bigr).
+\end{equation*}
+Thus the record from $i^\pi$ is acted on by the same $b$ as in every other row. More generally, $z'=(v',\delta')$ decodes to the same table as $z$ precisely when
+\begin{equation*}
+      v'_i\bigl(v_{i^{\delta'\delta^{-1}}}\bigr)^{-1}\in U_i
+             \quad\text{for all }i,\qquad\text{equivalently}\qquad z'z^{-1}\in A .
+\end{equation*}
+Indeed $z$ fills row $i^{\delta'}$ from $i^{\delta'\delta^{-1}}$, and the two subgroups coincide. This proves that every encoding with trivial top of the table moved by $b$ lies in $Ax\psi(b)$. Consequently $AxR$ is unchanged by all choices of representatives and by the preliminary map to the type string.
+
+Select $z\in AxR$ and decode it. The full transporter from the original table is
+\begin{equation*}
+                      p\,\psi^{-1}\bigl(R\cap x^{-1}Az\bigr).
+\end{equation*}
+In fact $b$ is successful after $p$ exactly when $x\psi(b)\in Az$. The intersection is internal to $H\wr W$ and $x^{-1}Az=(x^{-1}Ax)x^{-1}z$. Apply Proposition~\ref{prop:transport} and read the inverse of $\psi$ on its image from any base coordinate. The cover degree and the lengths of the constructed lists are polynomial in the input size and $q$.
+\end{proof}
+
+\begin{lemma}\label{lem:roworder}
+On $q$ rows with one record each and row image of order $h$, at most $hq$ operations on one record and polynomial work in $hN$ besides these operations suffice. This holds without a composition factor restriction if the single-record operation is supplied.
+\end{lemma}
+
+\begin{proof}
+List the row image with one lift per element and compute the kernel $K$. For each lift $r$ move the table by $r$ and process the rows in order under $K$. Apply Lemma~\ref{lem:branches} to the cosets $rK$, keeping all ties. When $q=0$ the transporter is the whole group.
+\end{proof}
+
+\section{Ordered coordinates with small images}
+
+Some groups are large because they act on a long list of small sets without permuting the sets. In this situation the coordinates can be processed in order. We include the case in which the group seen in the calculation is a quotient of the one given on those sets.
+
+\begin{lemma}\label{lem:liftpairs}
+Let $\eta:Y\to H$ be onto and let $P\Le H^2$ act on $H$ as in Lemma~\ref{lem:pairs}. Take the full preimage $\widetilde P$ under $\eta\times\eta$. A full canonical answer for any lift of $x$ under $\widetilde P$ projects to one for $x$ under $P$.
+\end{lemma}
+
+\begin{proof}
+For $D=\ker\eta$ the group $\widetilde P$ contains $D\times D$. The second copy acts transitively on each fiber, so an orbit lifts to one orbit. For a chosen target $z$ in $Y$, a lift of any successful pair in $P$ reaches $zn$ for some $n\in D$. Follow it by $(1,n^{-1})$ without changing the projected pair. This gives the full transporter.
+\end{proof}
+
+Two special cases admit direct algorithms. On short permutation domains we choose coordinates in order after lifting. For arbitrary objects with small coordinate orbits we enumerate the values of each coordinate.
+
+\begin{proposition}\label{prop:orderedfactors}
+Suppose $Y\Le\prod_{i=1}^s S_{a_i}$ is given faithfully with the factors in fixed order, each $a_i$ short. For $H=Y/D$ and $P\Le H^2$, canonical selection and full transport under $P$ take $(\Qd N)^{O(1)}$ bit operations with no double coset requests or composition factor assumption.
+\end{proposition}
+
+\begin{proof}
+Use Lemma~\ref{lem:liftpairs}. At coordinate $i$ encode the current permutation by its graph. The image of the current subgroup of pairs acts on the two columns, so Lemma~\ref{lem:graphs} and Proposition~\ref{prop:short} apply on $a_i^2$ points, still a short set. Move every coordinate by the lift of the witness and take the full preimage of the target stabilizer. Lemma~\ref{lem:fiber} gives one orbit after every prefix. At the end the coordinates determine the element of $Y$ by faithfulness. Project the answer. There are at most $N$ explicit coordinates, and all subgroups are compressed on two copies of the original cover.
+\end{proof}
+
+\begin{corollary}\label{cor:enumerate}
+Let a presented group act on an explicit ordered list of equivariant coordinates jointly distinguishing the objects. Suppose each coordinate action factors through a supplied group of order at most $M$. If multiplication, evaluation, comparison and application of a witness to the object cost a polynomial in $MN$, then a full canonical answer takes $(MN)^{O(1)}$ bit operations.
+\end{corollary}
+
+\begin{proof}
+At each coordinate traverse the orbit of its value under the current subgroup. It has size at most $M$. Lemma~\ref{lem:index} gives the source stabilizer on the cover and a map to the least value. Move the object by this map and conjugate the stabilizer to obtain the entire subgroup for the next step. Lemma~\ref{lem:fiber} gives the assertion, also when the coordinates distinguish only the elements of an equivariant quotient and we apply the procedure to that quotient.
+\end{proof}
+
+\section{Sparse sets of labels}
+
+In a transitive action a row can have many possible names but few occupied ones. Listing all possible names can cost too much. We adapt the restricted injections of \citep[Definition~6.2 and Lemmas~6.3--6.4]{YCL} to a single set of occupied names. The common restriction of the injections is itself allowed to move.
+
+\begin{definition}\label{def:label}
+Fix $P\Le H$, a surjection $\pi:P\to Q\Le\Sym(E)$ on an ordered set $E$, disjoint sets $A,C\subseteq E$ and a subgroup $\bar M\Le Q$ preserving each of them. Put $\Delta=A\cup C$. For a $\bar M$-invariant $B\subseteq\Delta$ a \emph{label} is the set of injections
+\begin{equation}\label{eq:labels}
+           L_B(\gamma)=\{(m\gamma)|_B:m\in\bar M\},\qquad \gamma\in Q .
+\end{equation}
+An input is a set of $t$ distinct labels on $\Delta$, each carrying one record in $H$. Their restrictions to $C$ must coincide. Call $A$ the active set. An element $g\in P$ postcomposes the injections by $\pi(g)$ and multiplies the records on the right by $g$.
+\end{definition}
+
+Order objects by sorting their labels and contents in fixed coordinates. The action can change the occupied names. Neither the common value on $C$ nor the set of occupied names is fixed in advance.
+
+\begin{lemma}\label{lem:labelrecord}
+Two labels on $B$ are disjoint or equal. Represent $L_B(\gamma)$ by the record with coset
+\begin{equation*}
+                U_B\widetilde\gamma,\qquad
+                U_B=\pi^{-1}(\bar M Q_{(B)}),\qquad \pi(\widetilde\gamma)=\gamma,
+\end{equation*}
+where $Q_{(B)}$ fixes $B$ pointwise. Restriction, comparison and translation have polynomial cost.
+\end{lemma}
+
+\begin{proof}
+If $(m\gamma)|_B=(n\delta)|_B$ then $m\gamma\delta^{-1}n^{-1}\in Q_{(B)}$. Since $\bar M$ normalizes this subgroup, $\gamma\delta^{-1}\in\bar M Q_{(B)}$. Conversely write $\gamma=u m\delta$ with $u\in Q_{(B)}$ and $m\in\bar M$. For $n\in\bar M$, restriction of $nu m\delta$ to $B$ gives the same injection as $nm\delta$. This proves equality of the labels and the coset criterion. Postcomposition gives right multiplication. For restriction keep the representative and change the domain in \eqref{eq:labels}. Lemma~\ref{lem:presentation} constructs the cosets and their fixed encodings.
+\end{proof}
+
+\begin{lemma}\label{lem:grouping}
+For a fixed partition $A=A_1\sqcup A_2$ into nonempty $\bar M$-invariant sets, group the labels by their restriction to $B=C\cup A_1$. Use one problem per group with active and common sets $A_2,B$, followed by one on the groups with sets $A_1,C$. These choices and full transporters give a full answer to the original problem.
+\end{lemma}
+
+\begin{proof}
+Let $X_r$ consist of the entries with restriction $r$. For $g\in P$ we have $(X^g)_{r^g}=X_r^g$. In each lower problem use the whole group $P$ and the original labels. The nonempty subcollection determines its common restriction. Encode the subcollection by Lemma~\ref{lem:encode} with the type written in the common dictionary. No enumeration of the orbit of $r$ is needed.
+
+In the upper problem the labels are the distinct $r$, agreeing on $C$, with these subcollections as records. The assignment is equivariant and injective, since decoding the records and taking their union recovers the original set. Hence the transporter to the chosen upper image gives precisely the transporter to its decoding. Moving an existing record requires no new lower problem.
+\end{proof}
+
+When $\bar M$ is transitive on $A$, we divide each label into smaller sets of injections. A branch must still contain enough information to reconstruct every original row. We achieve this by attaching the whole parent label to each part of it.
+
+\begin{lemma}\label{lem:fragments}
+Let $t\Ge2$, $|A|\Ge2$ and suppose $\bar M$ is transitive on $A$. Write $L=\bar M^\Delta$ for the induced group. Fix $L'<L$ and let $\bar M'$ be its full preimage. Put
+\begin{equation*}
+                     I=[L:L'],\qquad J=[L^C:(L')^C].
+\end{equation*}
+There is a reduction to $J$ problems with the same $A,C$ and subgroup $\bar M'$, each with $tI/J$ labels. Besides listing the $I$ cosets with lifts and polynomial work on the expanded arrays, it takes at most $2t$ single-record operations. The reduction returns the full transporter.
+\end{lemma}
+
+\begin{proof}
+For each right coset $L'\tau$ take a lift $\widetilde\tau$ in $\bar M$. Subdivide $L_\Delta(\gamma)$ into the labels for $\bar M'$ represented by the $\widetilde\tau\gamma$. Restriction to $\Delta$ identifies the original choices with $L$, and postcomposition preserves distinctness. A change of the parent representative permutes these parts. Call them fragments. Distinct parents have disjoint fragments by Lemma~\ref{lem:labelrecord}.
+
+Let $K$ be the kernel of $L\to L^C$. The restriction of fragments to $C$ has $J=[L:L'K]$ possible values with $[L'K:L']=I/J$ fragments per value in each parent. The family $\cR(X)$ of these values is common to all parents. It is the partition of the common set of injections on $C$ into orbits by precomposition with $(L')^C$.
+
+For every $r\in\cR(X)$ retain all fragments restricting to $r$. Attach to each a pair consisting of its complete parent label and the record at that parent. Regard the parent label as a record and encode the pair under $P$ by Lemmas~\ref{lem:ordered} and~\ref{lem:encode}. Use the same rule for all parents. This costs at most two operations per parent and the result is reused. In particular the parent label moves with the record.
+
+Write $F_r(X)$ for the resulting array and $D$ for decoding the attached pairs and discarding repetitions. Precomposition commutes with postcomposition, and every parent occurs at least once for every $r$. Thus
+\begin{equation}\label{eq:fragment}
+       \cR(X^g)=\cR(X)^g,\qquad F_r(X)^g=F_{r^g}(X^g),\qquad D(F_r(X))=X .
+\end{equation}
+Use one canonical procedure on all $F_r(X)$, treating $r$ as moving data. With targets $Y_r$ and transporters $T_r$, choose the least of the decoded targets $D(Y_r)$ as $X^*$. Each is an actual translate of $X$, and translating the input merely reindexes the branch orbits.
+
+Take one winning branch with complete target $Y$ and let $s$ be its common restriction on $C$. By equivariance $Y=F_s(X^*)$. We claim that
+\begin{equation*}
+                        T_P(X,X^*)=\bigcup_{r:\,Y_r=Y} T_r .
+\end{equation*}
+Decoding proves one inclusion. If $X^g=X^*$, set $r=s^{g^{-1}}$. Then $F_r(X)^g=Y$ by \eqref{eq:fragment}. The same procedure selected $Y$ on this orbit, so $Y_r=Y$ and $g\in T_r$. Compare complete fragment targets.
+
+For $h$ in the union and $T_r=h_r S_r$, left multiplication by $h^{-1}$ gives the target stabilizer. It is generated by the $h^{-1}h_r$ and the $S_r$ from the indicated branches. Compress on the original cover.
+\end{proof}
+
+\section{Counting the subdivisions}
+
+The number of fragments in one step can exceed the original number of labels. We charge this increase to the index of the chosen subgroup. The estimate below follows the count in \citep[Proposition~6.6]{YCL} and separates the choice of subgroups from the calculation on a single input.
+
+Fix a rule on the fixed data of each problem. For an intransitive active set it supplies the two parts in Lemma~\ref{lem:grouping}, and for a transitive active set of size at least two it supplies the subgroup and lifted cosets in Lemma~\ref{lem:fragments}. Require polynomial cost in the current description and, for subdivision, in $I$. A nonnegative weight $w$ on problems with nonempty active set is admissible if it does not increase at grouping and decreases by at least $\log I$ at subdivision.
+
+\begin{proposition}\label{prop:sparse}
+Given such a rule and weight, the label problem reduces to operations on single records and tables on all of $E$ under $P$ via $\pi$. For entrance values $a=|A|\Ge1$, $t\Ge1$, the visit count is at most
+\begin{equation}\label{eq:sparse}
+                      B(w,a,t)=2^{4w}(2a-1)t^3 .
+\end{equation}
+At a visit there are at most $2^w t$ labels, even counting all fragments together, at most one full table call and $O(2^w t+|E|+1)$ single-record operations. Other work per visit and lengths passed to the operations are polynomial in $N+2^w t$ for the original size $N$.
+\end{proposition}
+
+\begin{proof}
+If $t=0$ return the empty set and $P$. For $t=1$ treat the label and its content as an ordered pair of records. An empty active set permits at most one label. If $A=\{a_0\}$, then $\bar M$ fixes $a_0$. The value $a_0^\gamma$ and the common restriction determine the label, since its injections all extend by that value at $a_0$. Distinct labels thus have distinct values. At each occupied point of $E$ place a record encoding the complete label and its content, using at most two operations. At every unused point use a distinguished dummy type with subgroup $H$. This gives an equivariant injection into the stated table, so its full answer suffices.
+
+In all other cases apply Lemma~\ref{lem:grouping} or~\ref{lem:fragments}. The active size decreases at grouping and otherwise the weight drops by at least one. Induction gives correctness. For grouping let $a_i=|A_i|$ and let the $h$ lower groups have sizes $t_j$. Since $\sum_j t_j=t$, the sum of the child bounds in \eqref{eq:sparse} is at most
+\begin{equation*}
+       2^{4w}\Bigl((2a_2-1)\sum_j t_j^3+(2a_1-1)h^3\Bigr)
+            \Le 2^{4w}(2a-2)t^3 .
+\end{equation*}
+At subdivision the sum is at most
+\begin{equation*}
+        J\,2^{4(w-\log I)}(2a-1)(tI/J)^3
+                     =B(w,a,t)/(I J^2).
+\end{equation*}
+Both bounds allow for the parent, since at subdivision $I\Ge2$ and $a,t\Ge2$. Terminal cases are clear.
+
+At every edge the product of the current label count and two to the current weight cannot increase. Before distributing the fragments, the current weight is already at least $\log I$, giving the simultaneous bound as well. All restrictions and comparisons use Lemma~\ref{lem:labelrecord}. Restore the complete child targets in the parent dictionary before comparing them. The representation after Lemma~\ref{lem:forest} keeps only the moved subarrays and compressed subgroups on the original cover. Every domain is a subset of the original one. The array lengths, sorting costs and sizes of passed records have the asserted bounds. The single-record counts follow from the pair constructions above.
+\end{proof}

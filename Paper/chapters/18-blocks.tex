@@ -1,0 +1,173 @@
+\chapter{A restriction on a partitioned domain}\label{ch:blocks}
+
+We now return to the double coset problem of Chapter~\ref{ch:intro}. The group acts faithfully on a set of $s$ points. An invariant partition gives an action on its blocks and an action of each block stabilizer within its block. To exploit both actions we need a way to reduce the choices inside the blocks while respecting the relations between them. At each restart we pass to a proper subgroup of the group of pairs. During one search we take quotients of that group by normal subgroups fixing every block.
+
+\section{A pair of maps on the blocks}
+
+After choosing the block permutation, a change on the left determines the required block permutation on the right. Inside the blocks we must keep every pair satisfying this constraint.
+
+Fix $d\Ge5$, $H\Le S_s$ in $\Gd$, $s\Ge1$, and an $H$-invariant partition $\cB$ into nonempty blocks. Put $P=\pi(H)$ for the induced group on $\cB$. For each block $\alpha$ let $L_\alpha$ be the image of its setwise stabilizer $H_\alpha$ on $\alpha$, with the inherited point order. We seek a canonical member of $AxB$ for fixed $A,B\Le H$.
+
+\begin{definition}\label{def:paired}
+A paired cover is a subgroup $\widetilde G\Le H^2$ in which the two coordinates of every pair induce the same block permutation. Write $P_0\Le P$ for this common image and $K_0$ for its kernel. Put
+\begin{equation}\label{eq:blockkernels}
+           F_\alpha=\ker(K_0\longrightarrow L_\alpha^2),\qquad
+           \bigcap_{\alpha\in\cB}F_\alpha=1 .
+\end{equation}
+Indeed a pair in the intersection fixes every point in both copies. These normal subgroups of $K_0$ are permuted by $\widetilde G$ according to the blocks.
+\end{definition}
+
+We use the paired presentation of \citep[Definition~8.5 and Lemma~8.6]{YCL}. The initial value on blocks must itself be selected from the input.
+
+\begin{lemma}\label{lem:reset}
+One request for $D(P)$ reduces the choice on $AxB$ to a canonical choice on a list of block bijections under a paired cover. The additional work is polynomial in $\Qd N$.
+\end{lemma}
+
+\begin{proof}
+Select $p$ in $\pi(A)\pi(x)\pi(B)$. By Lemmas~\ref{lem:pairs} and~\ref{lem:presentation} recover a pair in $A\times B$ sending $\pi(x)$ to $p$ and its full target stabilizer $L$ in $A\times B$. The composition factor hypotheses follow from Lemma~\ref{lem:closure}. Move $x$ by the pair to $x_1$. The remaining possibilities over $p$ form the $L$-orbit of $x_1$ by Lemma~\ref{lem:fiber}.
+
+Choose the least lift $r$ of $p$ in $H$ and set
+\begin{equation}\label{eq:blockreset}
+             z=x_1r^{-1},\qquad
+             \widetilde G=\{(a,r b r^{-1}):(a,b)\in L\}.
+\end{equation}
+Then $z\in\ker\pi$, and $\pi(a)^{-1}p\pi(b)=p$ gives the paired condition. Right multiplication by $r^{-1}$ identifies the remaining action with
+\begin{equation*}
+                    z\longmapsto a^{-1}z(r b r^{-1}) .
+\end{equation*}
+The restrictions $z|_\alpha$ are therefore bijections within the blocks, transported together. The chosen list determines the moved $z$, and right multiplication by $r$ restores a member of $AxB$. The group, its presentation and $r$ are common to all orbit inputs because $p$ is common.
+\end{proof}
+
+\begin{lemma}\label{lem:blockrecords}
+For any fixed paired cover the named restrictions $(\alpha,z|_\alpha)$ admit an injective equivariant encoding by a table with one record per block in $\widetilde G$. There are at most $|\cB|$ requests for $D(L_\alpha^2)$ at reference blocks, with other work polynomial in $\Qd N$.
+\end{lemma}
+
+\begin{proof}
+Take the first block $\alpha_0$ in each orbit as the common reference. Move each named restriction to its reference by a block transporter in $\widetilde G$. It is now a member of $L_{\alpha_0}$, since it is the restriction of a moved element of $\ker\pi$. In the full stabilizer $\widetilde G_{\alpha_0}$ use the actual joint restriction image $P_{\alpha_0}\Le L_{\alpha_0}^2$. It acts by
+\begin{equation*}
+                      u\longmapsto a_0^{-1}u b_0,\qquad
+                      (a_0,b_0)\in P_{\alpha_0}.
+\end{equation*}
+Apply Lemma~\ref{lem:pairs} and pull back all maps, including the kernel. A different initial transporter to $\alpha_0$ is absorbed by its stabilizer. For a named target $w$ and total witness $t$ store its type, including $\alpha_0$, and the coset $\widetilde G_w t^{-1}$. The table follows by Lemma~\ref{lem:encode}. Block stabilizers are point stabilizers on the explicit set $\cB$.
+\end{proof}
+
+A restriction on this table gives a restriction on $z$ by injectivity and equivariance. Test whether generators fix the table. If they do, the remaining $z$ is determined. Otherwise seek just one strict restriction, move $z$ by its witness and replace $\widetilde G$ by the resulting target subgroup, again a paired cover. Rebuild the table for the new list and group. Lemma~\ref{lem:restart} gives a full answer after at most $2\log|H|$ strict steps, since $|\widetilde G|\Le|H|^2$. This is the restart on the original blocks of \citep[Proposition~8.7]{YCL}. At the end multiply by $r$ from \eqref{eq:blockreset}.
+
+\section{What one search may use}
+
+During the search for one restriction we keep the original block kernels, even when the current table uses a quotient. The intersection in \eqref{eq:blockkernels} will be used before taking this quotient.
+
+\begin{definition}\label{def:blocksearch}
+In one search fix $\widetilde G,K_0,P_0$ and the $F_\alpha$. Use
+\begin{equation}\label{eq:searchgroup}
+           R\unlhd\widetilde G,\qquad R\Le K_0,\qquad
+           G=\widetilde G/R,\qquad K=K_0/R,\qquad G/K=P_0 .
+\end{equation}
+Let $X$ be a table of records $X_i=(\tau_i,U_{\tau_i}a_i)$ in $G$ on a row set $I$, with $G$ acting on the rows through $P_0$. Initially $R=1$ and the rows are those of Lemma~\ref{lem:blockrecords}. The search must give a strict restriction in $G$ or correctly report that $G$ fixes $X$.
+\end{definition}
+
+We permit requests of the form
+\begin{equation}\label{eq:partitionrequest}
+     D\bigl((P\times E)\wr W\bigr),\qquad
+       W\Le S_q,\qquad W\in\Gd,\qquad 1\Le q\Le(d+2)^{O(1)} .
+\end{equation}
+Here $E$ is trivial, equals $L_\alpha^2$ or belongs to $\Gd$ with an explicit faithful action satisfying, for some block $\alpha$,
+\begin{equation}\label{eq:vertexdegree}
+               \deg E\Le3rd\log d,\qquad 1\Le r\Le2\log|L_\alpha| .
+\end{equation}
+The top group may be trivial on one position. The exponent on $d+2$ is absolute. By Lemmas~\ref{lem:pullback} and~\ref{lem:wreath} we can also use sections of the displayed groups, including sections of the base with the same top.
+
+\begin{theorem}\label{thm:partition}
+For the faithful $H$ with a fixed invariant partition, $D(H)$ reduces deterministically to at most $(s+d+2)^{O(1)}$ requests \eqref{eq:partitionrequest}. The local work and individual request lengths are polynomial in $\Qd N$ and, after compression of the original generating lists, in $\Qd(s+2)$.
+\end{theorem}
+
+We prove the theorem in Chapter~\ref{ch:short}. We first give the common steps of a search. Chapters~\ref{ch:links} and~\ref{ch:translations} handle its two cases according to the solvable radical of $K$.
+
+\section{A moving part of the table}
+
+A function $Z$ of the current table that moves equivariantly on its orbit can itself give the desired restriction. We call it a feature of the table. Every table passed to the search, including any table feature below, uses one record per row. It suffices to find a nonconstant feature and choose a value of that feature. In particular the value need not determine the table.
+
+\begin{lemma}\label{lem:feature}
+Let $Z$ be a moving equivariant feature of $X$ that is a table in $G$. A canonical image $Z_*$ and a single witness $t$ yield a strict restriction on $X$ in additional time polynomial in $\Qd N$, including the explicit feature data in $N$. This applies also if the choice is made in a fixed subgroup $S\Le G$ with $Z^S=Z^G$.
+\end{lemma}
+
+\begin{proof}
+Use the entries \eqref{eq:entrytransporter} for the table $Z_*$ as both source and target. Proposition~\ref{prop:transport} gives its stabilizer in all of $G$, including any elements outside $S$ in the equal-orbit case. Thus $tG_{Z_*}$ is the full transporter.
+
+The subgroup is proper because $Z$ moves. On $X^g$ the returned coset is $g^{-1}tG_{Z_*}$ by equivariance and the common choice of target. This is \eqref{eq:restriction}.
+\end{proof}
+
+\begin{lemma}\label{lem:rowprojection}
+For $1\ne S\unlhd G$ with $S\Le K$ define the table in $G/S$ by
+\begin{equation}\label{eq:rowprojection}
+           (X/S)_i=(\tau_i,(U_{\tau_i}S/S)\bar a_i).
+\end{equation}
+It records equivariantly the independent $S$-orbits of the rows. If it moves, one search at the larger denominator given by the preimage of $S$ suffices. If it is fixed, then for each $g\in G$ and $i\in I$ there exists $s^{(i)}\in S$ with
+\begin{equation}\label{eq:rowcorrection}
+                           X_i^{s^{(i)}g}=X_{i^g} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+As in \citep[Lemma~8.3]{YCL}, the preimage of the quotient coset in \eqref{eq:rowprojection} is $U_{\tau_i}a_i S$ by normality. Its members give exactly the possible row cosets obtainable by an independent element of $S$. The row names are fixed by $S$, and projection commutes with right multiplication. A restriction for a moving projection lifts by Lemma~\ref{lem:restart}. The new denominator lies in $K_0$ and properly contains $R$.
+
+For a fixed projection, $X_i^g$ and $X_{i^g}$ belong to the same $S$-orbit. Move the correcting element to the left of $g$ by normality. This gives \eqref{eq:rowcorrection} separately in each row. A common correction need not exist.
+\end{proof}
+
+For example, let $a=(1\,2)$ and $b=(3\,4)$ on the two corresponding blocks. Take $H=\langle a,b\rangle$, $\widetilde G=H\times1$, $R=1$ and $z=1$. Identify $G=K$ with $H$. The row stabilizers are $\langle b\rangle$ and $\langle a\rangle$. For $S=\langle ab\rangle$ the projection is fixed. Yet $g=a$ requires $ab$ as the correction in the first row and $1$ in the second.
+
+Apply the same projection to any equivariant table feature $Z$ in $G$ with its rows acted on through $P_0$. If $Z/S$ moves we can descend once on this new table and return the lifted restriction. When $Z$ itself moves and its canonical image is available, Lemma~\ref{lem:feature} ends the search. In particular at $K=1$ the acting group is $P_0\Le P$. If $X$ moves apply Theorem~\ref{thm:tables} to it, and use Lemma~\ref{lem:wreath} with $E=1$ in \eqref{eq:partitionrequest}. Otherwise report fixedness. All tests for movement are made on generators by comparing types and cosets.
+
+\begin{lemma}\label{lem:alphabet}
+A table passed to a descendant with $m$ rows needs only $(s+m+2)^{O(1)}$ bits after re-encoding on the original two copies of the domain.
+\end{lemma}
+
+\begin{proof}
+Sort the distinct types occurring in the table in the fixed order of their data. This set is constant on the orbit. Replace the types by ordered integers and keep the dictionary at the caller. For each subgroup use the fixed presentation of its full preimage on the two copies. A coset uses one further permutation. Compute the row action on compressed generators by Lemma~\ref{lem:presentation}. The partition, paired cover and denominator fit the same bound. The descendant can test movement, act on the records and return a witness and subgroup on this cover. It never needs the history of the type names.
+\end{proof}
+
+\section{A largest conjugation image}
+
+Suppose $K\ne1$ has trivial solvable radical. We choose a layer of $K$ that gives a small action on letters at each of its factors. For each selected minimal normal subgroup the corresponding conjugation image will be excluded as a quotient of the group left after removing the layer.
+
+For each minimal nontrivial normal subgroup $D$ of $K$ put
+\begin{equation}\label{eq:maxconj}
+          C_D=C_K(D),\qquad Q(D)=K/C_D,\qquad
+          S=\prod_{D\in\cD}D ,
+\end{equation}
+where $\cD$ consists of all the $D$ maximizing $|Q(D)|$. Call its members vertices. For $g\in G$ write $g_D:D\to D^g$ for conjugation $a\mapsto g^{-1}ag$. We follow \citep[Lemmas~9.2 and~9.3]{YCL} on the original block kernels.
+
+\begin{lemma}\label{lem:maximal}
+The product $S$ is direct, $1\ne S\unlhd G$ and $G$ acts on the vertices through $P_0$. There are at most $\log|K|$ vertices. Each $D\in\cD$ is a product of $r$ isomorphic nonabelian simple factors permuted transitively by $K$. For some original block $\alpha$ we have
+\begin{equation}\label{eq:blockimage}
+       F_\alpha\Le\ker(K_0\to K\to Q(D)),\qquad
+       |D|\Le|Q(D)|\Le|L_\alpha|^2 .
+\end{equation}
+There is no surjection $K/S\to Q(D)$.
+\end{lemma}
+
+\begin{proof}
+A minimal normal subgroup has the stated form by the structure of chief factors, since the radical is trivial. Distinct minimal normal subgroups commute and each intersects the product of the others in its center, which is trivial. Conjugation by $G$ preserves the maximizing property and $K$ fixes each vertex. This proves the assertions about the product and action, including the count by order.
+
+Identify $Q(D)$ with the conjugation image on $D$. Every nontrivial normal subgroup of this image contains $\Inn(D)$. Indeed a nontrivial intersection with $\Inn(D)$ gives the whole inner group by minimality. A trivial intersection would centralize $\Inn(D)$ and hence act trivially on the centerless $D$.
+
+For a surjection onto $Q(D)$ suppose a nonempty finite family of normal subgroups of the source has trivial intersection. One of these subgroups lies in the kernel. Otherwise their images all contain $\Inn(D)$, so the successive commutators still have images containing this perfect group, though they lie in the trivial intersection. For one subgroup the claim is immediate.
+
+Apply this to $K_0\to Q(D)$ and \eqref{eq:blockkernels}. The map factors through some $K_0/F_\alpha\Le L_\alpha^2$. The inner group gives the lower bound in \eqref{eq:blockimage}. There is no need for the images of the $F_\alpha$ in $K$ to intersect trivially.
+
+Now take the centralizers $C_E$ of all minimal nontrivial normal subgroups $E$ of $K$. A nontrivial common intersection would contain a minimal normal subgroup and centralize it, which is impossible. A surjection $K/S\to Q(D)$ would therefore induce a surjection from $K$ factoring through some $Q(E)$. By maximality the orders agree. Thus $E$ is selected and $Q(E)\to Q(D)$ is an isomorphism. But $E$ has nontrivial image in $Q(E)$ and trivial image in $K/S$.
+\end{proof}
+
+\begin{corollary}\label{cor:vertex}
+Write $B_D$ for the image of $G_D$ by conjugation on $D$. There is an explicit embedding
+\begin{equation*}
+                         G_D/C_D\hookrightarrow P_0\times B_D,
+\end{equation*}
+with $B_D$ as in \eqref{eq:vertexdegree}. The vertex actions, simple factors and identifications between isomorphic copies can be computed in time polynomial in $\Qd N$.
+\end{corollary}
+
+\begin{proof}
+The kernel of the joint action is $K\cap C_G(D)=C_D$. By \eqref{eq:blockimage} we have $2^r\Le|D|\Le|L_\alpha|^2$. Use Lemma~\ref{lem:compact} on the disjoint union $\cY_D$ of $r$ letter sets of size at most $3d\log d$ each, with common identifications for each simple type. All actual images are in $\Gd$ by Lemma~\ref{lem:closure}.
+
+Compute the minimal normal subgroups, their factors and centralizers by Proposition~\ref{prop:structure}. Compare conjugates by mutual membership and compute the orders by Lemma~\ref{lem:presentation}. The vertex orbits have size at most $\log|K|$. Only the bound on $r$ uses the original block $\alpha$. Its preservation by $G_D$ is unnecessary.
+\end{proof}

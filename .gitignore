@@ -1,0 +1,13 @@
+/Paper/**/*.aux
+/Paper/**/*.bbl
+/Paper/**/*.blg
+/Paper/**/*.log
+/Paper/**/*.out
+/Paper/**/*.synctex*
+/Paper/**/*.thm
+/Paper/**/*.toc
+/Paper/**/*.fls
+/Paper/**/*.fdb_latexmk
+*.swp
+*~
+.DS_Store

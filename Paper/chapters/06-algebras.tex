@@ -1,0 +1,228 @@
+\chapter{Canonical conjugation on a bimodule}\label{ch:algebras}
+
+When a vector is described in several smaller spaces, one algebra may constrain all changes of basis. Its unit group can be large even when a basis of the algebra is short. We choose an image under the full unit group in polynomial time. One consequence is a simultaneous choice for a tuple of subspaces.
+
+Let $F$ be a finite field of characteristic $p$ and absolute degree $e$. An algebra $A$ is finite dimensional, associative and unital over $F$, unless stated otherwise. We write $J(A)$ for its Jacobson radical and $A^\times$ for its group of units. All modules are finite dimensional and unital. A unital subalgebra contains the identity of its ambient algebra. An $A$-bimodule $V$ has bilinear actions with $(ax)b=a(xb)$. We keep the bases, multiplication and both actions fixed. The right action on $V$ is $x^g=g^{-1}xg$.
+
+\begin{theorem}\label{thm:units}
+From $x\in V$ compute $x_*\in V$, $g\in A^\times$ and a basis of $C_A(x_*)=\{a\in A:ax_*=x_*a\}$ such that
+\begin{equation*}
+            x_*=g^{-1}xg,\qquad (h^{-1}xh)_*=x_*\qquad(h\in A^\times).
+\end{equation*}
+The witnesses form $gC_A(x_*)^\times$. Given structure constants and actions on bases, the deterministic bit cost is
+\begin{equation*}
+                     (p+e+\dim_F A+\dim_F V+2)^{O(1)} .
+\end{equation*}
+For a matrix basis of $A$ include the length of the ambient representation in the polynomial bound.
+\end{theorem}
+
+Even for a semisimple algebra, splitting all its centers in a common field could require a large extension. We will choose a residue in a simple bimodule quotient using only two centers. After descending this choice, the stabilizer algebra may acquire new centers. We control their degrees on both sides of the bimodule.
+
+\section{Finding units by linear calculations}
+
+For an algebra given in a matrix space, first express the identity and basis products in the basis by elimination. In a unital subalgebra every element invertible in the ambient algebra has its inverse in the subalgebra. The minimal polynomial expresses the inverse as a polynomial in the element.
+
+We use the algorithms of \citep[Lemmas~5.2--5.3 and Proposition~5.16]{YCL} for field factorizations, extensions and embeddings, for the radical and the matrix blocks over their individual centers, and for composition series, endomorphism fields of simple modules and witnesses of module isomorphism. Their cost is polynomial in the explicit data with $p$ and the requested extension degree charged at value. When only operators are given, start with the identity and close a basis span under multiplication by these operators to form their algebra. Each enlargement raises the dimension, at most the square of the module dimension. A maximal proper submodule of a nonzero module is obtained from the penultimate term of an ascending composition series.
+
+\begin{lemma}\label{lem:unitlift}
+If $I$ is a right ideal of $A$ and $aA+I=A$, one can find a unit in $a+I$ in polynomial time. Units lift under surjective unital homomorphisms. In a right $A$-module, $xA=yA$ if and only if $y=xc$ for a unit $c$, which can be found in the same bound.
+\end{lemma}
+
+\begin{proof}
+We recall the argument of \citep[Lemma~6.31]{YCL}. Reduce modulo $J(A)$. An element invertible there is a unit because the radical is nilpotent. The image of $I$ splits over the central projections. In a block $M_r(E)$ it consists of all matrices with columns in a common space $Y\Le E^r$, since right multiplication by matrix units copies any column into any position and zeros the others.
+
+Keep columns of the image of $a$ giving a basis modulo $Y$. From the remaining columns subtract combinations of the chosen ones to leave vectors in $Y$. Adjust those original remaining columns by vectors in $Y$ so that their residuals form a basis of $Y$. This gives an invertible matrix. Combine the block corrections and lift within $I$ by linear equations. Taking the kernel of a surjection as $I$ gives unit lifting.
+
+If $xA=yA$, solve $xa=y$ and $yb=x$. Then $1-ab$ lies in the right ideal $I=\{u:xu=0\}$. Thus $aA+I=A$ and any unit in $a+I$ works. The converse follows by multiplication by the inverse.
+\end{proof}
+
+\begin{lemma}\label{lem:idempotent}
+Idempotents lift modulo $J(A)$. Idempotents $u,v$ are conjugate by a unit exactly when their images have equal ranks in each simple block of $A/J(A)$. Both constructions take polynomial time.
+\end{lemma}
+
+\begin{proof}
+For a lift $a$ of an idempotent, $a^2-a\in J(A)$. The radical powers decrease strictly until zero, so $J(A)^{\dim_F A+1}=0$. Take the least $k$ with $p^k\Ge\dim_F A+1$. As the terms commute,
+\begin{equation*}
+                     (a^{p^k})^2-a^{p^k}=(a^2-a)^{p^k}=0 .
+\end{equation*}
+The image is unchanged. Compute the power by repeated squaring.
+
+Conjugation preserves ranks. Conversely in each block choose bases of image and kernel to form a unit $\bar b$ with $\bar u\bar b=\bar b\bar v$. For any lift $b_0$ the element $b=u b_0 v+(1-u)b_0(1-v)$ still maps to $\bar b$ and satisfies $ub=bv$.
+\end{proof}
+
+\begin{lemma}\label{lem:unitcoset}
+For a unital matrix algebra $D$ and an ambient invertible matrix $t$, the spaces $D$ and $Dt$ determine a polynomial-time choice in $D^\times t$. The analogous statement holds for $tD^\times$.
+\end{lemma}
+
+\begin{proof}
+Compute a left $D$-module isomorphism $D\to Dt$ in fixed bases. Composing it with the inverse of $a\mapsto at$ gives a left regular module automorphism, hence right multiplication by a unit. Thus the computed image of $1$ lies in $D^\times t$ and depends only on the given spaces. For the other side use right modules.
+\end{proof}
+
+\section{A witness and descent of an image}
+
+Given an image over the original field we can find a conjugating unit using two idempotents. When an image has been chosen over a larger field, we first recover a point of the original orbit using only the chosen image. This last condition prevents the descent from reintroducing dependence on the input.
+
+\begin{lemma}\label{lem:conjugacy}
+For $x,y\in V$ we can find or rule out $g\in A^\times$ with $g^{-1}xg=y$ in deterministic polynomial time.
+\end{lemma}
+
+\begin{proof}
+Matrix multiplication makes $M_2(V)$ an $M_2(A)$-bimodule. Form $Z=\diag(x,y)$ and compute $B=C_{M_2(A)}(Z)$ by linear equations. The two diagonal coordinate projections $u,v$ belong to $B$. The equation $ub=bv$ makes both diagonal entries of $b$ zero. If $b$ is a unit, both off-diagonal entries are units by multiplication with the inverse on both sides. The upper right entry $g$ satisfies $gy=xg$. Conversely the anti-diagonal matrix with entries $g$ and $g^{-1}$ is such a unit of $B$. Apply Lemma~\ref{lem:idempotent} in $B$.
+\end{proof}
+
+\begin{lemma}\label{lem:descent}
+Let $L/F$ be a fixed extension of degree $m$ and write $A_L,V_L$ for extension of scalars. Suppose $y\in V_L$ is conjugate under $A_L^\times$ to $x\otimes 1$ for some $x\in V$. From $y$ and the fixed data alone one can choose a member of $x^{A^\times}$ in polynomial time including $m$.
+\end{lemma}
+
+\begin{proof}
+Replace each scalar of $y$ by its regular matrix in a fixed $F$-basis of $L$, giving $Z\in M_m(V)$. By bilinearity and multiplicativity of the regular representation, $Z$ is conjugate under $M_m(A)^\times$ to $x I_m$. Compute
+\begin{equation*}
+                   B=C_{M_m(A)}(Z)\simeq M_m(C_A(x)).
+\end{equation*}
+The isomorphism is needed only for the proof.
+
+For $D=C_A(x)$ the radical of $M_m(D)$ is $M_m(J(D))$, a nilpotent ideal with semisimple quotient. Hence each matrix size in $B/J(B)$ is divisible by $m$. In each computed block $M_{mj}(E)$ take the standard diagonal projection of rank $j$. The right ideal of this projection has dimension $1/m$ times the block dimension, a fraction preserved by algebra isomorphisms even when blocks are permuted. Lift the combined idempotent to $u\in B$ by Lemma~\ref{lem:idempotent}. The projection $E_{11}$ transported from $x I_m$ to $Z$ has precisely those ranks, since in $M_m(M_j(E))$ its rank is $j$. Thus it is conjugate to $u$ in $B^\times$. Consequently there exists $b\in M_m(A)^\times$ such that
+\begin{equation*}
+                   b^{-1}u b=E_{11},\qquad b^{-1}Zb=xI_m .
+\end{equation*}
+
+Compute only a unit $b_0$ satisfying the first equation by Lemma~\ref{lem:idempotent} in $M_m(A)$. The unit $b^{-1}b_0$ commutes with $E_{11}$, so it is block diagonal with first block a unit of $A$. Thus $(b_0^{-1}Zb_0)_{11}$ belongs to $x^{A^\times}$. All computed choices use only $y$ and the fixed data. The temporary dimensions grow by a factor at most $m^2$.
+\end{proof}
+
+\section{Choosing one residue}
+
+As residues are chosen, the new group will still be the full unit group of a subalgebra. This lets us repeat the same operation with smaller unresolved space.
+
+\begin{definition}\label{def:partial}
+Keep a unital subalgebra $C\Le A$, a $C$-subbimodule $U\Le V$, a reference point $z$ and a current conjugate $w$ of $x$, with
+\begin{equation}\label{eq:partial}
+                   w-z\in U,\qquad za-az\in U\quad(a\in C).
+\end{equation}
+For inputs in the same initial orbit, $C,U,z$ must coincide and the current points must be conjugate under $C^\times$. Start with $(C,U,z,w)=(A,V,0,x)$.
+\end{definition}
+
+\begin{lemma}\label{lem:residue}
+For $U\ne0$ choose a maximal proper $C$-subbimodule $U'$ by the fixed data. Canonically selecting a coset $w^g+U'$ with a witness $g\in C^\times$ takes polynomial work and at most one ordinary conjugation problem on the simple bimodule $W=U/U'$ for $C/J(C)$.
+\end{lemma}
+
+\begin{proof}
+Compute $U'$ using the algebra generated by the two commuting actions. In $W$ put $v=w-z+U'$ and $\delta(a)=za-az+U'$, using \eqref{eq:partial}. The induced action on the affine space in these coordinates satisfies
+\begin{equation*}
+      \delta(ab)=\delta(a)b+a\delta(b),\qquad
+      v^g=g^{-1}\bigl(vg+\delta(g)\bigr)\qquad(g\in C^\times).
+\end{equation*}
+Put $J=J(C)$. By simplicity and nilpotence $JW$ and $WJ$ vanish. Hence $\delta(J)$ is stable under both actions. If nonzero it is $W$, and $1+j$ acts by $v\mapsto v+\delta(j)$ for $j\in J$. Solve $\delta(j)=-v$ and take zero.
+
+Otherwise $\delta$ descends to $S=C/J$. To see that $\delta(a)=d_0 a-a d_0$ for a fixed $d_0\in W$, consider a separability element satisfying
+\begin{equation*}
+          \sum_i a_i b_i=1,\qquad
+          \sum_i s a_i\otimes b_i=\sum_i a_i\otimes b_i s\qquad(s\in S).
+\end{equation*}
+Over a splitting field every block is a full matrix algebra, since finite fields are perfect. In each block use $\sum_i E_{i1}\otimes E_{1i}$ and sum over blocks. These linear equations therefore have a solution over $F$. Applying $a\otimes b\mapsto a\delta(b)$ to the second identity gives $d_0=-\sum_i a_i\delta(b_i)$ with the claimed property.
+
+Solve directly for $d_0$ by fixed linear equations over $F$. We have $v^g+d_0=g^{-1}(v+d_0)g$. Choose the canonical conjugacy image of $v+d_0$ under $S^\times$ and subtract $d_0$. Any lift of a witnessing unit to $C$ is invertible modulo the nilpotent radical and thus invertible.
+\end{proof}
+
+\begin{lemma}\label{lem:update}
+Move $w$ by the computed unit. For a fixed linear lift $u_*$ of the chosen coordinate in $W$ set
+\begin{equation}\label{eq:update}
+                z'=z+u_*,\qquad C'=\{a\in C:z'a-az'\in U'\}.
+\end{equation}
+The new data satisfy Definition~\ref{def:partial}, with $(C')^\times$ the full stabilizer of the chosen residue in $C^\times$.
+\end{lemma}
+
+\begin{proof}
+The commutator identity gives a unital subalgebra since $U'$ is a bimodule for $C$. A unit of $C$ fixes $z'+U'$ exactly when it lies in $C'$, which then contains its inverse. The moved point lies in the new coset. If the old points were related by $h\in C^\times$ and moved by $g_1,g_2$, the new ones are related by $g_1^{-1}hg_2$. This unit fixes the chosen residue and so lies in $(C')^\times$. The common data agree and $\dim U'<\dim U$.
+\end{proof}
+
+\section{The two centers involved in a simple quotient}
+
+A simple bimodule sees just one block on the left and one on the right. We use this observation twice, first to choose a splitting field and then to bound any nonsplit centers appearing during the next calculation.
+
+\begin{lemma}\label{lem:centers}
+Let $W$ be a nonzero simple bimodule for $S=\prod_k M_{n_k}(E_k)$ and put $e_k=[E_k:F]$. Let $i,j$ be its left and right active blocks. For $e_i=e_j=1$ ordinary conjugation on $W$ has a polynomial-time canonical choice. Otherwise one canonical conjugation problem on a bimodule over an extension of degree $m=\lcm(e_i,e_j)$ suffices, with other work polynomial in the data and $m$. Its algebra is a product of full matrix algebras over the new field and its relative module dimension is $\dim_F W$.
+\end{lemma}
+
+\begin{proof}
+The central projections on each side decompose $W$ into subbimodules. Simplicity leaves a unique ordered pair of blocks. Retain their product $S_0$, using only one copy if $i=j$, and put identities on omitted blocks when lifting units.
+
+In the split case take $v_0$ to be the first vector of the reduced row echelon basis of $E^{(i)}_{11} W E^{(j)}_{11}$, where superscripts denote blocks of matrix units. A nonzero corner can be moved to this one by matrix units. The vectors $E^{(i)}_{a1}v_0 E^{(j)}_{1b}$ are independent, as multiplication back isolates each coefficient. They span a nonzero subbimodule and hence all of $W$. Let $X$ be the matrix of coordinates of the input in this basis. We obtain ordinary matrix equivalence for $i\ne j$ and similarity for $i=j$. Use rank normal form in the first case. In the second take an ordered sum of companion blocks for the elementary divisors. For each irreducible factor $f$ of the characteristic polynomial the differences of successive nullities of $f(X)^k$ divided by $\deg f$ count the blocks for $f$ of length at least $k$, by cyclic decomposition over $F[t]$. This determines the matrix in fixed order. Lemma~\ref{lem:conjugacy} gives a unit.
+
+Otherwise construct the extension $L/F$ of degree $m$. Each active $E_k\otimes_F L$ is a product of $e_k$ copies of $L$ by the distinct embeddings into $L$. Use one recursive problem for all of $W_L$ under $(S_0)_L^\times$, using the same element on the two sides if $i=j$. Descend the chosen image by Lemma~\ref{lem:descent} and recover a witness by Lemma~\ref{lem:conjugacy}. Scalar extension preserves relative dimensions.
+\end{proof}
+
+A subalgebra of a split algebra need not be split. The kernels of the two projections in our calculation have extra structure, which we now establish.
+
+\begin{lemma}\label{lem:onesided}
+Let a possibly nonunital finite dimensional $L$-algebra $D$ have a nilpotent ideal $I$ such that $D/I$ is a product of full matrix algebras over $L$, allowing the zero product. Each left or right ideal regarded as an algebra has the same property. After any sequence of these operations every nonzero simple unital algebra quotient is a full matrix algebra over $L$.
+\end{lemma}
+
+\begin{proof}
+A left ideal has image in $D/I$ separated by the central projections. In a matrix block its rows range independently over a common row space by left multiplication by matrix units. After conjugation these matrices have the form
+\begin{equation*}
+                       \begin{pmatrix}X&0\\Y&0\end{pmatrix}.
+\end{equation*}
+Projection to $X$ is onto a full matrix algebra with square-zero kernel, omitting blocks of size zero. Combining and pulling back gives an ideal whose square lies in $I$. It is nilpotent. For right ideals transpose the description. The argument iterates, and a nonzero simple unital quotient kills any nilpotent ideal.
+\end{proof}
+
+\begin{lemma}\label{lem:blocksize}
+If a unital algebra $C$ embeds in $\prod_a M_{b_a}(L)$ and has an algebra quotient $M_r(E)$ for a field extension $E/L$, then $r[E:L]\Le\max_a b_a$.
+\end{lemma}
+
+\begin{proof}
+Restrict each natural module to $C$ and take a composition series. The ideal annihilating all their factors strictly lowers every series and is nilpotent by faithfulness of the sum. It equals the radical, since the radical kills every simple module. Each block of $C/J(C)$ must therefore occur on a composition factor of some natural module. For $M_r(E)$ the simple module has $L$-dimension $r[E:L]$, giving the bound.
+\end{proof}
+
+\begin{lemma}\label{lem:twocenters}
+In the extension problem of Lemma~\ref{lem:centers}, let $C$ be any current subalgebra obtained by the updates \eqref{eq:update} in that problem. Every simple algebra quotient $M_r(E)$ of $C$ with $[E:L]>1$ satisfies
+\begin{equation*}
+                           r[E:L]\Le\min(n_i,n_j).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+If $i=j$ use Lemma~\ref{lem:blocksize}. Otherwise the initial split algebra is $P\times Q$, with blocks of sizes $n_i,n_j$ respectively. On the whole bimodule $P$ acts only on the left and $Q$ only on the right. The ideals $K_P=C\cap(P\times0)$ and $K_Q=C\cap(0\times Q)$ start as split products. In an update they become
+\begin{equation*}
+       K'_P=\{a\in K_P:a z'\in U'\},\qquad K'_Q=\{a\in K_Q:z'a\in U'\}.
+\end{equation*}
+The first is a left ideal of $K_P$, since $(ba)z'=b(az')\in U'$ for $a\in K'_P$, $b\in K_P$. The second is a right ideal of $K_Q$. Here $U'$ is stable under the previous algebra. Exactly this update follows each recursive choice.
+
+By Lemma~\ref{lem:onesided}, neither kernel can map onto a nonsplit simple algebra. Each is a two-sided ideal of the current $C$, so the given quotient kills both. It factors through each projected algebra. Apply Lemma~\ref{lem:blocksize} separately to the two projections.
+\end{proof}
+
+\section{The extension degrees and the cost}
+
+The smaller of the two matrix sizes bounds the new nonsplit centers even if one of the old centers was already split. This gives a product bound for the successive extension degrees.
+
+\begin{proof}[Proof of Theorem~\ref{thm:units}]
+Start with Definition~\ref{def:partial}. As long as $U\ne0$ apply Lemma~\ref{lem:residue}, using Lemma~\ref{lem:centers} for ordinary conjugation. If that lemma calls for scalar extension, invoke the same procedure on the indicated bimodule. Then move the current point and apply Lemma~\ref{lem:update}. At $U=0$ return the common point $z$, the product of the units in order and the centralizer computed by linear equations. A zero module uses the identity, and the zero unital algebra admits only the zero unital module.
+
+At an extension step set
+\begin{equation*}
+             R=\max\{e_k n_k:k\in\{i,j\},\ e_k>1\}.
+\end{equation*}
+Some active degree is at least $\sqrt m$ since $m\Le e_i e_j$. Hence $\min(n_i,n_j)\Le R/\sqrt m$. At the next extension on the same descending path Lemma~\ref{lem:twocenters} bounds the new $R$ by this minimum. At the last step of any finite prefix we still have $1\Le R/\sqrt m$. The initial $R$ is at most $\dim_F A$ by the size of the corresponding simple quotient. Multiplying along any nonempty descending prefix gives
+\begin{equation*}
+                    \prod_{\text{extension steps}}m\Le(\dim_F A)^2 .
+\end{equation*}
+Since $m\Ge2$, this bounds the depth without presupposing termination. Within a call each completed update strictly decreases $\dim U$, so the whole calculation terminates.
+
+Induct up the resulting tree. By Lemma~\ref{lem:descent} each recursive choice gives an invariant attainable residue over the previous field, after the change of origin in Lemma~\ref{lem:residue} when needed. Lemma~\ref{lem:update} keeps the reference data identical and the points related for equivalent inputs. At termination $w=z$, so equivalent inputs give the same image $x_*$. Their witnessing units may differ. The stabilizer is the unit group of the centralizer, so \eqref{eq:transport} gives the asserted set of witnesses.
+
+At one node the successive simple quotient dimensions sum to its relative module dimension. Each quotient gives at most one child of precisely that dimension. At any level the sum of module dimensions is therefore at most $\dim_F V$, and all children have positive dimension. The relative algebra dimension never increases under passage to subalgebras, quotients, active blocks or scalar extension. The absolute field degree on a nontrivial path is at most $e(\dim_F A)^2$. Use fresh prime-field coordinates for each field and basis tables for each algebra and module. The $m$ by $m$ matrices for descent are temporary. Each node now costs a fixed polynomial in the original parameters and there are polynomially many nodes.
+\end{proof}
+
+\begin{corollary}\label{cor:subspaces}
+For a unital matrix algebra $C\Le\End_F(T)$ one can choose a canonical image of an ordered tuple of subspaces under $C^\times$, with a witnessing unit and a basis of the target stabilizer algebra, in deterministic polynomial time with $p$ charged at value.
+\end{corollary}
+
+\begin{proof}
+For a $k$-dimensional subspace take a row basis $X$ of width $s=\dim T$. Use the algebra and bimodule
+\begin{equation*}
+         A=M_k(F)\times C,\qquad V=M_{k\times s}(F),\qquad
+         (L,c)\cdot X\cdot(R,b)=LXb .
+\end{equation*}
+Conjugation gives $L^{-1}Xc$. A basis change is absorbed by the first factor. Take the row space of the selected matrix and the second component of the witness. For a tuple use independent left factors, a common right factor and a direct sum of the rectangles. Omit zero subspaces and restore them in their original positions, using the identity if all are zero. For each target space $U$ solve $Ua\subseteq U$ in $C$ by linear equations and intersect the resulting algebras. Invertibility preserves dimensions, so the unit group is exactly the stabilizer.
+\end{proof}
+
+If $q$ denotes this choice and $h$ normalizes $C$, we have $q(q(U)h)=q(Uh)$. Indeed $q(U)=Uc$ implies $q(U)h=Uh(h^{-1}ch)$. The conjugated unit is in $C^\times$. Thus normalizing after each move gives an action on the chosen representatives. This also holds for projective lifts since the scalar discrepancy of two lifts belongs to $C^\times$. Keep the normalizing unit used at every step.

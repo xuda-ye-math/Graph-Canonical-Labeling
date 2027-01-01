@@ -1,0 +1,46 @@
+\chapter*{Preface}
+\addcontentsline{toc}{part}{Preface}
+\markboth{Preface}{}
+
+Imagine that we wish to put a collection of graphs in alphabetical order. Once the vertices of each graph have numbers, we can write down the neighbors of vertex zero in increasing order, then those of vertex one, and so on. We can sort these lists as we would the entries of a dictionary. There is a difficulty if two people have numbered the same graph differently. Their entries may end up a long way apart.
+
+We could write out all the entries for a graph and keep the first. Even a path on $n\Ge2$ vertices has $n!/2$ different entries. For a path there is a much better rule. Begin at either end and number the vertices consecutively. The two people may begin at opposite ends. They will still write down the same entry.
+
+Here is a tree $T$ for which we can do almost as well. Erase the numbers for a moment. Give number zero to the only vertex with three neighbors. Exactly one of its neighbors is an end of the tree. Give that end number one. Give the two remaining neighbors numbers two and three in either order, then number their respective successors four and five.
+\begin{center}
+  \input{figures/branches}
+\end{center}
+We obtain the same list of edges in either order. Now add a vertex with two neighbors in the tree. Suppose we are told that one of them could have received number two and the other could have received number four. Which of the two pictures $A$ and $B$ could we have drawn?
+
+Either picture is possible. The point is that in $B$ the two statements about the numbers refer to different numberings. The only nonidentity symmetry of $T$ exchanges two with three and at the same time exchanges four with five. The possible pairs of neighbors in $A$ are therefore
+\begin{equation*}
+                          \{2,4\},\quad \{3,5\}.
+\end{equation*}
+In $B$ they are $\{2,5\}$ and $\{3,4\}$. We may choose the first pair in each list. The lists are disjoint. Indeed the new vertex in $A$ lies on a triangle and in $B$ it lies on a cycle of length five, the only cycle in $B$.
+
+The drawings isolate the effect of a symmetry. In the algorithm we distinguish a vertex in each connected component and grow its neighborhood by a whole distance layer at a time. We allow the edges leaving each old vertex to be numbered in any order. We can try all starting vertices, keep the first entry for the component and sort the entries of the components. Along the way we have two tasks. We must agree on one list for the part already seen, and we must remember all the ways of numbering that part which give this list. Forgetting even one exchange could make our choice at the next step depend on the original numbering.
+
+The ways of attaining a list have a short description. Given one numbering, every other such numbering is obtained by a symmetry followed by the given numbering. The symmetries form a group, and it suffices to give permutations that generate the group. On passing to the next neighborhood we ask which lists of attachments are related by these permutations and which permutations still preserve the chosen list.
+
+\Needspace{8\baselineskip}
+Luks~\citep{Luks82} gave a polynomial-time test for isomorphism at each fixed maximum degree. Babai and Luks~\citep{BL83} obtained a polynomial-time algorithm for canonical labeling at each fixed maximum degree. Here we ask how the time for labeling grows when we allow the degree to vary. Can we keep the exponent of the number of vertices the same for every degree?
+
+Theorem~\ref{thm:main} gives an affirmative answer. For maximum degree at most $d\Ge1$ and $n\Ge2$ vertices the running time is $d^{O(\log d)}n^{O(1)}$. The exponent of $n$ is absolute. This is fixed-parameter tractability (FPT) with respect to the maximum degree.
+
+Consider what happens if we try each of several possibilities separately. Suppose we reduce the number of vertices by half but must solve $d\Ge2$ problems on that smaller set. If we repeat this until one vertex remains and $n$ is a power of two, the final number of problems is
+\begin{equation*}
+                              d^{\log_2 n}=n^{\log_2 d}.
+\end{equation*}
+Even if each problem costs only one step, the exponent has grown with the degree. In our proof we can afford a substantial cost depending on the degree at each stage. We have to count separately how many times we pass to a smaller problem.
+
+Suppose instead we can reduce a problem of size $s$ to at most $s^c$ problems of size at most $\sqrt s$, where $c$ is fixed. To see the effect on the number of final problems, start at $n$ and stop at size two or less. At successive levels the bounds on the numbers of children multiply to at most
+\begin{equation*}
+              n^c\, n^{c/2}\,n^{c/4}\cdots\Le n^{2c}.
+\end{equation*}
+If some branches stop earlier we can count them once at each remaining level. This calculation makes it worthwhile to solve a more complicated problem on fewer points. A large part of the proof will be devoted to arranging a reduction of this kind.
+
+For the isomorphism problem Ye, Chu and Lin~\citep{YCL} obtained a bound with an absolute exponent on the number of vertices. We use their results, including their use of the classification of finite simple groups. Given a proposed list of attachments, we can test whether it is attainable. If it is, we can describe all the permutations attaining it by one such permutation and generators of the symmetries preserving the list. How do we find a suitable list to propose? Theorem~\ref{thm:strings} answers a general form of this question.
+
+Chapter~\ref{ch:graph} shows how to use the answer for graphs. A reader who wishes to see first how the running time is obtained can turn next to Chapter~\ref{ch:degree}. The reductions counted there are proved in Chapters~\ref{ch:blocks}--\ref{ch:short}. They use two algorithms, one for tables of records and the other for points in affine spaces. The first is in Chapters~\ref{ch:records} and~\ref{ch:tables}. The second ends in Chapter~\ref{ch:affine}. Much of the intervening algebra is concerned with the freedom to change several bases at once. Chapters~\ref{ch:moments} and~\ref{ch:refinement} give an application to color refinement.
+
+Return to vertex six in the drawings. We were able to choose its neighbors because we knew which two exchanges had to be made together. In a large graph even a description of the individual exchanges may be quite short. The question is how to keep track of the relations between them.

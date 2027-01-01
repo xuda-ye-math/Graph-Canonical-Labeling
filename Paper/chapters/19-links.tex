@@ -1,0 +1,208 @@
+\chapter{Links between simple factors}\label{ch:links}
+
+A row in the table of Chapter~\ref{ch:blocks} can constrain two direct factors even when it imposes no condition on either considered separately. For instance the graph of an isomorphism projects onto both of its factors but identifies the choice at one with the choice at the other. We show how to choose a table carrying all such identifications. The main step keeps the actual letter action at one vertex of a connected component and permits changes of coordinates at the others.
+
+\section{The information at one vertex}
+
+Use Definition~\ref{def:blocksearch} with $K\ne1$ of trivial solvable radical. Take $S$ and the vertices $\cD$ of \eqref{eq:maxconj}. Test whether $X$ is fixed and if so report this. If $X/S$ moves, use Lemma~\ref{lem:rowprojection} and end the present search upon return. Henceforth suppose $X/S$ fixed. Write $m=|I|$ and $b=|\cD|$.
+
+For each vertex $D$ form the named object $Y_D$ consisting of $D$ and the table on $I$ whose row $i$ is
+\begin{equation*}
+                       (\tau_i,U_{\tau_i}a_i C_D).
+\end{equation*}
+The set in the second entry specifies all the record cosets in the independent $C_D$-orbit of that row. The array $Y=(Y_D)_{D\in\cD}$ is equivariant since $C_D^g=C_{D^g}$. This is the one-factor information used in \citep[Lemmas~9.5 and~9.6]{YCL}. To choose its image we need records in a vertex stabilizer.
+
+\begin{lemma}\label{lem:cosetchart}
+At a reference vertex $D$ put $J=G_D$ and $C=C_D$. The contents of $Y_D$ admit an injective equivariant encoding by a table in $J/C$, computable in time polynomial in $\Qd N$.
+\end{lemma}
+
+\begin{proof}
+The subgroup $C$ is normal in $J$ and fixes all row names. List the at most $b$ left cosets $qJ$ in $G$ with fixed representatives. For an original record $(\tau,Ua)$, $U=U_\tau$, take the least such $q$ with $a\in UqJ$. This depends only on $UaJ$. By intersecting $Ua$ with $qJ$ by Proposition~\ref{prop:transport}, write $a=u q h$ with $u\in U$ and $h\in J$. Give the new record type $(\tau,q)$ and content
+\begin{equation*}
+                         \bigl((J\cap q^{-1}Uq)C/C\bigr)\bar h .
+\end{equation*}
+A different expression changes $h$ by left multiplication by a member of $J\cap q^{-1}Uq$. At a common type two contents agree precisely when $h'\in(J\cap q^{-1}Uq)hC$ by normality of $C$ in $J$. This means $U q h'C=U q h C$. Conversely equality of the orbit sets already forces equality of $UqJ$ and hence of the chosen $q$ at equal $\tau$. Right multiplication by $J$ now acts by its image in $J/C$. Use Lemma~\ref{lem:presentation} and Proposition~\ref{prop:transport} for the subgroup and quotient calculations.
+\end{proof}
+
+\begin{lemma}\label{lem:individual}
+We can represent $Y$ as a table of records in $G$ with one row per vertex, using at most $b(m+d+2)^{O(1)}$ requests \eqref{eq:partitionrequest} and other work polynomial in $\Qd N$. If $Y$ moves we can end the current search with at most one descent, on the vertex set, and no additional local requests.
+\end{lemma}
+
+\begin{proof}
+Move each named object to the reference vertex of its orbit. Use Lemma~\ref{lem:cosetchart} and apply Theorem~\ref{thm:tables} to the resulting $m$ rows in $G_D/C_D$. By Corollary~\ref{cor:vertex} and Lemma~\ref{lem:wreath} all the requests are permitted. Pull back the full answer to $G_D$, retaining $C_D$. Any map fixing the named target fixes its vertex, so this is its full stabilizer in $G$. Lemma~\ref{lem:encode} gives the records. The permutation of vertices factors through $P_0$.
+
+For moving $Y$ first test $Y/S$. If this projection moves, descend on it and return the lifted restriction. Otherwise each row can be corrected independently by $S$ as in \eqref{eq:rowcorrection}. Every factor of $S$ other than $D$ lies in $C_D$ and fixes the content of the $D$-row. As $S$ fixes the names, any set of independent corrections can be made by one product of their respective $D$-coordinates. Thus $Y^G=Y^S$.
+
+For a row with coset $U v$ choose a fixed $a\in U v S=U S v$, for example the image of its least lifted permutation. This depends only on the projected row. Find $s\in S\cap v^{-1}Ua$ by Proposition~\ref{prop:transport}. To keep only its $D$-coordinate, evaluate a straight-line program for $s$ in the union of the factor generators, replacing generators outside $D$ by the identity. Take the product over the rows. It sends every record to the prescribed $Ua$ of its type. This is an attainable canonical table. Use Lemma~\ref{lem:feature} for $Y$ in the whole of $G$.
+\end{proof}
+
+\section{The graph of a row stabilizer}
+
+Suppose now that $Y$ is fixed as well as $X/S$. Write $K_i$ for the stabilizer of the record at $i$ in $K$ and $J_i=K_i\cap S$. Since $K$ fixes row and vertex names, for each $D\in\cD$ the two fixedness conditions give
+\begin{equation}\label{eq:individual}
+                           K_iS=K,\qquad K_i C_D=K .
+\end{equation}
+Indeed the image of the row under any $k\in K$ can also be reached by some element of $S$ in the first case or of $C_D$ in the second. Multiply by the inverse of that element on the right.
+
+\begin{lemma}\label{lem:diagonal}
+Each $J_i$ projects onto every vertex. For distinct vertices $D,E$ its projection on $D\times E$ is the full product or the graph of an isomorphism $D\to E$. The graph conditions define $J_i$ in $S$, and $N_S(J_i)=J_i$.
+\end{lemma}
+
+\begin{proof}
+We follow \citep[Lemma~9.8]{YCL}. By \eqref{eq:individual}, $K_i$ maps onto $Q(D)$. Its normal subgroup $J_i$ maps into $\Inn(D)$. A trivial image gives a surjection from $K_i/J_i\simeq K/S$ onto $Q(D)$, excluded by Lemma~\ref{lem:maximal}. By minimality the image is $\Inn(D)$. Since the other factors centralize $D$ and $D$ is centerless, $J_i$ projects onto $D$.
+
+Split the vertices into their simple factors. A subgroup projecting onto each factor of a product of nonabelian simple groups is a product of full diagonals on disjoint classes of the factors. Indeed drop the last factor and apply induction. The kernel in the last factor is normal there. If full, the factor splits off. Otherwise the subgroup is the graph of a surjection from the previous product of diagonals onto this factor. The individual images are commuting normal subgroups, so precisely one is nontrivial and maps isomorphically onto the last factor. Adjoin that factor to its class. A single factor starts the induction.
+
+No class contains two factors of the same vertex by the first paragraph. Between two vertices the classes thus define a partial matching. The relation is intrinsic to $J_i$ and preserved by $K_i$, which normalizes $J_i$. This group is transitive on the simple factors at either end since it maps onto the corresponding conjugation images. A nonempty matching therefore covers both ends. The matched isomorphisms give the isomorphism of the vertices. The pairwise conditions describe precisely the diagonal classes.
+
+If $(a,b)$ normalizes the graph of $\theta:D\to E$, then $\theta(a)b^{-1}$ centralizes $E$, hence is trivial. The graph is self-normalizing. Any element normalizing $J_i$ normalizes each projected graph and so satisfies all its defining conditions. With no conditions $J_i=S$.
+\end{proof}
+
+For each graph projection give the directed edge $e=(i,D,E)$ the corresponding isomorphism $\theta_e^X:D\to E$. Include its reverse with inverse label. Parallel edges retain their separate row names. Call the vertices and the incidence data without the isomorphisms the skeleton. Put $e^g=(i^g,D^g,E^g)$.
+
+\begin{lemma}\label{lem:linkcriterion}
+The skeleton is common to all $X'\in X^G$ and invariant under $G$. For such $X'$ and $g\in G$,
+\begin{equation}\label{eq:linkcriterion}
+         X^g=X'\quad\Longleftrightarrow\quad
+         \theta_e^X g_E=g_D\theta_{e^g}^{X'}
+                 \quad\text{for all }e=(i,D,E).
+\end{equation}
+Computing the skeleton, its action and the isomorphisms as letter bijections takes time polynomial in $\Qd N$.
+\end{lemma}
+
+\begin{proof}
+Each row of $X'$ belongs to the same $S$-orbit as the corresponding row of $X$ by fixedness of $X/S$. Their stabilizers in $S$ are conjugate by elements of $S$ independently at the rows. These conjugations preserve the vertices and the difference between full and graph projections. Thus the skeleton is common. Conjugation by $g$ takes the stabilizers of $X$ to those of $X^g$, proving invariance and the forward implication.
+
+Conversely the edge equations give $(J_i^X)^g=J_{i^g}^{X'}$ by Lemma~\ref{lem:diagonal}. Choose $s^{(i)}\in S$ with $X_i^{s^{(i)}g}=X'_{i^g}$ by the same independent-orbit property. As in \citep[Lemma~9.9]{YCL},
+\begin{equation*}
+                       (J_i^X)^{s^{(i)}g}=J_{i^g}^{X'}=(J_i^X)^g .
+\end{equation*}
+Cancel $g$. By self-normalization $s^{(i)}\in J_i^X$, so the correction fixes the row, even with no edges.
+
+For each $U a$ compute $J_i=S\cap a^{-1}Ua$ by Proposition~\ref{prop:transport}. Evaluate the direct product projections on the generators. Compare the order on $D\times E$ with $|D||E|$. For a proper image lift generators of $D$ to the graph and take their second coordinates. This gives the isomorphism on generators. Compare transported simple factors by membership and construct the letter bijections on $\cY_D$ and $\cY_E$ by Lemma~\ref{lem:compact}. These represent composition faithfully. There are at most $mb^2$ edges and their permutation action factors through $P_0$.
+\end{proof}
+
+\section{Keeping coordinates at one root}
+
+Once a root has been moved to a reference vertex $D_0$, the remaining root maps come from $B_{D_0}$, whose degree satisfies \eqref{eq:vertexdegree}. To stay within that bound we temporarily forget the coordinates at every other vertex of its component. The rooted calculation of \citep[Lemmas~9.11 and~9.12]{YCL} concerns maps between given data. Here we have to choose an image of the rooted data and all the maps to it.
+
+\begin{definition}\label{def:rooted}
+For a root $D_0$ use the connected component containing it, with the letter sets $\cY_D$ of Corollary~\ref{cor:vertex}. Write $\theta_e$ also for the bijection representing an edge isomorphism. Add one distinguished identity loop at each vertex. These loops move with the vertices.
+
+The rooted object retains the root name, vertex names and edge names. At any vertex other than the root allow a change of coordinates by an arbitrary letter bijection used on all its incident edges. Take the equivalence class under these changes, with root coordinates fixed. Thus $g$ carries this object to another if it sends the root and skeleton to their indicated images and there are letter bijections $\phi_D$ satisfying
+\begin{equation}\label{eq:rootmatch}
+             \phi_{D_0}=g_{D_0},\qquad
+             \theta_e\phi_E=\phi_D\theta'_{e^g}
+                         \quad(e:D\to E).
+\end{equation}
+Use the faithful letter action for the root map. Write $V_D$ for the object with root $D$ and $V=(V_D)_{D\in\cD}$.
+\end{definition}
+
+The array is equivariant by Lemma~\ref{lem:linkcriterion}. The allowed coordinate changes are preserved by the action. For a fixed $g$ the maps in \eqref{eq:rootmatch} are unique if they exist, since a known $\phi_D$ forces
+\begin{equation*}
+                       \phi_E=\theta_e^{-1}\phi_D\theta'_{e^g}.
+\end{equation*}
+Reverse edges permit traversal of the whole component. In the original group coordinates the forced maps are group isomorphisms, by this same formula and Lemma~\ref{lem:compact}. Undo any temporary coordinate changes before making this inference. The action at a fixed root factors through $J=G_{D_0}/C_{D_0}$, because $C_{D_0}$ fixes the skeleton and the root letters, and its other actions are allowed coordinate changes.
+
+For radius $j$ take $B_j$ to be the vertices at distance at most $j$ from $D_0$. The old data at step $j$ consist of the rooted class for all edges with tail at distance less than $j$. These edges reach all of $B_j$, starting with just the root and no edges at $j=0$. To encode this class take a shortest path tree by the fixed orders on the named skeleton. For the path map $p_D$ from the root to $D$ write each old label as
+\begin{equation*}
+                           p_D\theta_e p_E^{-1}.
+\end{equation*}
+This identifies each old letter set with a copy $Z_D$ of the root letters. All changes away from the root cancel and the tree labels become identities. Equal codes therefore give equivalent data. A transporter need not preserve this chosen tree.
+
+Suppose the old class has been chosen canonically and let $J_j$ be its stabilizer in $J$. For $k\in J_j$ use the maps $\psi_D(k):Z_D\to Z_{D^k}$ forced by the old class. They exist by stabilization and are unique by reachability. The maps for a product satisfy
+\begin{equation}\label{eq:oldaction}
+                \psi_D(kl)=\psi_D(k)\psi_{D^k}(l)\qquad(k,l\in J_j),
+\end{equation}
+since the composite solves the same equations with the prescribed root action. Compute them by following old paths using only the chosen class and the root and skeleton actions. At $j=0$ use the root action alone.
+
+\section{Equality at the heads of arrows}
+
+A comparison of two incoming letters plays the role of the comparison of two incidences in Figure~\ref{fig:cycle}. This time a position consists of an edge and a letter at its tail. We know the action on the tail from the old class. Equality at the head can be tested before giving names to any new letters.
+
+Take all $(e,a)$ for $e:D\to E$ with $D\in B_j$ and $a\in Z_D$, including the distinguished loops. Use the old coordinates just chosen and arbitrary coordinates on new endpoints. Write $\eta_e$ for the resulting edge bijection. On ordered pairs of positions with common terminal vertex put
+\begin{equation}\label{eq:incoming}
+              A_j\bigl((e,a),(f,b)\bigr)
+                         =[\,a^{\eta_e}=b^{\eta_f}\,].
+\end{equation}
+Brackets denote the truth value. Act by $(e,a)^k=(e^k,a^{\psi_D(k)})$ for $k\in J_j$ on each of the two positions. Figure~\ref{fig:incoming} illustrates one part of the string.
+
+\begin{figure}[ht]
+\centering
+\input{figures/incoming}
+\caption{Three letters are shown at each of two tails. Their images at a common head determine this submatrix of the equality relation.}
+\label{fig:incoming}
+\end{figure}
+
+\begin{lemma}\label{lem:incoming}
+On the fiber of the chosen old class the binary string \eqref{eq:incoming} is an injective equivariant encoding of the next rooted class. Its full target stabilizer in $J_j$ is the full stabilizer of that next class in $J$.
+\end{lemma}
+
+\begin{proof}
+A new endpoint coordinate change uses the same bijection for every incoming letter and preserves equality. At an old tail the map between presentations with the chosen prefix is forced. Under $k$ the map at the head is again common to the two incoming letters, so the indicated permutation of positions transports the string. Equation~\eqref{eq:oldaction} gives a genuine action.
+
+For the inverse construction, at each terminal vertex partition the incoming positions by equality of their terminal letters. Since each incoming map is a bijection, every class meets each incoming edge in exactly one position. At an old terminal vertex the distinguished identity loop identifies the class with the corresponding old letter. At a new vertex use the classes themselves as letters, ordering them by their least positions. Each new vertex in $B_{j+1}$ has an incoming edge from $B_j$.
+
+An edge now sends $a$ to the class of $(e,a)$ with these identifications. This recovers the old labels and the next system up to allowed coordinate changes. We can reuse the fixed path coordinates. Any map preserving the next class preserves its old part, hence belongs to $J_j$. Inside this group equivariance and injectivity give exactly the string stabilizer. It can permute the classes, and includes the kernel on positions.
+\end{proof}
+
+\begin{proposition}\label{prop:rootrecords}
+The rooted objects admit an encoding as a table $V$ in $G$ with one record per vertex and row action through $P_0$. The number of requests \eqref{eq:partitionrequest} is $(s+b+m+d+2)^{O(1)}$. Other work and individual request lengths are polynomial in $\Qd N$.
+\end{proposition}
+
+\begin{proof}
+Move each root to the first vertex in its orbit. Work there in $J=G_{D_0}/C_{D_0}$, beginning with $J_0=J$. At each radius canonize \eqref{eq:incoming} in $J_j$ by Theorem~\ref{thm:tables} with ordinary colors. Lift the requests by Corollary~\ref{cor:vertex} and Lemma~\ref{lem:wreath}. By Lemmas~\ref{lem:incoming} and~\ref{lem:fiber} retain the full stabilizer. Lift the witness to the original root stabilizer and update the whole object.
+
+Include the step at the maximum distance, when even the edges within the last layer have old tails. For an isolated vertex this uses just its identity loop. Lift the final stabilizer, including $C_{D_0}$, and encode the named result by Lemma~\ref{lem:encode}.
+
+There are at most $b$ roots with at most $b$ steps each and $mb^2+b$ edges including loops. If $r_{\max}$ is the largest number of simple factors in a vertex, the binary domain has size at most
+\begin{equation*}
+                      \bigl((mb^2+b)\,3r_{\max}d\log d\bigr)^2 .
+\end{equation*}
+By \eqref{eq:blockimage} we have $r_{\max}\Le2\log(s!)$. Theorem~\ref{thm:tables} gives the claimed count. At each step re-encode the partial class on the current letter sets and the stabilizer on the same cover, retaining an accumulated transporter. Their lengths have a common polynomial bound in the original data.
+\end{proof}
+
+\section{From the root to one group element}
+
+For a matching of rooted objects, a change of coordinates away from the root was arbitrary. We now compare such a matching with the solutions already available on individual rows. Along an edge this comparison transports an inner automorphism to an inner automorphism.
+
+\begin{lemma}\label{lem:propagate}
+If $X/S$, $Y$ and $V/S$ are fixed, then $X^G=X^S$.
+\end{lemma}
+
+\begin{proof}
+Fix $g\in G$. By \eqref{eq:rowcorrection} take $s^{(i)}\in S$ correcting row $i$ before $g$. The element $s^{(i)}g$ transports that row stabilizer to the indicated one and hence satisfies the edge equations on the whole row.
+
+In each component choose a root $D_0$. Since $V/S$ is fixed, some $ug$ with $u\in S$ realizes the required match of rooted objects from $D_0$ to $D_0^g$. On the skeleton this map acts by $g$. Use the forced maps $\phi_D$ of \eqref{eq:rootmatch} in the original coordinates. They are group isomorphisms. At the root $\phi_{D_0}g_{D_0}^{-1}$ is inner.
+
+For $e=(i,D,E)$ let $b_D,b_E$ be the endpoint maps of $s^{(i)}g$. The two solutions of the edge equation give
+\begin{equation*}
+               \theta_e^X(\phi_E b_E^{-1})
+                        =(\phi_D b_D^{-1})\theta_e^X .
+\end{equation*}
+Since $s^{(i)}\in S$, both $b_D g_D^{-1}$ and $b_E g_E^{-1}$ are inner. Conjugation by an isomorphism carries the inner group of one endpoint onto that of the other. The edge equation therefore shows that $\phi_Dg_D^{-1}$ is inner if and only if $\phi_Eg_E^{-1}$ is inner. Connectivity proves this at all vertices, including an isolated root.
+
+Choose $n_D\in D$ inducing $\phi_Dg_D^{-1}$ at each vertex. Their product $n\in S$ gives all the maps $\phi_D$ at once under $ng$. Every edge equation holds, including those on parallel edges, by the rooted match. Thus $X^{ng}=X$ by Lemma~\ref{lem:linkcriterion}, or $X^{g^{-1}}=X^n$. Letting $g$ vary gives the required orbit equality.
+\end{proof}
+
+\begin{lemma}\label{lem:innerchoice}
+When $X/S$ and $Y$ are fixed, a canonical choice for $X$ under $S$ with a witness costs $(\Qd N)^{O(1)}$ bit operations without requests.
+\end{lemma}
+
+\begin{proof}
+The group $S$ fixes every row and vertex. It acts by inner automorphisms at each vertex and thus preserves each simple direct factor there. The matching of factors at each edge is constant in the $S$-orbit. Order the edges and their matched pairs by the fixed names.
+
+Represent each simple isomorphism by its letter bijection. By \eqref{eq:linkcriterion} the movement is by the actual joint left and right actions of the current subgroup of $S$ at these two factors. The graph of this bijection is binary data on a domain of size at most $(3d\log d)^2$. By Lemma~\ref{lem:graphs} and Proposition~\ref{prop:short} choose the image of the graph, move $X$ by a witness and retain the full preimage of the target stabilizer. Proceed to the next pair under that subgroup. These operations allow dependence between the two actions.
+
+By \eqref{eq:linkcriterion} with the identity map, all target labels together determine the table within its orbit. With no edges this already holds at the start. Apply Lemma~\ref{lem:fiber}. There are at most $mb^2\log|K|$ simple bijections to consider and each action is evaluated on the fixed cover.
+\end{proof}
+
+\begin{proposition}\label{prop:nonabelian}
+For $K\ne1$ of trivial solvable radical, one search step needs at most one descent to a strictly larger denominator. The next row set is $I$ or $\cD$ with action through $P_0$. Besides the descent, there are $(s+m+d+2)^{O(1)}$ requests \eqref{eq:partitionrequest}, with other work and individual request lengths polynomial in $\Qd N$.
+\end{proposition}
+
+\begin{proof}
+If $X$ is fixed, report this. If $X/S$ moves descend on it. Otherwise form $Y$ by Lemma~\ref{lem:individual}, which finishes the step if $Y$ moves. In the remaining case construct $V$ by Proposition~\ref{prop:rootrecords}. If $V/S$ moves descend on it. Any descent returns just the lifted restriction, re-encoding by Lemma~\ref{lem:alphabet}.
+
+If all tested features are fixed, Lemmas~\ref{lem:propagate} and~\ref{lem:innerchoice} canonize $X$ under all of $G$. Recover the restriction in $G$ by Lemma~\ref{lem:feature}. Since $b\Le\log|K|\Le2\log(s!)$, the bounds follow.
+\end{proof}

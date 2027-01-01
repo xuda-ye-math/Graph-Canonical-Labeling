@@ -1,0 +1,42 @@
+\documentclass[oneside,openany]{report}
+\input{preamble}
+\title{Graph Canonical Labeling at\\Bounded Maximum Degree is FPT}
+\author{Xuda Ye\thanks{\href{mailto:ye481@purdue.edu}{\texttt{ye481@purdue.edu}}}}
+\affil{Department of Mathematics, Purdue University, West Lafayette, IN 47907, USA}
+\date{\today}
+\begin{document}
+\hypersetup{pageanchor=false}
+\maketitle
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\pagestyle{fancy}
+\begingroup
+  \linespread{1.065}\selectfont
+  \input{preface}
+  \clearpage
+\endgroup
+\pagestyle{plain}
+\begingroup
+\hypersetup{linkcolor=black}
+\pdfbookmark[-1]{Contents}{contents}
+\tableofcontents
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+\linespread{1.065}\selectfont
+\input{contents}
+\phantomsection
+\addcontentsline{toc}{part}{Declaration of AI use}
+\section*{Declaration of AI use}
+The author used GPT-6.3~Astra to develop the algorithm and its proof and to prepare this manuscript. The author takes full responsibility for the paper.
+\clearpage
+\phantomsection
+\addcontentsline{toc}{part}{References}
+\renewcommand{\bibname}{References}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\input{indexes/layout}
+\input{indexes/notation}
+\input{indexes/algorithms}
+\input{indexes/subject}
+\end{document}

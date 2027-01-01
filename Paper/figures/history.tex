@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  pointname/.style={gi point,minimum size=16pt,text=Ink,font=\small},
+  nodegroup/.style={draw=Ink,rounded corners=3pt,inner sep=4pt,text=Ink,font=\small},
+  tag/.style={font=\small,text=Accent},
+  crossedge/.style={draw=Accent,line width=1.45pt,line cap=round}]
+\node[pointname,fill=Accent,text=white,draw=Accent] (root) at (0,1.2) {$r$};
+\node[pointname] (a) at (-1.15,.35) {$a$};
+\node[pointname] (b) at (1.15,.35) {$b$};
+\node[pointname] (c) at (-.8,-1.04) {$c$};
+\node[pointname] (d) at (.8,-1.04) {$d$};
+\draw[gi edge] (a)--(root)--(b) (c)--(d);
+\draw[crossedge] (a)--(c) (b)--(d);
+\node[tag] at (3.25,1.87) {Stable classes};
+\node[tag] at (6.6,1.87) {Singletons};
+\foreach \pair/\y/\fst/\snd in {1/.15/a/b,2/-1.2/c/d}{
+  \node[nodegroup] (parent) at (3.25,\y) {$\{\fst,\snd\}$};
+  \node[pointname] (first) at (6.6,{\y+.325}) {$\fst$};
+  \node[pointname] (second) at (6.6,{\y-.325}) {$\snd$};
+  \draw[gi arrow] (parent)--(first);
+  \draw[gi arrow] (parent)--(second);
+}
+\node[nodegroup] (rclass) at (3.25,1.23) {$\{r\}$};
+\node[pointname,fill=Accent,text=white,draw=Accent] (rs) at (6.6,1.23) {$r$};
+\draw[gi arrow] (rclass)--(rs);
+\end{tikzpicture}

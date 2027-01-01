@@ -1,0 +1,155 @@
+\chapter{Affine points and small conjugacy classes}\label{ch:affine}
+
+The displacement of a point under an affine map is a vector. When both the point and the map are moved by a group element, the translation part cancels from the displacement. We will find a single conjugacy class small enough to use as a set of rows and large enough to distinguish every point of a simple module. For the resulting vector problems the origin of the linear action will control the cost of the tensor coordinates.
+
+\section{The cost of a linear module}
+
+Let $d\Ge5$ and let $G\in\Gd$ be given as a permutation quotient. Supply an affine action as in \eqref{eq:affine} on $\F_p^{n_0}$, with the characteristic counted at value. Only the linear action will be subject to the following size estimate.
+
+\begin{definition}\label{def:source}
+A module has a \emph{permutation source on $a$ points} in the sense of \citep[Definition~7.14]{YCL} if it can be obtained as follows. Take $R\Le S_a$, $a\Ge1$, and an elementary abelian section $M=A/B$ with $A$ and $B$ normal in $R$. Start with its prime-field conjugation action
+\begin{equation*}
+                   (xB)^g=g^{-1}xgB\qquad(x\in A,\ g\in R).
+\end{equation*}
+Allow restriction to subgroups, passage to acting images, invariant subspaces, module quotients, finite direct sums of copies of the same module and extension or restriction of scalars. Actions through images are read on the corresponding lifted subgroups of $R$.
+\end{definition}
+
+Put $L=(n_0+2)^{\log d}$. If the linear module has a permutation source on $a$ points we may use $L=\min\{(n_0+2)^{\log d},a+2\}$ instead. The size $N$ includes $d,p,n_0$ at value and excludes the estimates $a,L$, which enter only the analysis. No source certificate enters the algorithm. A permutation presentation of $G$ alone does not give a source of that same degree for an arbitrary linear representation.
+
+\begin{theorem}\label{thm:affine}
+A deterministic algorithm computes a full canonical answer on affine points with
+\begin{equation}\label{eq:affinecost}
+ \begin{aligned}
+             \text{local bit cost}&\Le(\Qd NL)^{O(1)},\\
+             \text{number of requests}&\Le(d+n_0+2)^{O(1)},\\
+             \text{bit length of each request}&\Le(\Qd N)^{O(1)} .
+ \end{aligned}
+\end{equation}
+Each request asks for the canonical double coset choice of Definition~\ref{def:double} in
+\begin{equation}\label{eq:affinerequest}
+                 \Lambda\wr W,\qquad W\Le S_q,\qquad W\in\Gd,\qquad
+                             1\Le q\Le(d+2)^{O(1)}.
+\end{equation}
+Here $\Lambda$ is the linear image on a current simple module quotient, supplied as a permutation quotient with its faithful irreducible matrices over $\F_p$ of dimension at most $n_0$. Alternatively all requests can have base $G$.
+\end{theorem}
+
+For a source on at most $(\Qd N)^{O(1)}$ points the local cost is polynomial in $\Qd N$. The translation term need not come from the source. The separate count in \eqref{eq:affinecost} will allow a recursion on permutation degree.
+
+\begin{lemma}\label{lem:inherit}
+Suppose a homogeneous input of dimension $m\Le n_0$ in Definition~\ref{def:homogeneous} is obtained from the given linear module by the permitted changes in Definition~\ref{def:source}, including recognition of a commuting endomorphism field. Then $\Sigma=O(\log L)$.
+\end{lemma}
+
+\begin{proof}
+There are at most $\log m$ slots by the product of dimensions in Lemma~\ref{lem:tensorcoordinates}. Each $\mu(T_v)$ is at most $d$ by \citep[Lemma~4.20]{YCL}, which gives the first bound.
+
+Given a source, lift each subgroup to its full preimage in the preceding group. On the last lifted subgroup $K\Le R$ the underlying prime-field space is a subquotient of a sum of copies of $M|_K$. To compose subquotients take preimages. Extension of scalars by degree $e$ gives $e$ copies upon restriction, by a field basis. If a commuting field $E$ is recognized on a prime-field space $V$, use the equivariant $E$-linear surjection
+\begin{equation*}
+             E\otimes_{\F_p}V\longrightarrow V,\qquad c\otimes v\longmapsto cv .
+\end{equation*}
+The source degree is unchanged. Apply \citep[Proposition~7.18]{YCL} at the homogeneous input with its current chief series. Its first estimate gives $\Sigma=O(\log(a+2))$ exactly for the original slots of \eqref{eq:slotweight}. This use precedes the fourth tensor power. No new source for the projected spaces is needed.
+\end{proof}
+
+\begin{proposition}\label{prop:simplelinear}
+Let $H\in\Gd$ act linearly and simply on an $n$-dimensional prime-field module, $1\Le n\Le n_0$, obtained by the changes of Lemma~\ref{lem:inherit}. A full canonical answer on vectors takes $(\Qd NL)^{O(1)}$ local bit operations and at most $2n-1$ tables on subgroups of $H$, including $H$ itself. Each table has $(n+2)^{O(1)}$ rows with one record per row and length $(\Qd N)^{O(1)}$.
+\end{proposition}
+
+\begin{proof}
+The action algebra is faithful on this simple module by construction. Its radical kills the module and hence vanishes. Only one simple block can act. The commutant is a finite field $E$ and the action algebra is the full endomorphism algebra over $E$. Make these identifications by the algorithms of Chapter~\ref{ch:algebras}. The resulting module is absolutely simple, with relative dimension times $[E:\F_p]$ equal to $n$.
+
+At an absolutely simple node of dimension $m$ over the current $E$, fix a chief series by Proposition~\ref{prop:structure} and compute its algebras by linear closure. At a homogeneous node take the one table of Proposition~\ref{prop:homogeneoustable} with the bound of Lemma~\ref{lem:inherit}. Otherwise use the center splitting of \citep[Lemma~7.6]{YCL}. We give its details to track dimensions and the child actions.
+
+Restriction to a normal subgroup $N_i$ is semisimple. Indeed the translates of one simple submodule are simple submodules with nonzero invariant sum, hence span the space. Thus the faithful restriction algebra $A_i$ has zero radical. Choose the first center of dimension $z>1$. Its primitive idempotents are transitive under the current group, since the sum on one orbit would otherwise give a proper invariant summand. The center is a product of isomorphic fields of relative degree $e\mid z$.
+
+Extend scalars by degree $e$ to a field $D$. The center now splits as $z$ copies of $D$. The corresponding summands are permuted transitively by absolute simplicity and have dimension $m/z$ over $D$. Each is absolutely simple for its full name stabilizer. Indeed over the algebraic closure a nonzero proper invariant subspace of one summand would translate consistently to all the others. Two maps to the same summand differ on the source side by a member of its stabilizer. Taking the direct sum of the translates contradicts absolute simplicity at the parent.
+
+For each named component of the extended vector move its name to the common reference summand by the full group matrix. Recursively choose the vector there under the summand stabilizer, with fixed group and field coordinates for every call at that reference. Make the resulting named targets and reverse transporters into records by Lemma~\ref{lem:encode}. Use one table under the current group on these $z$ rows. Apply its witness to the original vector. All components together determine the extended vector, and extension is injective on original vectors. Thus this image is definite, and its transporter is exactly that of the table.
+
+For the table bound $B(m)$ a leaf needs one table. A split has one child per component, giving
+\begin{equation*}
+                        1+z\bigl(2(m/z)-1\bigr)\Le2m-1 .
+\end{equation*}
+Thus $B(m)=2m-1$ suffices. Each child's relative dimension times its absolute field degree is at most the parent's product because $e\Le z$. Even before choosing a summand the temporary prime dimension is at most $n^2$. The additional field for tensor coordinates is confined to a leaf.
+
+Keep all subgroups on the initial ordered cover, evaluating generator matrices on the current basis by Lemma~\ref{lem:presentation}. No list from a leaf is passed on. Each child retains the source when there is one. The uniform field and dimension bounds, Lemma~\ref{lem:account} and Proposition~\ref{prop:homogeneoustable} give the local cost and the stated table lengths. In particular $L$ is needed only in the work bound.
+\end{proof}
+
+\section{A conjugacy class for the displacement}
+
+Consider a faithful irreducible matrix group $\Lambda\in\Gd$ of dimension $n$ in characteristic $p$. For a nonidentity $t\in\Lambda$ its conjugates generate a nontrivial normal subgroup. Their common fixed space is therefore zero. For the affine problem it will suffice to bound the size of one such class. We first do this inside a simple group.
+
+\begin{lemma}\label{lem:smallclass}
+Every finite nonabelian simple group $T$ has a nonidentity element whose orbit under $\Aut(T)$ has size $\mu(T)^{O(1)}$. For such a presented simple section of a member of $\Gd$ we can find such an element in $(\Qd N)^{O(1)}$ bit operations.
+\end{lemma}
+
+\begin{proof}
+If $T=A_j$ for $j\Ge7$, take a three-cycle. Its automorphism orbit has size $2\binom j3$ and $j=\mu(T)$ by \citep[Lemmas~4.7 and~4.11]{YCL}. Otherwise a small inner class suffices, since $|\Out(T)|\Le3\log\mu(T)$ by \citep[Lemma~4.20]{YCL}. When $\log|T|=O(\log\mu(T))$ with the absolute constant of \citep[Proposition~5.7]{YCL}, any nonidentity element works.
+
+For larger groups use the classical model of \citep[Definition~5.5, Lemma~5.6 and the proof of Proposition~5.7]{YCL}. There is a group $\widetilde T\Le\GL_h(Q)$ with scalar quotient $T$, where $h\log Q=O(\log\mu(T))$. It contains a nonscalar $g$ with $\rk(g-1)\Le2$. In the linear case take an elementary addition. In the other cases use the paired spaces of the cited Lemma~5.6. Take an elementary addition on the first space, its inverse transpose on the second and the identity on the remainder. Entries in the fixed field suffice in the unitary case. This copy of the special linear group is perfect, so in the orthogonal case it lies in the derived isometry group.
+
+Every conjugate of $g$ has the form $1+AB$ with $A$ of size $h$ by two and $B$ of size two by $h$, by rank factorization. Thus even before taking scalar classes there are at most $Q^{4h}=\mu(T)^{O(1)}$ conjugates.
+
+For a presented section, use the natural letters or the list of \citep[Proposition~4.18]{YCL}. In the first case lift a three-cycle by constructive membership. In the other cases scan the multiplication table for a smallest nonidentity conjugacy class, breaking ties in the fixed order. The table has size $(\Qd N)^{O(1)}$ by \citep[Lemma~4.11]{YCL}. The existence proof bounds the selected class without requiring a choice of a classical model by the algorithm.
+\end{proof}
+
+\begin{lemma}\label{lem:affineclass}
+Let the group $\Lambda$ above act affinely on $V=\F_p^n$ with its given linear part and with no common affine fixed point. In $(\Qd N)^{O(1)}$ bit operations we can find a nonidentity conjugacy class $\cU$ of $\Lambda$ such that
+\begin{equation*}
+                   |\cU|\Le n^2 d^{O(1)},\qquad V^{\langle\cU\rangle}=0.
+\end{equation*}
+The fixed space refers to the linear action.
+\end{lemma}
+
+\begin{proof}
+Every nontrivial normal subgroup has zero fixed space by irreducibility and faithfulness. An abelian minimal normal subgroup $A$ is elementary abelian. If its prime is $p$, counting orbits on $V$ gives a number of fixed vectors divisible by $p$, including zero. Otherwise averaging the affine orbit of zero under $A$ gives an affine fixed point of $A$. Since $V^A=0$, normality makes this unique point fixed by $\Lambda$. Both cases are impossible.
+
+The group is nontrivial with trivial radical. Proposition~\ref{prop:structure} gives a minimal normal subgroup
+\begin{equation*}
+                           M=T_1\times\cdots\times T_b,
+\end{equation*}
+with isomorphic nonabelian simple factors permuted transitively. In $\End_{\F_p}(V)$ the centralizers of $T_1\cdots T_i$ decrease strictly as $i$ goes from zero to $b$. Indeed $T_i$ commutes with all earlier factors, and its faithful image is nonabelian. Some matrix in that image leaves the centralizer at step $i$. Hence $b\Le n^2$.
+
+Take $t$ from Lemma~\ref{lem:smallclass} in $T_1$ and traverse $\cU=t^\Lambda$ by Lemma~\ref{lem:index}. Within any one factor the class is contained in a transported automorphism orbit of $t$. Since $\mu(T_1)\Le d$, the number of elements is at most $b d^{O(1)}$. Their generated group is nontrivial and normal, proving the fixed space assertion. The traversal uses fixed encodings on the permutation quotient.
+\end{proof}
+
+\begin{proposition}\label{prop:displacements}
+In Lemma~\ref{lem:affineclass} suppose the linear module is obtained as in Proposition~\ref{prop:simplelinear}. A full canonical answer on affine points reduces to at most $|\cU|$ calls to that proposition on the same linear module and one additional table with $|\cU|$ rows on $\Lambda$. The additional work and table length are $(\Qd N)^{O(1)}$.
+\end{proposition}
+
+\begin{proof}
+For a point $v$ use the displacements
+\begin{equation*}
+                         D_v(t)=v^t-v,\qquad t\in\cU .
+\end{equation*}
+The array of named vectors $(t,D_v(t))$ is injective as a function of $v$. Equal displacements make the difference of the two points fixed linearly by $\cU$, hence zero. For $t^g=g^{-1}tg$ we have
+\begin{equation}\label{eq:displacement}
+            D_v(t)\rho(g)=(v^t)^g-v^g
+                         =(v^g)^{t^g}-v^g=D_{v^g}(t^g).
+\end{equation}
+The first equality cancels the common translation of the two images. This is the displacement identity used for three-cycles in \citep[Lemma~7.38]{YCL}.
+
+For a single named vector first choose its vector under \emph{all} of $\Lambda$ by Proposition~\ref{prop:simplelinear}. Conjugate $t$ by the same witness. In the target vector stabilizer choose the first name in its orbit on $\cU$ and retain the full name stabilizer there. Lemma~\ref{lem:fiber} gives a canonical named pair and all maps to it. At the zero displacement the first stabilizer is all of $\Lambda$. The order of the choices matters because restriction to the stabilizer of $t$ could destroy simplicity of the module.
+
+Encode these named pairs by Lemma~\ref{lem:encode}. Include the target name in the type, as it may depend on the displacement orbit. Request one table under $\Lambda$ acting by conjugation on rows. Apply any resulting witness to $v$ by the affine action. Injectivity and \eqref{eq:displacement} give a definite point with exactly the returned transporter. The name, vector and compressed group data meet the length bound.
+\end{proof}
+
+\section{Translations and successive quotients}
+
+The preceding construction used a faithful linear action. The kernel on a simple module either permits all translations or acts trivially on the affine space. We handle it before each use of the displacement array.
+
+\begin{proof}[Proof of Theorem~\ref{thm:affine}]
+Return the unique point and all labels in dimension zero. At a positive-dimensional step let $H$ be the current subgroup and $V$ the remaining space. Choose a maximal proper submodule $U$ by the algebra algorithms of Chapter~\ref{ch:algebras}. Solve the induced affine problem on $V/U$ with simple linear part.
+
+On this quotient compute the linear kernel $J$ by Proposition~\ref{prop:structure} and apply Lemma~\ref{lem:translations}. In the descended case put $\Lambda=H/J$ and solve $v\rho(g)+f(g)=v$ on generators of $\Lambda$ by fixed linear elimination. If there is a solution, use this fixed origin, apply Proposition~\ref{prop:simplelinear} to the difference from it and translate back. Otherwise apply Proposition~\ref{prop:displacements}. Pull the full answer back to $H$.
+
+Choose a fixed linear section and let $z$ be its value at the quotient target $\bar z$. Move the entire input by a quotient witness to obtain $z+w$ with $w\in U$. For $g\in H_{\bar z}$ the action on $w$ is
+\begin{equation*}
+               w\longmapsto w\rho(g)+z\rho(g)+f(g)-z .
+\end{equation*}
+The offset belongs to $U$ and the new action depends only on the fixed data and $\bar z$. By Lemma~\ref{lem:fiber} all choices of witness lead to the same remaining orbit. Continue once on $U$, taking the next simple quotient for the new subgroup. The source, when available, is retained by all restrictions, subquotients and passages to acting images. Changing an origin or taking a displacement preserves the required linear action.
+
+Let the positive simple quotient dimensions be $n_j$. Then $\sum_j n_j=n_0$. At step $j$ there are at most $1+n_j^2d^{O(1)}$ linear calls, each with at most $2n_j-1$ tables, and at most one additional displacement table. Thus the number of tables is $O(n_0^3)d^{O(1)}$ and their row counts are $(d+n_0+2)^{O(1)}$. Every row has one record. All the tables internal to Theorem~\ref{thm:lines} have already been solved locally.
+
+The current general tables use subgroups $B\Le\Lambda$, with $\Lambda$ the image on that simple quotient. Apply Theorem~\ref{thm:tables} with ambient group $B$. For $m'$ rows it uses $(d+m'+2)^{O(1)}$ requests on $B\wr W$. Lemma~\ref{lem:wreath} takes each to one request of the form \eqref{eq:affinerequest}. Since $\Lambda$ is a section of $G$, it also permits the alternative with base $G$. Fix the choice of ambient base for each action. The reductions use all lifts of the two subgroups and project the selected member. The tables recover the transporters.
+
+Keep subgroups and denominators compressed on the original cover. Compute affine data by restriction, elimination and evaluation on lifted generators in prime dimension at most $n_0$. The ordinary calculations keep the length of each table polynomial in $\Qd N$ even when $L$ is large. Each wreath presentation uses at most $(d+2)^{O(1)}$ copies of the ordered cover. The table algorithm multiplies the request count by a polynomial in $d+m'+2$ only. Lemma~\ref{lem:account} now gives \eqref{eq:affinecost}.
+\end{proof}

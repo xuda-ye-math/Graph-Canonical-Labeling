@@ -1,0 +1,75 @@
+\chapter{Introduction}\label{ch:intro}
+
+An isomorphism algorithm can compare two graphs when both are present. Suppose instead that graphs arrive one at a time. We want to label each graph on arrival so that isomorphic graphs receive the same adjacency matrix. The first labeling must already work for every subsequent presentation of the graph.
+
+Even a cycle illustrates a distinction between the matrix and the map used to obtain it. We may start at any vertex and proceed in either direction. Numbering in the order of this walk gives the same edge set in all cases, although every vertex can receive every label. In general we may return any bijection that gives the chosen adjacency matrix.
+
+\section{The graph theorem}
+
+Write $[n]=\{0,\ldots,n-1\}$. All graphs in the main theorem are finite, simple and undirected. A presentation gives the neighbors of each vertex of $[n]$ in any order. The maximum degree $\Delta(G)$ is zero for the empty graph. If $\lambda$ is a bijection of vertex sets, write $G^\lambda$ for the graph obtained by applying $\lambda$ to both endpoints of each edge. We compose maps from left to right.
+
+% PP 1_model/1_target::def::labeling and 12_graph/1_main::thm::main
+\begin{maintheorem}\label{thm:main}
+There is a deterministic algorithm which, given a graph $G$ on $n$ vertices, returns a graph $C(G)$ on $[n]$, a bijection $\lambda_G$ from $V(G)$ onto $[n]$ and at most $(n+1)^2$ generators of $\Aut(G)$. We have
+\begin{equation*}
+       G^{\lambda_G}=C(G),\qquad
+       C(G)=C(H)\quad\Longleftrightarrow\quad G\simeq H .
+\end{equation*}
+On graphs of maximum degree at most $d$, for $n\Ge 2$ and $d\Ge 1$, the running time in bit operations is
+\begin{equation*}
+                        d^{O(\log d)}n^{O(1)} .
+\end{equation*}
+The algorithm does not require $d$ as input.
+\end{maintheorem}
+
+Here and throughout the paper the logarithm has base two. The exponents are absolute. The theorem allows disconnected graphs and any change in the order of the entries of an adjacency list. An edgeless graph already has the unique labeled edge set of its isomorphism class. We use the identity map and the adjacent transpositions, with an empty list at orders zero and one. At degree one the constant in the running time can be absorbed in a power of $n$.
+
+The labeled graph is canonical. The entire set of maps onto it is canonical in the following sense. Write $\Iso(G,H)$ for all isomorphisms from $G$ to $H$. Then
+\begin{equation*}
+                       \Iso(G,C(G))=\Aut(G)\lambda_G .
+\end{equation*}
+Indeed, $\mu\lambda_G^{-1}$ is an automorphism for every map $\mu$ in the set on the left, and precomposition by an automorphism preserves the image. When two outputs agree on the graph, this gives
+\begin{equation*}
+       \Iso(G,H)=\Aut(G)\lambda_G\lambda_H^{-1}
+                =\lambda_G\lambda_H^{-1}\Aut(H).
+\end{equation*}
+In particular, neither the witness nor the list of generators has to be independent of the presentation.
+
+Luks~\citep{Luks82} proved polynomial-time isomorphism testing at each fixed degree. Babai and Luks~\citep{BL83} obtained polynomial-time canonical labeling at each fixed degree. The exponent of $n$ matters when the degree grows. For $n\Ge 2$ and $d\Ge 1$, Ganz~\citep[Corollary~9.2]{Ganz} gives a deterministic canonical labeling algorithm of cost $n^{O(\log(d+2))}$. This follows from his Theorem~A with $h=d+2$, since a branch vertex of a subdivision of $K_{d+2}$ would need $d+1$ incident edges. Taking $d=n$ recovers the known $n^{O(\log n)}$ bound for general graphs. The improvement in Theorem~\ref{thm:main} is that the exponent of $n$ is independent of $d$. In particular, the algorithm runs in polynomial time even for $\log(d+2)=O(\sqrt{\log(n+2)})$ by Corollary~\ref{cor:window}.
+
+For isomorphism testing, Ye, Chu and Lin~\citep[Theorem~1]{YCL} obtained the dependence on $d$ in Theorem~\ref{thm:main}. We use their results on the groups that occur in the reduction, in particular their algorithm for computing the coset of maps between two given strings or deciding that it is empty~\citep[Corollary~24.12]{YCL}. The problem left by this use of the isomorphism algorithm can already be seen when a rooted graph is grown in layers. Given a proposed next layer one can test whether it is attainable. There may be too many attainable layers to list. We have to select one of them consistently using only the graph at hand.
+
+\section{A choice on strings}
+
+The symmetries of the part already labeled act on possible attachments of the next layer. With fixed color names for attachments, choosing the layer amounts to choosing a string. For a permutation $g$ of a set $\Omega$ and a string $x$ on $\Omega$, define $x^g$ by $x^g(\omega^g)=x(\omega)$. The orbit under a group $J$ is denoted by $x^J$.
+
+For $d\Ge 5$ let $\Gd$ consist of the finite groups each of whose composition factors embeds in $S_d$. Set
+\begin{equation}\label{eq:qd}
+                 r_d=\lceil\log(d+2)\rceil,\qquad \Qd=2^{r_d^2}.
+\end{equation}
+A permutation quotient $J=L/R$ is given by generators of the permutation groups $R\unlhd L$ on an ordered set. An action on another ordered set is specified on the generators of $L$ and is trivial on $R$. We use $N$ for the explicit size, counting also the degrees of the supplied actions and the value of $d$. The precise size convention is given in Chapter~\ref{ch:choices}.
+
+% PP 11_bounds/5_selection::thm::strings
+\begin{maintheorem}\label{thm:strings}
+Let $J=L/R$ be a permutation quotient in $\Gd$ acting on a finite set $\Omega$. Given a string $x$ on $\Omega$ with fixed color names, one can compute a string $c(x)$, an element $g\in L$ and generators of $L_{c(x)}$ such that
+\begin{equation*}
+              c(x)=x^g,\qquad c(x^h)=c(x)\quad(h\in L).
+\end{equation*}
+The deterministic bit cost is $(\Qd N)^{O(1)}$. We return the full preimage in $L$ of the target stabilizer in $J$.
+\end{maintheorem}
+
+For fixed parameter, ordered domain and action, the choice is independent of generating lists. No assumption is made on the composition factors of the kernel $R$ or on faithfulness on $\Omega$. On a permutation domain of size $m$, the bound of Ganz~\citep[Theorem~C]{Ganz} for restricted composition factors has a factor $m^{O(\log d)}$. We use that theorem on small domains. On large domains we must avoid $\log d$ in the exponent of $m$.
+
+\section{Two costs in the recursion}
+
+Consider a permutation group $H$ and subgroups $A,B\Le H$. The question is to choose an element of $AxB$ from $x\in H$ in a way that depends only on the double coset for these fixed groups. This problem intervenes when the same collection of records can be reordered in two ways. The group $A$ can change the description of a record, and the group $B$ can move its entries. After some entries have been fixed, the two changes need no longer be independent. We then replace $A\times B$ by the subgroup preserving the fixed entries.
+
+We first solve this problem when $H$ acts faithfully on $s$ points and belongs to $\Gd$. To obtain Theorem~\ref{thm:strings}, we put one record at each string position. Theorem~\ref{thm:tables} reduces the resulting table to double coset problems, which Theorem~\ref{thm:faithful} solves. During this recursion we use the string algorithm of Ganz on graphs of permutations only on domains of size polynomial in $d+2$ and $1+\log(s+2)$.
+
+To see the restriction on the reduction, suppose a call on $s$ points generates calls on at most $s^{3/4}$ points each, and that calls on at most one point are terminal. The cost of producing the calls can be as large as $\Qd^c(s+2)^c$ for an absolute $c$. If their number is at most $(s+2)^c$, the logarithms of the branching bounds sum to $O(\log(s+2))$ along a path. Hence only polynomially many calls occur. A factor $\Qd^c$ in the branching bound would instead be multiplied at successive levels. The proof keeps these two estimates separate, even for calls that can be answered directly.
+
+Two operations account for much of the argument. For a subgroup projecting onto each factor of a product of nonabelian simple groups, we record which coordinates must move together and the isomorphisms identifying them. On an elementary abelian factor, we separate the translations from the linear action. Decomposing that linear action creates many possible choices of bases. Relative changes of basis lie in groups of units of algebras, and keeping all maps to each chosen image permits us to impose the compatibility of the bases successively. The bounds on the number and degree of the resulting permutation actions give the recurrence in Chapter~\ref{ch:degree}, where we give the \hyperref[proof:strings]{proof for strings} and the \hyperref[proof:main]{proof for graphs}.
+
+The order of the two choices in Proposition~\ref{prop:degrees} is essential. We choose the first projection while its two sides are still independent. Only this projection can lead to another recursive call. Corollary~\ref{cor:shortorder} handles the dependent pairs on the other projection. If the degree of the first projection fails the test in Chapter~\ref{ch:degree}, Lemma~\ref{lem:graphs} and Proposition~\ref{prop:short} suffice on a short binary string.
+
+In Chapter~\ref{ch:refinement} we show that a polynomial-time computable parameter $t(G)$ can replace the degree in the bound. It is at most the smaller of the maximum degrees of $G$ and its complement, and can stay bounded while both degrees tend to infinity.

@@ -1,0 +1,233 @@
+\chapter{One label and two unit groups}\label{ch:components}
+
+A permutation can act on a vector through matrices determined only up to scalar. In several applications there is also a choice of basis on each side of a matrix. We will allow two unit groups to correct the result of applying a permutation. Chapter~\ref{ch:algebras} handles the two corrections once a permutation has been prescribed. The problem is to select a common permutation while retaining the possible corrections.
+
+\section{Choices on unit classes}
+
+Over an explicit finite field $F$, the two unit groups absorb scalar discrepancies in the lifts. This lets us choose the unit class before choosing a vector in it. We use the actions in \citep[Definition~13.1]{YCL}. For the next four chapters the parameter is the number $s$ of letters of a permutation group $H\Le S_s$. Local work means $2^{O(s)}N^{O(1)}$ deterministic bit operations excluding only the indicated recursive requests. When passing from $F$ to an extension $F'$, the dimension $m'$ of a request over $F'$ is charged as $m'[F':F]$ over $F$.
+
+\begin{definition}\label{def:units}
+Fix an $m$-dimensional space $V$ over $F$, a projective right action of $H$ with matrix lifts $\rho$ on its generators, and unital algebras $A,B\Le\End_F(V)$ given by bases. Members of different families among $A,B,\rho(H)$ commute elementwise. For $x\in V$ put
+\begin{equation}\label{eq:unitclass}
+                [x]=x A^\times B^\times,\qquad [x]^h=[x\rho(h)].
+\end{equation}
+A \emph{label} is an element of $H$. We retain distinct labels even when they act identically on the classes. The action is genuine since scalar discrepancies belong to the unit groups.
+\end{definition}
+
+Only $x$ varies. An exact answer consists of a canonical vector $x^*=x\rho(h)ab$ with a witness $(h,a,b)$ and the full coset of labels taking $[x]$ to $[x^*]$. We require recovery of $a,b$ for any such label and specified lift. In particular $x^*$ can be the fixed representative of its unit class.
+
+Call $x$ \emph{full} when the class in \eqref{eq:unitclass} is fixed by every $h\in H$. A restriction procedure either certifies fullness or gives a proper nonempty coset $C(x)=gL$ of labels satisfying
+\begin{equation}\label{eq:unitrestriction}
+                   C(x\rho(h)ab)=h^{-1}C(x).
+\end{equation}
+The type of answer agrees on equivalent inputs. These alternatives are exclusive by Definition~\ref{def:restriction}. Zero is full, and for the zero space all labels work.
+
+\begin{theorem}\label{thm:twounits}
+The problem of Definition~\ref{def:units} has a deterministic exact algorithm of bit cost $2^{O(s)}N^{O(1)}$. The matrix action need not be faithful.
+\end{theorem}
+
+The proof ends in Chapter~\ref{ch:layers}. We start with calculations in which the label is fixed.
+
+\begin{lemma}\label{lem:pure}
+One can choose a canonical representative of a unit class with witnesses, test a specified label between two vectors and test fullness in polynomial time. The same bound covers canonicalizing ordered tuples of maps under one domain unit and independent range units in given algebras, or with these roles exchanged. One can compute the full stabilizer algebra of a tuple, project it and lift units of the projection.
+\end{lemma}
+
+\begin{proof}
+Make $V$ a bimodule for $B^{\mathrm{op}}\times A$ by letting $(b,a)$ act on the left by right multiplication by $b$ and on the right by right multiplication by $a$. Conjugation gives exactly the two independent corrections. Apply Theorem~\ref{thm:units}. To test a label, apply its lift and compare the unit representatives, composing the witnesses. For fullness test all the generators from $x$ to itself. Only the aggregate test is invariant, since a particular failing generator can change on moving $x$.
+
+For maps $N_i:P\to Q_i$ use $\bigoplus_i\Hom(P,Q_i)$ over the product of the domain algebra and the range algebras. Precomposition and postcomposition give $S^{-1}N_i T_i$. This works on stable subbimodules, including a fixed semilinear type when its field map fixes the ground field and the two coefficient algebras act linearly over their respective extension fields. Work over that ground field. Interchanging common and independent factors gives the other case. For tuples of subspaces use Corollary~\ref{cor:subspaces}.
+
+All solutions of $S N_i=N_i T_i$, including singular ones, form a unital algebra by composition. Compute a basis by linear equations. Projection is a homomorphism, so each unit of its image lifts by Lemma~\ref{lem:unitlift}. Prescribing several coordinates requires the joint image. For subspaces use the equations $Ua\subseteq U$. A fixed representative of $D^\times t$ from the given algebra $D$ and coset is supplied by Lemma~\ref{lem:unitcoset}. We retain the algebra itself. Over $\F_2$ the diagonal and scalar algebras in dimension two already have the same unit group.
+\end{proof}
+
+\section{Restricting the permutations}
+
+A direct search on $s$ letters could cost $s!$. The normalization of \citep[Definitions~13.6 and~13.9 and Proposition~13.10]{YCL} limits the cumulative cost of the changes of subgroup for which cosets have to be enumerated. Cuts obtained by \eqref{eq:unitrestriction} have a different role. At such a cut we keep just the indicated coset.
+
+\begin{definition}\label{def:normalized}
+A large alternating series is a subnormal series whose nontrivial factors are alternating groups of degrees at least $1024$. The trivial group is allowed. A normalized group on $s$ letters is presented as an internal direct product of groups with large alternating series supported on disjoint sets of at most $s/12$ letters each. Keep the remaining letters as fixed points.
+\end{definition}
+
+Such a group is perfect, since extensions of perfect groups are perfect. We will use the following consequence of the quoted normalization result.
+
+\begin{proposition}\label{prop:normalization}
+Starting on $s\Ge1$ letters one can reach a normalized subgroup by enumerated subgroup changes and repeat after arbitrary strict cuts to subgroups on the same letters. Along any such path the sum of the logarithms of the indices of all enumerated changes is $O(s)$. A nontrivial normalized output can be grouped into three independent parts of sizes in $[s/4,s/2]$. The calculations take local work.
+\end{proposition}
+
+\begin{proof}
+Use \citep[Proposition~13.10]{YCL} at $1/12$, retaining its forest even at a vertex where the local action has become trivial. The bound there holds for the entire path. Invert the right transversal elements to obtain representatives of cosets $rK$. Multiply representatives of successive changes in order to partition into left cosets of the last subgroup. For the grouping add factors and fixed singletons until the first part reaches $s/4$. Repeat for the second. Each has size at most $s/3$ and the remainder lies between $s/3$ and $s/2$.
+
+All choices use the group and its retained forest. A subgroup given by membership at locally bounded index is recovered by Lemma~\ref{lem:index}. Use straight-line programs to evaluate new generators on lifts, retaining the actual words whenever the scalar or unit discrepancy matters.
+\end{proof}
+
+\begin{definition}\label{def:probes}
+At a nontrivial normalized group in positive dimension $m$, a restriction calculation can use local work, including specified-label tests. Only a strict restriction may use recursive requests, in at most one family of the following forms, with $c$ an absolute positive integer.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item One restriction for the same normalized group in charged dimension strictly less than $m$. Return it directly, allowing a deterministic translation, with no continuation on the intermediate problem.
+\item For an integer $b\Ge2$, at most $b^c$ exact requests on subgroups on the same letters in charged dimensions at most $m/b^{1/16}$.
+\item At most $2^{cs}$ exact requests on groups on at most $3s/4$ letters, in charged dimensions at most $2^{cs}m$.
+\end{enumerate}
+Count every submission, including repetitions. Zero dimensions are handled locally. Requests on the same letters inherit the forest.
+\end{definition}
+
+In (ii) a row class may require a normalized group for its conversion to a vector. Each submitted row question counts once in the family bound, including each repetition. Inside this question count a separate normalization split against the inherited forest, with at most one converted vector problem per coset. In each coset $rK$ first move the row by $r$ and then convert under $K$ with fixed data. Require the same dimension bound and the equivalence below. Normalization and conversion are part of the calculation. A direct local answer is always permitted. This defines a reduction whose termination and cost remain to be proved.
+
+\begin{lemma}\label{lem:decode}
+Let $K$ act on the unit classes of legal rows with prescribed movements and representatives under the units alone computable locally. A row answer here consists of a representative and its full label coset. Suppose an encoding $E$ with fixed action data satisfies for all legal rows $z,w$ and $k\in K$
+\begin{equation}\label{eq:decoding}
+                   [z]^k=[w]\quad\Longleftrightarrow\quad
+                   [E(z)]^k=[E(w)] .
+\end{equation}
+An exact vector answer gives an exact row answer even if the chosen vector is outside the encoding image. A strict restriction on the encoding gives a strict restriction on the row.
+\end{lemma}
+
+\begin{proof}
+Take any realizing label $g$ and normalize the original row after movement by $g$, using only its units. A label $k$ reaches this class precisely when $kg^{-1}$ stabilizes $[z]$, equivalently when it stabilizes $[E(z)]$. If two encoded inputs reach the same class by $g,g'$, apply \eqref{eq:decoding} to $g(g')^{-1}$ between the original rows. Thus the decoded class is invariant and we recover its full label set. The same equivalence transfers nonfullness and covariance for a restriction. Raw encodings may vary if the equivalence holds for all choices.
+
+In each coset $rK$ use the same conversion for $K$ after the move and compare the recovered row representatives. Lemma~\ref{lem:branches} combines all ties after left multiplication of their label sets by $r$.
+\end{proof}
+
+\begin{lemma}\label{lem:rowtable}
+Let $F(x)$ be an equivariant table under the labels of $H$, with contents taken modulo independent units. Suppose prescribed transitions and representatives under units alone can be computed locally. If the table is fixed by $H$, then at each fixed name the same representative is obtained on all equivalent inputs. Otherwise the first nonfixed row orbit in fixed order gives a strict restriction, given exact choices and label sets for its rows under a reference stabilizer. All other work is local.
+\end{lemma}
+
+\begin{proof}
+Test all generators on each row orbit. The property of being fixed as an entire orbit table is invariant. In the fixed case the table is identical on equivalent inputs. Its individual models can be chosen independently, even if the moves to all those models cannot be realized simultaneously.
+
+For the first nonfixed orbit, transfer each row to the reference and choose its class under the reference stabilizer. For a total move $b$ and final stabilizer $U$, use the named record with coset $U b^{-1}$ of Lemma~\ref{lem:encode}. It determines the row class and moves by right multiplication. Canonize this table of records by Corollary~\ref{cor:smalldomain} on the original $s$ letters. The coset of maps to its chosen target is nonempty, proper and transforms by left multiplication by the inverse label. For a moving row at a fixed name the exact row coset gives a strict restriction. If we have an encoding satisfying \eqref{eq:decoding} and a strict vector restriction, Lemma~\ref{lem:decode} also suffices.
+
+If a row orbit under the reference stabilizer has locally bounded size, traverse it on the chosen unit representatives by Lemma~\ref{lem:index}. This includes actions through abelian images, since every abelian image of a group on $s\Ge1$ letters has order at most $2^{s-1}$ by \citep[Lemma~14.22]{YCL}.
+\end{proof}
+
+\section{Two normalizing systems}
+
+Passing to an algebra quotient can leave a different choice of units above each permutation. We formalize the resulting problem using the normalizing systems of \citep[Definition~14.25]{YCL}. A reduction can now give information about the units on just one side even when every label is still possible.
+
+\begin{definition}\label{def:component}
+Fix a nontrivial normalized $H$ in three parts as in Proposition~\ref{prop:normalization}. Let $W$ be a unital finite dimensional $F$-algebra, with semisimple unital subalgebras $A,B$. Suppose two subgroups of $H\times W^\times$ are given by
+\begin{equation*}
+     \Pi_A=\{(h,a p_h):a\in A^\times,\ h\in H\},\qquad
+     \Pi_B=\{(h,b r_h):b\in B^\times,\ h\in H\}.
+\end{equation*}
+The lifts $p_h,r_h$ normalize the respective algebras and are supplied on generators, with identity lifts at the identity. Let $V\Le W$ be a fixed $F$-space with
+\begin{equation}\label{eq:component}
+        BVA\subseteq V,\qquad r_h^{-1}Vp_h=V,\qquad
+        \mu=\dim_F V\Ge\max\{\dim_F A,\dim_F B\}.
+\end{equation}
+A transition on $x\in V$ has the form
+\begin{equation}\label{eq:transition}
+           x'=R^{-1}xP,\qquad (h,P)\in\Pi_A,\quad(h,R)\in\Pi_B.
+\end{equation}
+The choices over the common label are independent. The labels act on the classes $B^\times x A^\times$. Fullness means the class is fixed by every label.
+\end{definition}
+
+\begin{definition}\label{def:side}
+A component calculation may certify fullness, strictly restrict labels or restrict one side while retaining all labels. On the right the last answer consists of a fixed subgroup $\Pi_A^0\Le\Pi_A$ over $H$, a fixed proper unital subalgebra $A_1<A$ and a member $y_x$ of $\Pi_A$ over the identity, with
+\begin{equation}\label{eq:side}
+ \ker(\Pi_A^0\to H)=\{1\}\times A_1^\times,\qquad
+ Y(x)=y_x\Pi_A^0,\qquad Y(x')=(h,P)^{-1}Y(x).
+\end{equation}
+All lifts in the subgroup normalize $A_1$. Supply lifts on generators and a basis of $A_1$. On the left use $B,R$ in place of $A,P$. The answer type, side and fixed data agree on equivalent inputs.
+\end{definition}
+
+Only a strict label restriction may make recursive requests in this calculation. Measured against $\mu$ in \eqref{eq:component}, the permitted alternatives are as follows.
+\begin{enumerate}[label=\textup{(C\arabic*)},leftmargin=2.5em]
+\item\label{case:component1} One restriction on $H$, known nonfull, of charged dimension at most $\mu$, returned directly. The caller will ensure $\mu$ is strictly below its own dimension.
+\item\label{case:component2} For a row orbit of length $t\Ge2$, at most $t^2$ exact requests on subgroups on the same letters of charged dimension at most $\mu/\sqrt t$, with conversion as in Definition~\ref{def:probes}.
+\item\label{case:component3} For $b\Ge 2^{Cs}$ with $C\Ge8$ a sufficiently large absolute integer, at most $b^3$ exact requests on subgroups on the same letters of charged dimension at most $\mu/b^{1/16}$.
+\item\label{case:component4} At most $2^{O(s)}$ exact requests on at most $3s/4$ letters of charged dimension at most $2^{O(s)}\mu$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:change}
+A restriction of one side allows a unit change of the input and replacement of that side by its subgroup. Every old transition retains its label after the change, and every new transition gives an old transition with the same label.
+\end{lemma}
+
+\begin{proof}
+Suppress the identity tag of $y_x$. On the right replace $x$ by $xy_x$ and $x'$ by $x'y_{x'}$. The new right matrix is $y_x^{-1}P y_{x'}$ and belongs with its tag to $\Pi_A^0$ by \eqref{eq:side}. The left matrix is unchanged. On the left use $y_x^{-1}x$ and the matrix $y_x^{-1}R y_{x'}$. Undo the unit changes for the converse. The new lifts may depend on the entire label.
+\end{proof}
+
+\section{Endpoint maps}
+
+Each matrix block of $A$ or $B$ has its own natural module. A lift of a permutation acts between these modules up to scalar. In order to impose several conditions on the same block, we must keep track of the scalar produced by changing the word for a permutation.
+
+Let $e_i$ and $f_j$ be the primitive central idempotents of $A$ and $B$, giving separate sets of right and left vertices. Fix matrix coordinates on each block. At a vertex $i$ denote its natural row space by $P(i)=K_i^{p_i}$, with $K_i$ a finite extension of $F$. The corresponding algebra is $\End_{K_i}P(i)$. The movements of $e_i,f_j$ by conjugation with $p_h,r_h$ respectively and the induced field isomorphisms $\gamma_{i,h}:K_i\to K_{i^h}$ are genuine actions on these data since discrepancies are inner. Each field map fixes $F$.
+
+Use words $g$ in generators and inverse letters. Write $h$ for the permutation of $g$ and $p_g,r_g$ for the actual products of the chosen lifts. Use inverse matrices for inverse letters, so $p_{gg'}=p_g p_{g'}$ and similarly for the left side. A word and its permutation will have different subscripts when the distinction matters.
+
+\begin{lemma}\label{lem:physical}
+For every word $g$ there are maps $s_{i,g}:P(i)\to P(i^h)$ of semilinear type $\gamma_{i,h}$ implementing the block conjugations and multiplying exactly on words. For a right lift $P=a p_g$ the endpoint maps are $S_i=a_i s_{i,g}$, where $a_i$ is the block of $a$. At a fixed word all these maps can be prescribed independently among invertible maps of the indicated types. The analogous assertions hold for $R=b r_g$ on the left. At an identity word $d$ the actual identity matrix on the right induces the scalar
+\begin{equation}\label{eq:identityword}
+                          c_{i,d}=(p_d^{-1})_i s_{i,d}\in K_i^\times .
+\end{equation}
+On the left use $r_d$ in this formula.
+\end{lemma}
+
+\begin{proof}
+Remove the specified field map on entries. A center-fixing automorphism of a matrix algebra is inner, with implementing matrix unique up to scalar and computable by matrix units by \citep[Lemma~14.26]{YCL}. Do this on generators, use inverse maps at the moved vertices for inverse letters and multiply along words. Thus
+\begin{equation*}
+       s_{i,g}^{-1}a_i s_{i,g}=(p_g^{-1}a p_g)_{i^h},\qquad
+       (a_i s_{i,g})(a'_{i^h}s_{i^h,g'})
+        =a_i(s_{i,g}a'_{i^h}s_{i,g}^{-1})s_{i,gg'}.
+\end{equation*}
+The second identity is the endpoint product rule. An invertible map of the required type followed by $s_{i,g}^{-1}$ gives an invertible linear choice, and the choices assemble in the product algebra. For $d$ the matrix $p_d$ belongs to $A^\times$. Taking $a=p_d^{-1}$ gives a linear endpoint map centralizing a full matrix algebra, hence a scalar. The computation with $r_g$ has the same order of multiplication.
+\end{proof}
+
+\section{Conditions at one vertex}
+
+Several occurrences of the same endpoint need not give the same constraint. We represent them separately as leaves over that vertex. A necessary condition on each occurrence is enough, provided every actual transition satisfies all the conditions with its original endpoint map.
+
+\begin{definition}\label{def:leaf}
+Take a transitive orbit of $u$ vertices on one side as centers. Write $p$ for their common rank and $\ell=[K_i:F]$ for their field degree. Let a transitive set of leaves project equivariantly onto these centers, with $w$ leaves per center. A leaf $z$ over $i$ carries a fixed proper unital $F$-subalgebra $C_z<\End_{K_i}P(i)$ and reference maps $U_{z,g}$ of type $\gamma_{i,h}$ satisfying
+\begin{equation}\label{eq:reference}
+     U_{z,g}^{-1}C_z U_{z,g}=C_{z^h},\qquad
+     U_{z,g}U_{z^h,g'}\in C_z^\times U_{z,gg'},\qquad U_{z,\varnothing}=1 .
+\end{equation}
+For every identity word $d$ require $c_{i,d}\in C_z^\times U_{z,d}$ at every leaf over $i$. It suffices to give the maps on generators, using inverses at the moved leaves and products on words.
+\end{definition}
+
+The variable at $z$ is a coset $C_z^\times V_z$ with $V_z$ an invertible $K_i$-linear map. For every actual transition of word $g$, with its particular endpoint maps $S_i$, require
+\begin{equation}\label{eq:leaf}
+                  C_z^\times V_z S_i=C_z^\times U_{z,g}V'_{z^h}.
+\end{equation}
+Here the prime denotes the new input. The same $S_i$ occurs for all leaves over $i$. Put $v=uw$. For some absolute $D_0$ we shall need the bounds
+\begin{equation}\label{eq:leafsize}
+                \ell p^2\Le\mu,\qquad \ell p^2\sqrt v\Le 2^{D_0s}\mu .
+\end{equation}
+The count $v$ is taken before any pairing of leaves at a center.
+
+\begin{lemma}\label{lem:models}
+Let $D_z(x)$ be the collection at a name $z$ over a center $i$ in a transitive family. Its permitted witnesses use one endpoint map and independent auxiliary maps. Require compatibility for every actual transition \eqref{eq:transition} of word $g$. For each $z$ over $i$ there must be a permitted witness from $D_z(x)$ to $D_{z^h}(x')$ whose endpoint is exactly the given $S_i$. Only the auxiliary maps may vary independently across occurrences of $i$.
+
+Suppose the table of classes under the units is fixed by $H$. Assume we can choose representatives under units, test prescribed words and find witnesses locally, with composition on words and inverses. Suppose the stabilizer at the empty word is the unit group of a computable tuple $F$-algebra whose endpoint coordinate lies in $\End_{K_i}P(i)$. Require that maps between objects conjugate the entire stabilizer algebras and that the scalars of \eqref{eq:identityword} are allowed on the corresponding words. Then projection to the endpoint of a fixed model gives \eqref{eq:reference} and \eqref{eq:leaf}. If its projected algebra is proper, this gives a leaf.
+\end{lemma}
+
+\begin{proof}
+Compatibility makes the collection table equivariant. Use the given unit calculation and Lemma~\ref{lem:rowtable} to choose the model at each name. These models agree across equivalent inputs. Use only the models to choose coordinates and witnesses between them on generators. Write $U_{z,g}$ for the endpoint of a model-to-model witness, and $V_z$ for the endpoint of a witness from the model to the current object.
+
+For a fixed word all maps between the two models form the source stabilizer times any one witness. This follows by composition with its inverse and holds also from the model to the current object at the empty word. By joint unit lifting their projections are the cosets of units of the projected algebra $C_z$. Conjugation and composition give \eqref{eq:reference}.
+
+For a given actual transition take at $z$ the permitted witness with the prescribed $S_i$. Compose the model-to-object map, this witness and the inverse of the new model-to-object map. The resulting map has endpoint $V_z S_i(V'_{z^h})^{-1}$. It is a map between models, giving \eqref{eq:leaf}. Conjugation of an identity-word scalar by the linear model-to-object map leaves it unchanged. For repeated endpoints the table may have allowed independent maps in distinct collections. The actual transition still uses the same $S_i$ in each of them.
+\end{proof}
+
+\begin{lemma}\label{lem:oneleaf}
+One leaf with a proper algebra at each center gives a restriction of the corresponding side in the sense of Definition~\ref{def:side}. It requires local work and no recursive requests.
+\end{lemma}
+
+\begin{proof}
+On the right write the data as $D_i,U_{i,g},V_i$. In the selected orbit require for $(h,a p_g)\in\Pi_A^0$ that
+\begin{equation*}
+                       a_i s_{i,g}\in D_i^\times U_{i,g}
+                       \quad\text{at every selected }i .
+\end{equation*}
+Elsewhere leave all freedom unchanged. At another word $dg$ for $h$ the same actual matrix is $a p_d^{-1}p_{dg}$. Its endpoint becomes $c_{i,d}a_i s_{i,g}$ by \eqref{eq:identityword}. By the scalar condition and \eqref{eq:reference} the model coset becomes $c_{i,d}D_i^\times U_{i,g}$. This proves word independence since any change of word is of this form up to cancellation.
+
+The endpoint product rule and \eqref{eq:reference} give closure under products and inverses. For each generator insert $U_{i,g}s_{i,g}^{-1}$ in its block to obtain a lift, giving full projection. At the empty word the kernel is the unit group of the product of the $D_i$ and the unchanged blocks, tagged by the identity. The product algebra is proper since each selected block shrinks to a proper subalgebra. All tagged lifts normalize it by the conjugation identities.
+
+Choose $y_x$ with blocks $V_i^{-1}$ at selected centers and the identity elsewhere. Membership in $y_x\Pi_A^0$ requires $V_i S_i\in D_i^\times U_{i,g}$. Given an actual transition over $g$ and subsequent maps $T_{i^h}$ over $g'$, the leaf condition gives
+\begin{equation*}
+       V_i S_i T_{i^h}\in D_i^\times U_{i,gg'}
+          \quad\Longleftrightarrow\quad
+       V'_{i^h}T_{i^h}\in D_{i^h}^\times U_{i^h,g'}.
+\end{equation*}
+Taking all selected centers proves \eqref{eq:side}. On the left the computation uses the actual $R$ in the same order since its inverse already occurs in \eqref{eq:transition}.
+\end{proof}

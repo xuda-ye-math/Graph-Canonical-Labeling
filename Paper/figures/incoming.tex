@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[Accent!8,rounded corners=3pt] (2.08,-.36) rectangle (2.92,1.96);
+  \foreach \i/\y in {1/1.60,2/.80,3/0}{
+    \node[gi point,label=left:{$a_{\i}$}] (a\i) at (0,\y) {};
+    \node[gi point,fill=Accent!38] (t\i) at (2.5,\y) {};
+    \node[gi point,label=right:{$b_{\i}$}] (b\i) at (5,\y) {};
+    \draw[gi arrow] (a\i)--(t\i);
+  }
+  \foreach \i/\j in {1/2,2/3,3/1}{
+    \draw[gi arrow] (b\i)--(t\j);
+  }
+  \node[gi label] at (1.2,2.15) {$e$};
+  \node[gi label] at (3.8,2.15) {$f$};
+  \node[gi label] at (2.5,-.75) {Incoming letters};
+  \begin{scope}[xshift=8.1cm]
+    \foreach \i/\x in {1/0,2/.8,3/1.6}{
+      \node[gi label] at (\x,2.2) {$b_{\i}$};
+      \node[gi label] at (-.73,1.6-\x) {$a_{\i}$};
+    }
+    \draw[Ink!70] (-.4,-.34)--(-.4,1.9)--(2,1.9);
+    \foreach \x/\y/\v in {0/1.6/0,.8/1.6/0,1.6/1.6/1,0/.8/1,.8/.8/0,1.6/.8/0,0/0/0,.8/0/1,1.6/0/0}{
+      \ifnum\v=1 \fill[Accent!16] (\x,\y) circle (.26);\fi
+      \node[gi label] at (\x,\y) {$\v$};
+    }
+    \node[gi label] at (.8,-.75) {Equality matrix};
+  \end{scope}
+\end{tikzpicture}

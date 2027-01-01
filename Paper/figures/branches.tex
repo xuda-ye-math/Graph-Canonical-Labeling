@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  old/.style={gi point,minimum size=14pt,text=Ink,font=\small},
+  extra/.style={old,draw=Accent,fill=Accent,text=white},
+  added/.style={draw=Accent,line width=1.05pt,line cap=round}]
+\foreach \j/\captiontext in {0/T,1/A,2/B}{
+  \begin{scope}[xshift=\j*4.65cm]
+    \node[old] (c) at (0,0) {$0$};
+    \node[old] (s) at (-1,0) {$1$};
+    \node[old] (u) at (.8,.73) {$2$};
+    \node[old] (v) at (.8,-.73) {$3$};
+    \node[old] (w) at (2.05,.73) {$4$};
+    \node[old] (z) at (2.05,-.73) {$5$};
+    \draw[gi edge] (s)--(c) (c)--(u)--(w) (c)--(v)--(z);
+    \ifnum\j=1
+      \node[extra] (t) at (1.425,1.64) {$6$};
+      \draw[added] (u)--(t)--(w);
+    \fi
+    \ifnum\j=2
+      \node[extra] (t) at (1.425,0) {$6$};
+      \draw[added] (u)--(t)--(z);
+    \fi
+    \node[gi label] at (.55,-1.38) {$\captiontext$};
+  \end{scope}
+}
+\end{tikzpicture}

@@ -1,0 +1,193 @@
+\chapter{Solvable actions and separation}\label{ch:solvable}
+
+The algebra algorithm of Chapter~\ref{ch:algebras} permits all units of a subalgebra. A group acting on the same vectors may be given instead by permutations and a list of matrices. For solvable groups we can choose points and subspaces in polynomial time even when the permutation degree is large. The construction fixes a tree of summands before taking the subgroups that occur in successive choices.
+
+All vector spaces here are finite dimensional over explicit finite fields of characteristic $p$. An explicit linear action of $H$ on $V$ over $F$ gives generator matrices of a homomorphism $\rho:H\to\GL(V)$. We use row vectors. In a projective action the product law holds up to nonzero scalars, so subspaces have a well-defined action. For a genuine affine action write
+\begin{equation}\label{eq:affine}
+        v^g=v\rho(g)+f(g),\qquad f(gh)=f(g)\rho(h)+f(h).
+\end{equation}
+For an affine action supply $f$ on generators as well as the matrices. In dimension zero return the unique object, the identity and the entire group before any normalization. Use straight-line programs on the original permutation cover to evaluate the actions. For projective classes normalize the first nonzero entry of a representative to one.
+
+\begin{theorem}\label{thm:solvable}
+Let $H$ be a solvable permutation group on an ordered domain. A point under a supplied affine action, or a subspace under a supplied projective action, has a deterministic canonical image with full transporter in polynomial bit time with $p$ charged at value.
+\end{theorem}
+
+\section{The scalar on a chosen line}
+
+A line can have a small orbit while the vector on it has many possible multipliers. We reduce the remaining choice to orbits whose sizes are bounded by the permutation degree. This works for arbitrary groups.
+
+\begin{lemma}\label{lem:scalar}
+In a genuine linear action of a permutation quotient, suppose we have moved a nonzero vector to a canonical line and kept its full stabilizer. A full canonical answer on vectors now takes polynomial time.
+\end{lemma}
+
+\begin{proof}
+Let $v$ be the representative of the line with first nonzero entry one. Write the moved vector as $av$. The line stabilizer, lifted to a subgroup $K$ on the cover of degree $s$, acts by a character $\chi:K\to F^\times$. Starting with $e_0=|K|$, divide by primes in fixed order with repetitions down to $e_j=1$. Trial division through $s$ suffices since the order divides $s!$.
+
+The value $a^{e_0}$ is fixed. After choosing $a^{e_i}$ traverse the orbit of $a^{e_{i+1}}$ under multiplication by $\chi(g)^{e_{i+1}}$ in the current subgroup. Every value is an $\ell$-th root of the selected power for $\ell=e_i/e_{i+1}$, so the orbit has at most $\ell$ points. Choose the least, update $a$ by the actual multiplier and retain the full target stabilizer by Lemma~\ref{lem:index}. The final scalar determines all preceding powers. Lemma~\ref{lem:fiber} therefore gives the full answer. There are at most $\log(s!)$ divisions and powering uses repeated squaring. For $e_0=1$ no step is needed.
+\end{proof}
+
+\section{A fixed decomposition into summands}
+
+Once we choose a line, Lemma~\ref{lem:scalar} chooses a vector on it. We decompose the module so that the stabilizer of each final summand has small projective image there. Consider an absolutely simple module of dimension $m$ over $E$, meaning that it remains simple over an algebraic closure. Fix a chief series $1=N_0\unlhd\cdots\unlhd N_c=H$ and put $A_i=\Span_E\rho(N_i)$. Following \citep[Definition~7.5]{YCL}, call the action homogeneous for this series if each $Z(A_i)$ has dimension one over $E$.
+
+\begin{lemma}\label{lem:solleaf}
+For a homogeneous solvable action the projective image has order at most $m^{10}$. For every subgroup of $H$ one can choose vectors and subspaces with full transporters in polynomial time.
+\end{lemma}
+
+\begin{proof}
+By \citep[Lemmas~7.7 and~7.8]{YCL}, the module is a tensor product with factor dimensions $d_i$ of product $m$. The action is a tensor product of projective actions up to a common scalar. For $d_i>1$, the chief factor $M_i=N_i/N_{i-1}$ acts projectively on the corresponding space, with lifts spanning the full matrix algebra. Conjugation induces the action of $H$ on $M_i$. Solvability makes $M_i$ elementary abelian. The elementary abelian case of \citep[Lemma~7.8]{YCL} gives $|M_i|=d_i^2$.
+
+The conjugation action on $M_i$ is irreducible by minimal normality. Its image together with translations is a solvable primitive permutation group on $M_i$, since a block containing zero is an invariant additive subgroup. Its order is at most $|M_i|^4$ by \citep[Lemma~4.12]{YCL}, since all composition factors are abelian.
+
+In the common kernel of these conjugation actions, a lift on factor $i$ conjugates each representative matrix of $a\in M_i$ to a scalar multiple of itself. The scalar is multiplicative in $a$, since the representative of a product differs from the product by a scalar. There are at most $|M_i|$ such characters, as the image of each basis element of order $r$ has at most $r$ choices. The map from the common kernel to the list of characters is a homomorphism. In its kernel the lifts commute with a spanning set on every factor, and the tensor action is scalar. The projective image therefore has size at most
+\begin{equation*}
+                         \prod_{i:d_i>1}|M_i|^5=m^{10}.
+\end{equation*}
+For any subgroup, traverse the orbit of a subspace or line and use Lemma~\ref{lem:index} to choose the least object with all maps. Apply Lemma~\ref{lem:scalar} for a nonzero vector. Zero is fixed, and the argument includes $m=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:soltree}
+For a solvable permutation group on an absolutely simple module of dimension $m$ over a field of absolute degree $e$, we can construct a tree of summands in polynomial time. Each internal node stabilizer has primitive image of order at most $b^4$ on its $b$ children. The leaves are homogeneous for their full stabilizers. The product of the branching degrees on any path is at most $m$. The absolute field degrees are at most $em$ and every temporary sum has prime-field dimension at most $em^2$.
+\end{lemma}
+
+\begin{proof}
+When some center has dimension greater than one, take the first such $Z(A_i)$ and put $z=\dim_E Z(A_i)$. We recall the splitting construction of \citep[Lemma~7.6]{YCL}. The restriction to a normal subgroup is semisimple since the translates of a simple submodule span the whole irreducible module. Thus the image algebra is semisimple. The primitive central projections form one orbit since the sum over any orbit is invariant. The center is a product of $t$ isomorphic fields of degree $a$ with $ta=z$.
+
+Extend scalars by degree $a$ and take the $z$ split central projections. Absolute simplicity implies transitivity again, so the summands have equal dimensions. Each is absolutely simple under its stabilizer. Otherwise translate a proper nonzero invariant subspace over an algebraic closure to the other summands. Its invariance under the stabilizer makes the translates well defined and their sum contradicts absolute simplicity.
+
+Insert a tree of blocks for this transitive action on $z$ summands using Lemma~\ref{lem:blockforest}, assigning to each block the corresponding direct sum. The child images are primitive and solvable, so have order at most $b^4$ by \citep[Lemma~4.12]{YCL}. At the original summands continue under their full stabilizers, transporting the construction from a reference to its translates. The intermediate direct sums need no simplicity property.
+
+At a genuine split the field degree increases by a factor $a\Le z$ and the dimension is divided by $z$. The intervening branching degrees have product $z$ along a path since sizes are equal at each split into blocks. This proves the product bound and the bound $em$ on field degrees. Even during grouping, relative dimension is at most $m$. Giving the root weight $m$ and dividing equally at each split leaves weight at least one at every leaf. Thus there are at most $m$ leaves and $2m-1$ nodes. The computations of the series, centers and induced actions have polynomial cost by Proposition~\ref{prop:structure} and the algebra algorithms of Chapter~\ref{ch:algebras}.
+\end{proof}
+
+\begin{lemma}\label{lem:solvector}
+On the tree of Lemma~\ref{lem:soltree}, a vector has a polynomial-time full canonical answer under every subgroup of the full node stabilizer.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:solleaf} at a leaf. At an internal node take the kernel $K$ of the current subgroup on its $b$ children. Enumerate the image, of order at most $b^4$, with representatives for the cosets $rK$. After applying $r$, choose the components in fixed order under $K$, retaining the stabilizer of earlier targets and moving the remaining components as well. Each subgroup passed down is contained in the corresponding full child stabilizer. Apply Lemma~\ref{lem:fiber} within a branch and Lemma~\ref{lem:branches} across the cosets.
+
+On return from a field extension apply the witness to the vector in the original coordinates. Scalar extension is injective and equivariant. The number of occurrences of a fixed node is at most the product of the $b^4$ over its ancestors, hence at most $m^4$. Reevaluate actions and compress subgroups on the original cover. The size bounds of Lemma~\ref{lem:soltree} prove the assertion.
+\end{proof}
+
+\section{Affine points and subspaces}
+
+For an affine point we can restrict scalars to the prime field. A subspace requires more information, since its intersection with an invariant subspace and its projection to the quotient need not determine it. The remaining information will itself be an affine point.
+
+The following calculation applies to arbitrary groups. A normal subgroup of the linear kernel can suffice to supply all translations.
+
+\begin{lemma}\label{lem:translations}
+Let a presented group $H$ act as in \eqref{eq:affine} on a nonzero simple $\F_p H$-module $V$. Let $J\unlhd H$ be a given subgroup of $\ker\rho$. If $f(J)\ne0$, translations by $J$ give a full canonical answer for points. Otherwise the affine action descends to $H/J$, with faithful linear part if $J=\ker\rho$. Both reductions take polynomial time with $p$ charged at value.
+\end{lemma}
+
+\begin{proof}
+As in \citep[Lemma~7.4]{YCL}, for $j,j'\in J$ and $g\in H$,
+\begin{equation*}
+              f(g^{-1}jg)=f(j)\rho(g),\qquad f(jj')=f(j)+f(j').
+\end{equation*}
+The additive image is an invariant prime-field subspace, hence all of $V$ or zero. In the full case choose zero and find $j\in J$ with $f(j)=-x$ for the given point $x$. For each generator $g$ of $H$ find $j_g\in J$ with $f(j_g)=-f(g)$. The elements $gj_g$ fix zero and generate modulo $J$. Together with $\ker(f|_J)$ they generate the stabilizer of zero, since this kernel is its intersection with $J$.
+
+For preimages and the kernel impose one prime-field coordinate at a time by translation on $p$ points. After each coordinate the candidates form a coset. Subtract the representative's image and continue under its subgroup. When $f(J)=0$ use the preimage of $J$ as denominator on the existing permutation cover. Matrices and translations on generators are independent of the lift. The transporter pulls back with all of $J$.
+\end{proof}
+
+\begin{lemma}\label{lem:solaffine}
+For a solvable permutation group acting as in \eqref{eq:affine}, a full canonical answer for a point takes deterministic polynomial time with $p$ charged at value.
+\end{lemma}
+
+\begin{proof}
+Restrict scalars to $\F_p$. If the linear part is reducible choose a maximal proper submodule $W$ and first choose the image modulo $W$. Take a fixed linear lift of the selected image as origin in its fiber. The full target stabilizer acts affinely on $W$, so Lemma~\ref{lem:fiber} applies. The dimensions of the simple quotients sum to the original prime dimension. A zero dimensional space needs no choice.
+
+On a simple quotient compute $J=\ker\rho$ by Proposition~\ref{prop:structure}. If $f(J)\ne0$, Lemma~\ref{lem:translations} settles this quotient.
+
+Otherwise $f(J)=0$. For the existence argument pass to the faithful linear image. A trivial image fixes the point. In a nontrivial image a minimal normal subgroup $M$ is elementary abelian. Its linear fixed space is invariant under the whole group, hence zero by faithfulness and simplicity. Therefore $p$ does not divide $|M|$, since a $p$-group has a nonzero fixed vector by counting orbits modulo $p$.
+
+The average of the affine images of any point under $M$ is fixed by $M$. It is unique since the linear fixed space is zero, and normality makes it fixed by the whole group. Compute this point by affine equations on the generators and use it as origin. No listing of $M$ is required.
+
+Over the endomorphism field of the simple module the action is absolutely simple on the same additive set, by the full matrix description of its action algebra. Apply Lemma~\ref{lem:solvector} and translate back. Retain the cover kernel at every step and write the affine actions on remaining fibers in bases of the original subquotients. The costs are polynomial in the original prime dimension and the other input sizes.
+\end{proof}
+
+\begin{lemma}\label{lem:glue}
+For a solvable linear action on $V$ preserving $W$, a full choice of a subspace $U$ reduces to one subspace choice on $W$, one on $V/W$ under the remaining subgroup and polynomial work.
+\end{lemma}
+
+\begin{proof}
+Choose $A=U\cap W$, then $B=(U+W)/W$ in the stabilizer of the first target, updating $U$ throughout. Write $A,B$ for the chosen spaces. Fix a linear section $s:B\to V$ and define
+\begin{equation*}
+          F_U:B\to W/A,\qquad F_U(v)=w+A\quad\text{if }s(v)+w\in U .
+\end{equation*}
+Such $w$ exist and differ exactly by $A$. The map is linear and determines $U$. Every such map occurs, by taking all the indicated pairs.
+
+The current group acts by
+\begin{equation*}
+       F_{U^g}(v^g)= F_U(v)^g+\bigl(s(v)^g-s(v^g)+A\bigr).
+\end{equation*}
+This is an affine action on $\Hom(B,W/A)$ with a correction independent of the map. Composition follows from the bijection with subspaces having these two prescribed data. Apply Lemma~\ref{lem:solaffine} and use Lemma~\ref{lem:fiber} for the full transporter.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:solvable}]
+Lemma~\ref{lem:solaffine} gives the first assertion. For linear actions on subspaces use Lemma~\ref{lem:glue} whenever the module is reducible, choosing an invariant subspace from the action alone. The two smaller dimensions add to the original one. A zero space is immediate.
+
+For a simple module of dimension $u$ over $F$ which is not absolutely simple, let the endomorphism field have degree $a$ over $F$. Extend scalars to that field. The center of the action algebra then splits into $a$ components by the distinct embeddings. The full matrix description gives $a$ invariant absolutely simple summands of dimension $u/a$. Extend the subspace too. Apply Lemma~\ref{lem:glue} to the first summand and the remaining sum, continuing on the quotient. Scalar extension is injective on subspaces by reduced row echelon bases. Apply the returned group element in the original coordinates.
+
+For every absolutely simple summand construct its fixed tree under the full group acting on it before taking further stabilizers. Use the kernel on the children as in Lemma~\ref{lem:solvector}. Within each coset branch apply Lemma~\ref{lem:glue} successively to the first child and the remaining sum, solving the affine problems on return. This makes exactly one subspace call per child in the branch. For every smaller subgroup retain the same tree and apply Lemma~\ref{lem:solleaf} at its leaves.
+
+For initial dimension $m$ over a field of absolute degree $e$, the initial reducible splits have only a linear number of nodes. The first extension on a simple piece gives field degree $ea$ and relative dimensions $u/a$. Lemma~\ref{lem:soltree} bounds temporary sums by $em^2$ prime coordinates and field degrees by $em$. The spaces of graph maps have relative dimension at most $m^2$, hence prime dimension at most $em^3$. The occurrence bound $m^4$ still applies within each fixed tree. Each additional affine calculation has polynomial cost in these sizes.
+
+For a projective action use linear conjugation on $\End_F(V)$ and encode $U$ by the subspace
+\begin{equation*}
+                   \{a\in\End_F(V):\im a\subseteq U\}.
+\end{equation*}
+Its images span $U$ by rank-one maps, including the immediate zero case. The encoding is injective and equivariant for $a\mapsto\rho(g)^{-1}a\rho(g)$ since scalar discrepancies cancel. The single dimension increase is quadratic. The linear result now supplies the full answer.
+\end{proof}
+
+\section{Tests for a commuting perfect group}
+
+After handling solvable actions we will need a way to detect the action of a perfect group in the presence of other changes of coordinates. We record the separation argument of \citep[Lemma~6.28 and Proposition~6.30]{YCL}, including the case where the algebra of allowed changes has a radical.
+
+\begin{definition}\label{def:tests}
+Let $Y,L\Le\Pi$ with $\Pi$ finite, $Y$ perfect and $[Y,L]=1$. Let $\cL$ be a family of subgroups of $L$ with $L\in\cL$. It is separating if for each $D\Le L$ and each surjection $\phi:D\to T$ onto a nonabelian simple group, some $L'\in\cL$ satisfies $\phi(D\cap L')<T$.
+\end{definition}
+
+\begin{lemma}\label{lem:perfectorbit}
+For a separating family in any right action of $\Pi$, if $i^Y\subseteq i^{L'}$ for every $L'\in\cL$, then $Y$ fixes $i$.
+\end{lemma}
+
+\begin{proof}
+Let $O=i^Y$ and let $D$ be its setwise stabilizer in $L$. By commutation every $\ell\in L$ with $i^\ell\in O$ preserves $O$. Hence each $D\cap L'$ acts transitively on $O$. The commuting transitive images of $Y$ and $D$ are regular, since a permutation centralizing a transitive group is determined by the image of one point. They are each other's full centralizers and are isomorphic by the two regular actions and inversion.
+
+Thus the image of $D$ is perfect and each $D\cap L'$ maps onto it by regularity. If $|O|>1$ take a maximal proper normal subgroup of the image to obtain a nonabelian simple quotient. This contradicts Definition~\ref{def:tests}.
+\end{proof}
+
+Let $A\Le\End_F(U)$ be a unital matrix algebra. For $g\in\Pi$ let $s(g)$ be invertible, normalizing $A$, with
+\begin{equation}\label{eq:liftlaw}
+                  s(g)s(h)\in s(gh)A^\times,\qquad B_D=\sum_{\ell\in D}s(\ell)A
+                        \quad(D\Le\Pi).
+\end{equation}
+The law at the identity gives $s(1)\in A^\times$. By normalization each $B_D$ is a unital algebra containing $A$.
+
+\begin{proposition}\label{prop:separation}
+For a separating family as above, if $s(Y)\subseteq B_{L'}$ for every $L'\in\cL$, then $s(Y)\subseteq A^\times$.
+\end{proposition}
+
+\begin{proof}
+For the proof extend to a splitting field $k$ for the centers of the blocks of $A/J(A)$. The ideal $J=J(A)\otimes_F k$ in $A_k$ is nilpotent with split semisimple quotient, so is its radical. The lifts preserve the filtration by $U_kJ^j$. Form the associated graded space
+\begin{equation*}
+                   M=\bigoplus_{j\Ge0}U_kJ^j/U_kJ^{j+1} .
+\end{equation*}
+The kernel of the action of $A_k$ on $M$ contains $J$ and is nilpotent since its elements lower the filtration and $A_k$ acts faithfully on $U_k$. Thus $\bar A=A_k/J$ acts faithfully. In coordinates for its natural modules and their multiplicity spaces write
+\begin{equation*}
+             M=\bigoplus_i X_i\otimes_k Z_i,\qquad
+             \bar A=\bigoplus_i\End_k(X_i)\otimes 1_{Z_i}.
+\end{equation*}
+Each lift normalizes $\bar A$, permuting its primitive central idempotents and their images on $M$. The discrepancies in \eqref{eq:liftlaw} fix those images, giving an action of $\Pi$ on the summands. Express $s(y)$ in $B_{L'}$. It maps summand $i$ onto the nonzero summand at $i^y$ inside the sum over $i^{L'}$. Lemma~\ref{lem:perfectorbit} shows that $Y$ fixes every name.
+
+A lift fixing a summand name acts there as $c_g\otimes d_g$. Indeed an automorphism of the matrix algebra is induced by a basis change on the first space and the commutant acts on the second. The classes of the $d_g$ give a projective representation by \eqref{eq:liftlaw}. For $\ell\in L$ preserving this name, $d_\ell$ commutes with $d_y$ up to a scalar. At fixed $\ell$ that scalar is a character of $Y$, by multiplying the conjugation equations, and so is trivial.
+
+Since $L\in\cL$, expand $s(y)$ in $B_L$. Only elements fixing the name contribute to this diagonal block, so
+\begin{equation*}
+                    c_y\otimes d_y=\sum_\ell b_\ell\otimes d_\ell .
+\end{equation*}
+The right side commutes with $1\otimes d_{y'}$ for all $y'\in Y$. Hence the $d_y$ commute and their projective image is both perfect and abelian. They are scalar. On the graded space the lifts of $Y$ therefore belong to $\bar A^\times$.
+
+Lift these units to $A_k^\times$ by Lemma~\ref{lem:unitlift}. After correction, each lift acts trivially on the graded quotients and still normalizes $A_k$. Such normalizers form a subgroup of a block unitriangular group and are solvable. Their image modulo $A_k^\times$ contains the image of $Y$, which is perfect and hence trivial there. Thus $s(y)\in A_k^\times$. Membership of an $F$-matrix in $A$ is a linear system over $F$, so $s(y)\in A$, and invertibility gives $s(y)\in A^\times$. The splitting field was used only for the proof.
+\end{proof}

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[gi label] (v) at (0,1.7) {$P(v)$};
+\node[gi label] (w) at (4.1,1.7) {$P(w)$};
+\node[gi label] (vp) at (0,0) {$P(v^h)$};
+\node[gi label] (wp) at (4.1,0) {$P(w^h)$};
+\draw[gi arrow] (v)--node[above,gi label] {$M_e$} (w);
+\draw[gi arrow] (v)--node[left,gi label] {$S_v$} (vp);
+\draw[gi arrow] (vp)--node[below,gi label] {$M'_{e^h}\lambda_{e,g}$} (wp);
+\draw[gi arrow] (w)--node[right,gi label] {$S_w$} (wp);
+\end{tikzpicture}

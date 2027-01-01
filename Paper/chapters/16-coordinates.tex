@@ -1,0 +1,243 @@
+\chapter{Lines and tensor coordinates}\label{ch:coordinates}
+
+The cost in Theorem~\ref{thm:light} depends on the largest local order. A matrix group on a space of width $\mathfrak r$ can already have log order of size $\mathfrak r^2$. For lines we treat all large positions at once. This applies to tensor coordinates where the local groups arise from simple sections of the acting group.
+
+\section{One layer of heavy positions}
+
+Use Definition~\ref{def:mixed} and \eqref{eq:heavy}, now allowing the heavy positions to move among positions of the same type. Put $\cL$ equal to the set of light positions. Write $V_i=E_i^{n_i}$ for a local matrix space, with $n_i\Ge1$. A trivial group may always be placed on a binary line, retaining its type and name permutations. We keep the hypothesis on the characteristic only for the heavy positions. We seek the line through $x$ in the space $V$ of the ambient projective action, with coefficient algebra $F1_V$.
+
+\begin{theorem}\label{thm:lines}
+A full answer for $Fx$ under $H$ needs no external requests and has deterministic bit cost
+\begin{equation*}
+                    2^{O(W+u+\mathfrak r^2)}N^{O(1)}.
+\end{equation*}
+\end{theorem}
+
+For each position $\ell_i\Le n_i^2\log|E_i|\Le w_i^2$, including the binary convention on letters. On any remaining light positions \eqref{eq:orderwidth} therefore gives
+\begin{equation*}
+                  a_i\Le\lambda^2,\qquad
+                  h(a_i)\Le1+2\log w_i=O(w_i).
+\end{equation*}
+By Theorem~\ref{thm:light} these positions alone cost $2^{O(W+u)}N^{O(1)}$, even with a general commuting algebra.
+
+When $\cH$ is nonempty the ordered list of all heavy names has orbit size at most
+\begin{equation*}
+                       k^{|\cH|}\Le2^{|\cH|\lambda}\Le2^W .
+\end{equation*}
+By Lemmas~\ref{lem:index} and~\ref{lem:branches} we can pass to their pointwise name stabilizer. Invert the orbit representatives to take left cosets, moving the input in each. Give each heavy name its own type, keeping its entire local group. The smaller ambient product has the required action by restriction.
+
+\begin{definition}\label{def:marked}
+With nonempty $\cH$ and fixed heavy names set $t=12\mathfrak r\lambda^2$. Use all batches $B=\cH\cup I$ for $I\subseteq\cL$ of size at most $t$, including the empty $I$. For the tests of Definition~\ref{def:batchtests} take the ordered frames of at most $4\mathfrak r$ marks on $\cH$ as in Definition~\ref{def:frames}, using vectors and linear forms alone. In $P(U)$ let $L_q$ fix all marks of the frame $q$ and every position of $B\cap\cL$ trivially. These are the tests of \citep[Definition~24.4]{YCL}.
+\end{definition}
+
+The family is invariant. Conjugation transports the marks and preserves trivial fixation on the transported light part, giving the required covariance. An element fixing a frame need not lie in its test subgroup.
+
+\begin{lemma}\label{lem:markedcost}
+The calculation of Proposition~\ref{prop:outertable} for the marked tests takes $2^{O(W+u+\mathfrak r^2)}N^{O(1)}$ bit operations, including its complementary calls.
+\end{lemma}
+
+\begin{proof}
+For the first span $[U]_C$ is just $U$. Use Corollary~\ref{cor:heavy} with $R=Q$ and $R=M$, retaining the actual joint lift in the first calculation. The log order bound for the light projection inside $B$ is $t(\lambda^2+\lambda)=O(\mathfrak r^2+u)$. We need this estimate only inside the batch.
+
+Each mark has at most $2k2^{\mathfrak r}$ choices. Padding the list to $4\mathfrak r$ places gives $2^{O(\mathfrak r^2)}$ frames. Fixing a frame costs at most this count in index. Further trivial fixation costs at most the order of the light projection just bounded. Compute the subgroups by successive point stabilizers on the vector and dual domains and the identity points in the light fibers. In the joint group use the same operations via the batch projection.
+
+There are at most $2^k$ batches. By \eqref{eq:complementary} there are at most $2^{O(u+\mathfrak r^2)}$ complementary calls, all on light positions. Their algebras $D_q$ may be larger than the scalars. By Theorem~\ref{thm:light} each call takes $2^{O(W+u)}N^{O(1)}$ operations, with generators on the original remaining domains and matrices on a subspace. The frame data stay at the caller. There are at most $2^k48^k$ inner tables and one outer table. Each use of Theorem~\ref{thm:listed} has at most $k$ positions, maximum local order at most $2^{\mathfrak r^2}$ and explicit lengths at most $2^{O(u+\mathfrak r^2)}N^{O(1)}$. There is only one layer of heavy positions.
+\end{proof}
+
+\begin{lemma}\label{lem:markedseparation}
+After applying an array witness let $x'$ be the moved vector and $S$ the target stabilizer. A perfect subgroup $Z\Le S$ fixes $Fx'$ if
+\begin{equation}\label{eq:eligible}
+           \sum_{i\in\cH}\operatorname{mov}_{V_i}(Z_i)\Le4\mathfrak r,
+           \qquad |\cL\cap\supp(Z)|\Le t.
+\end{equation}
+Here $Z_i$ denotes the local projection at the fixed heavy name $i$.
+\end{lemma}
+
+\begin{proof}
+Take the batch with light part exactly the light support of $Z$. On a cut letter set the sign is trivial by perfectness. Thus $Z\Le M_B$, and on the span $U=U_B(x')$ Lemma~\ref{lem:batchsupport} gives
+\begin{equation*}
+                 Z\Le P,\qquad s(Z)\subseteq D_*^\times.
+\end{equation*}
+Since $A=F1_U$ these lifts are projective.
+
+At each heavy position mark bases of $[V_i,Z_i]$ and of $(V_i^{Z_i})^\perp$ in the dual, using the natural space for the first basis. These give a frame $q$ by \eqref{eq:eligible}. As in the proof of Lemma~\ref{lem:frameseparation}, for $z\in Z$ and $b\in L_q$ we have
+\begin{equation*}
+                  (z_i-1)(b_i-1)=0,\qquad
+                  (b_i-1)(z_i-1)=0 .
+\end{equation*}
+Trivial fixation on the light part then gives $[Z,L_q]=1$.
+
+For $b\in L_q$ the scalar commutator of $s(z)$ with $s(b)$ is multiplicative in $z$, by scalar cancellation. Perfectness makes it trivial. Thus $s(Z)$ commutes with $D_q$, the span of the $s(b)$. It lies in $D_q$ by $D_*\subseteq D_q$. The perfect abelian projective image of $Z$ is trivial. Hence $s(Z)\subseteq A^\times$. Lemma~\ref{lem:batchsupport} proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lines}]
+Return the direct answer at zero. If $\cH$ is empty apply Theorem~\ref{thm:light}. Otherwise fix the heavy names as above and use Lemma~\ref{lem:markedcost}. For the resulting $S$ let $K$ be the join of the perfect subgroups in \eqref{eq:eligible}. By \citep[Definition~18.13, Lemma~18.14 and Proposition~18.16]{YCL} we can construct $K\unlhd S$ and a solvable subgroup $R\Le S$ satisfying
+\begin{equation*}
+                         [S:KR]\Le2^{O(W)}.
+\end{equation*}
+The construction takes $2^{O(\mathfrak r^2+u)}N^{O(1)}$ bit operations. Here $S$ preserves types and fixes heavy names, acting on regular domains with widths as in \eqref{eq:heavy}. Light support counts nonidentity arrows at fixed names.
+
+To see why the two conditions give one join, fix all light positions outside a proposed support trivially. For a heavy frame with vector spans $U_i$ and dual spans $F_i$ impose
+\begin{equation*}
+                 V_i(g_i-1)\subseteq U_i,\qquad F_i^\perp(g_i-1)=0 .
+\end{equation*}
+These are pointwise fixations of $U_i^\perp$ in the dual and $F_i^\perp$ in the natural space. The last stable derived subgroup of this joint stabilizer has heavy movement bounded by the sum of the dimensions of the two spans. Conversely each group in Lemma~\ref{lem:markedseparation} lies in such a derived subgroup by its basis frame and perfectness. Both $K$ and $R$ can be chosen from $S$ and the ambient data.
+
+By Lemma~\ref{lem:markedseparation} the join fixes $Fx'$. Apply Lemma~\ref{lem:batchrecover} and combine the branches for the heavy names. This gives all the labels and the stated bound.
+\end{proof}
+
+\section{A homogeneous representation}
+
+The line algorithm on a homogeneous module requires an action on positions. The chief layers supply these positions at each coordinate of a fourth tensor power. Different coordinates may use different auxiliary groups, but one element of the original group must move them all. We follow \citep[Chapters~7, 23 and~24]{YCL}.
+
+\begin{definition}\label{def:homogeneous}
+Let $H\in\Gd$ be a permutation quotient, $d\Ge5$, and let $\rho$ be a genuine absolutely simple linear action of $H$ on an $m$-dimensional space $V$ over a finite field $E$, $m\Ge1$. Thus the action remains simple over an algebraic closure. Fix a chief series and its associated algebras as in \citep[Definition~7.5]{YCL},
+\begin{equation*}
+       1=N_0<N_1<\cdots<N_c=H,\qquad
+       M_i=N_i/N_{i-1},\qquad A_i=\Span_E\rho(N_i).
+\end{equation*}
+Call the action homogeneous for this series if every $A_i$ has center $E1_V$. A layer is active if the centralizer of $A_{i-1}$ in $A_i$ has dimension greater than one. At an active nonabelian layer use one slot $v$ for each simple factor $T_v$ of $M_i$. Write $\mu(T)$ for the least index of a proper subgroup and put
+\begin{equation}\label{eq:slotweight}
+                         \Sigma=\sum_v\log\mu(T_v).
+\end{equation}
+Count the original slots with multiplicities, before taking tensor powers or dropping coordinates. Fix all ambient choices from the group and module independently of the vector.
+\end{definition}
+
+\begin{lemma}\label{lem:tensorcoordinates}
+A homogeneous input gives an explicit extension $F/E$ of degree at most $m$ and surjections
+\begin{equation*}
+       \pi_\alpha:(F\otimes_E V)^{\otimes4}\longrightarrow W_\alpha,
+       \qquad \bigcap_\alpha\ker\pi_\alpha=0 ,
+\end{equation*}
+with tensor power over $F$. The number of labels and total target dimension are $(m+2)^{O(1)}$. There is an action of $H$ on the labels with invertible linear transitions satisfying
+\begin{equation}\label{eq:tensortransitions}
+       \pi_\alpha D_{\alpha,g}=\rho(g)^{\otimes4}\pi_{\alpha^g},\qquad
+       D_{\alpha,g}D_{\alpha^g,h}=D_{\alpha,gh}.
+\end{equation}
+All the fixed data and generator transitions can be constructed in $(\Qd N)^{O(1)}$ bit operations.
+\end{lemma}
+
+\begin{proof}
+Use \citep[Lemmas~7.7 and~7.8 and Proposition~7.9]{YCL}. The successive centralizers give tensor factors of dimension $d_i>1$ for the active elementary abelian layers and of dimension $h_v\Ge2$ for the simple slots, with
+\begin{equation*}
+                         \prod_i d_i\prod_v h_v=m .
+\end{equation*}
+The action respects this decomposition up to scalars and permutes slots within a chief layer. The inner simple group acts projectively faithfully and absolutely simply on its factor. Fixed transports to one slot per layer identify the slot arrows projectively with the conjugation image $J_v$ of a slot stabilizer, where
+\begin{equation*}
+                 \Inn(T_v)\Le J_v\Le\Aut(T_v).
+\end{equation*}
+For the sections $T_v$ of $H$ use \citep[Lemmas~4.7 and~4.11 and Proposition~4.18]{YCL}. For $T_v=A_b$ with $b\Ge7$ use the natural $b\Le d$ letters with $A_b\Le J_v\Le S_b$. Otherwise use a list, since $|J_v|\Le|T_v|^2\Le\Qd^{1024}$.
+
+Regroup the fourth tensor power by factors. On elementary abelian layers use the permuted direct sum of lines from \citep[Lemma~7.10]{YCL}. For a layer of exponent $\ell$ an extension of degree $\ell$ suffices. Since the layer has order $d_i^2$ we have $\ell\mid d_i$. A common extension of degree the least common multiple of these primes, or one for no primes, has degree dividing $\prod_i d_i$. Projections to the permuted summands give at most $m^4$ choices.
+
+At an alternating slot with $b\Ge7$, apply \citep[Proposition~7.11 and Lemma~7.12]{YCL} in each of its four copies. Choose the size $j$ and the quotient family once at the representative of the layer. Use it in all four copies and transfer it to other slots by the fixed transports. The label is an ordered quadruple of $j$-subsets with
+\begin{equation*}
+                     j+\log\binom bj\Le32\log h_v .
+\end{equation*}
+There are at most $h_v^{128}$ choices. Call the slot compressed. The union $R_v$ of its four subsets has size $s_v\Le128\log h_v$. The alternating group on the complement of $R_v$ acts projectively trivially on each of the four quotients. Use every such quadruple. The kernels are transported by the slot arrows.
+
+On the other slots apply the rational refinement of \citep[Definition~7.21 and Lemma~23.16]{YCL}, using the listed stabilizer image and the absolutely simple projectively faithful inner action above. For each type it refines, take one nonzero functional on the fourth power over the current field per selected kernel. The kernels have zero intersection and move under all slot arrows, including the outer actions. The number per slot is at most $(h_v+2)^C\Le h_v^{2C}$ for an absolute constant $C$. Any remaining whole fourth power has $\log|T_v|=O(\log\mu(T_v))$ or a large classical model in the coefficient characteristic.
+
+Tensor the local surjections and take all products of labels. Retain a label even when the vector maps to zero. There are at most $m^{132+2C}$ labels and each target has dimension at most $m^4$. Each local map to the direct sum of all its outputs has a left inverse. Tensoring the left inverses proves joint injectivity. Each product projection is surjective.
+
+As in \citep[Lemma~7.20]{YCL}, transporting kernels gives linear transitions. For a linear section $s_\alpha$ use
+\begin{equation*}
+                  D_{\alpha,g}=s_\alpha \rho(g)^{\otimes4}\pi_{\alpha^g}.
+\end{equation*}
+The difference of two sections takes values in the source kernel, which the arrow sends into the destination kernel. This gives the first identity in \eqref{eq:tensortransitions}. Applying it twice and using surjectivity gives the second and invertibility. No scalar is discarded in this calculation. Construct the local lists separately. The cited constructions and linear algebra on these spaces give the stated cost.
+\end{proof}
+
+\section{The group at one coordinate}
+
+A coordinate stabilizer acts projectively through a larger explicit group. We need both the map from the actual stabilizer and a second map onto a subgroup of the larger group. For the line choice the latter map gives positions to which Theorem~\ref{thm:lines} applies. For the scalar choice we return to the former map.
+
+\begin{lemma}\label{lem:coordinatecover}
+At each label $\alpha$ of Lemma~\ref{lem:tensorcoordinates} a permutation group $P_\alpha$ acts projectively on $W_\alpha$. The actual action on lines factors through a computable map
+\begin{equation*}
+                     \varphi:H_\alpha\twoheadrightarrow A_\alpha\Le P_\alpha,
+\end{equation*}
+and we can compute a subgroup $P_\alpha^1\Le P_\alpha$ and a surjection $\theta:\widehat G\twoheadrightarrow P_\alpha^1$. Form the intersection and its preimage
+\begin{equation}\label{eq:actualcoordinate}
+              A_\alpha^1=A_\alpha\cap P_\alpha^1,\qquad
+              \widetilde A_\alpha=\theta^{-1}(A_\alpha^1).
+\end{equation}
+The pullback to $\widetilde A_\alpha$ meets the hypotheses of Theorem~\ref{thm:lines}. Set $u=u_\star$, where
+\begin{equation*}
+                  u_\star=\max(64,129\lceil\log(m+2)\rceil).
+\end{equation*}
+For the least admissible $\mathfrak r$ the parameters satisfy
+\begin{equation}\label{eq:coordinatecost}
+ \begin{aligned}
+       k&\Le129\log m\Le u_\star,\qquad
+       \mathfrak r=O\bigl(r_d+\log(2+\log(m+2))\bigr),\\
+       \log[A_\alpha:A_\alpha^1]+W&=O(\log m+\Sigma).
+ \end{aligned}
+\end{equation}
+Construction with a transversal takes $2^{O(\log m+\Sigma)}(\Qd N)^{O(1)}$ bit operations. Each separate presentation, local list, generator map and coset representative has length $(\Qd N)^{O(1)}$.
+\end{lemma}
+
+\begin{proof}
+These are the formal group and cover of \citep[Definition~7.22, Lemma~7.23 and Proposition~24.8]{YCL}. We spell out which elements they retain. At each compressed slot take the image of the quadruple stabilizer in $J_v$ on $R_v$ and the sign on its complement, omitting a vacuous sign. The kernel is the complementary alternating group, acting projectively trivially on all four quotients. Use transports from the actual $J_v$-orbit of the quadruple to identify copies. For a whole uncompressed slot use $J_v$.
+
+Group by chief layer and, for compressed slots, by quadruple orbit. Allow independent local moves and all permutations within each type to obtain $P_\alpha$. Use regular domains for the listed $J_v$ and a dummy point at an otherwise empty formal slot to show its name permutation. As in the convention following \citep[Proposition~7.24]{YCL}, omit the elementary abelian line factors and the whole types refined to lines from the formal group. At this fixed label their tensor action contributes only a scalar, including the permutations of one-dimensional factors. Their labels still occur in $\alpha$ and their scalars in $D_{\alpha,g}$. These rules give $\varphi$ with the stated projective property.
+
+For the cover put $\lambda_\star=\lceil\log(u_\star+2)\rceil$. At compressed slots with $s_v+2\Ge\lambda_\star$ fix the names individually. If there are $l>0$ of them then $l\Le\log m$ and
+\begin{equation*}
+          \log(l!)\Le l\lambda_\star
+                   \Le\sum_v s_v+2l\Le128\log m+2l ,
+\end{equation*}
+where the sum is over the compressed slots. Within each fixed slot the membership patterns of the four sets partition their union into at most fifteen classes. Keep the independent alternating groups on classes of size at least five. The complementary sign, parities and permutations on smaller classes cost index at most $2(4!)^{15}$ per slot. The retained alternating groups supply the letter sets.
+
+On other compressed slots keep the formal groups with their name permutations. Use permutation matrices on $s_v+2$ binary coordinates, including two sign points fixed when unnecessary. These positions are light, even in odd coefficient characteristic, with local log order at most $1+\log(s_v!)=O(\lambda_\star^2)$.
+
+At a whole uncompressed slot with $\log|T_v|=O(\log\mu(T_v))$, remove the local group at log index at most $2\log|T_v|$ and keep a trivial binary position. On the other whole slots retain the inner group and take its listed classical cover in the coefficient characteristic. The cited cover proposition gives weight $O(\log\mu(T_v))=O(r_d)$ and log index $O(\log\mu(T_v))$. In both cases retain permutations of copies, using identical local models. Only positions with these classical covers can be heavy. Disjoint slot moves have commuting lifts on separate tensor factors. For alternating groups inside one slot the scalar commutators vanish by perfectness.
+
+There are at most $128\log m$ letters and at most $\log m$ other positions. Adding the weights and log indices gives \eqref{eq:coordinatecost}, since the index inside $A_\alpha$ is bounded by the ambient index. At $m=1$ there are no positions.
+
+For the intersection in \eqref{eq:actualcoordinate} traverse right cosets in $A_\alpha$, identifying $g,g'$ exactly when $g(g')^{-1}\in P_\alpha^1$. Membership tests are the prescribed slot restrictions. Lemma~\ref{lem:index} gives the intersection and the transversal with polynomial cost in the index and individual lengths. Lift the resulting generators of $A_\alpha^1$ under $\theta$ and include the entire kernel, generated by the independent local cover kernels. The individual size bounds of the cover proposition include the regular domains. These calculations keep the relations in the actual image even when the ambient group has other composition factors.
+\end{proof}
+
+\begin{lemma}\label{lem:coordinatevector}
+A vector $z\in W_\alpha$ under $H_\alpha$ with its genuine transitions admits a full canonical answer in $2^{O(\Sigma)}(\Qd N)^{O(1)}$ bit operations without external requests.
+\end{lemma}
+
+\begin{proof}
+Return the direct answer at zero. For $Fz$ invert the right coset representatives of Lemma~\ref{lem:coordinatecover} to get $tA_\alpha^1$. Move the line by $t$ and use Theorem~\ref{thm:lines} under $\widetilde A_\alpha$ in this branch. All lifts of a given element agree on lines. Elements of $\ker\theta$ may move marks on the heavy positions. They were included in the calculation and preserve every output line.
+
+For the full transporting set $T_t$ in the covering group, the line transporter in $A_\alpha^1$ after the move by $t$ is precisely $\theta(T_t)$. Every allowed element lifts. Apply Lemma~\ref{lem:branches}. The entire transporter in the original group is
+\begin{equation*}
+                \varphi^{-1}\Bigl(\bigcup_{t\ \mathrm{winning}}t\theta(T_t)\Bigr).
+\end{equation*}
+The union is a coset in $A_\alpha$. Lift it by Lemma~\ref{lem:presentation}. The kernel $\ker\varphi$ may act by nontrivial scalars on the line.
+
+Move $z$ by the true $D_{\alpha,g}$ of any resulting label. Apply Lemma~\ref{lem:scalar} with the target line stabilizer in $H_\alpha$, using the basis with first nonzero entry one. This basis need not itself be reachable. The choice of multiplier in the actual orbit gives the full answer by Lemma~\ref{lem:fiber}. The cost follows from \eqref{eq:coordinatecost} since
+\begin{equation*}
+       \log[A_\alpha:A_\alpha^1]+W+u_\star+\mathfrak r^2
+                 =O(\Sigma+\log(m+2)+r_d^2).
+\end{equation*}
+Here $m\Le N$ and $[F:E]\Le m$. The transversal count and cost per branch multiply just once.
+\end{proof}
+
+\section{One table on the original group}
+
+We have chosen each coordinate with its scalar. It remains to use a single element on all the coordinates. Once their table is fixed, recovering the original vector will require a choice among at most four vectors.
+
+\begin{proposition}\label{prop:homogeneoustable}
+A vector in a homogeneous input has a full canonical answer at local cost $2^{O(\Sigma)}(\Qd N)^{O(1)}$ with at most one table request on $H$ as in Theorem~\ref{thm:tables}. The table has $(m+2)^{O(1)}$ rows with one record each and length $(\Qd N)^{O(1)}$.
+\end{proposition}
+
+\begin{proof}
+For the fourth tensor power take the rows
+\begin{equation*}
+                   (\alpha,z_\alpha),\qquad z_\alpha=x^{\otimes4}\pi_\alpha .
+\end{equation*}
+By \eqref{eq:tensortransitions} the array is equivariant. Move each name to the first one in its orbit by an actual transition, then apply Lemma~\ref{lem:coordinatevector} in that stabilizer. Store the named target and the coset back to the source as in Lemma~\ref{lem:encode}, keeping the reference name even for zero.
+
+Submit one table under $H$ with the original label action. The polynomial number of rows fits the local cost. Only coordinate values, names and compressed permutation data on the original cover are needed. Local lists and earlier branch data stay with the caller.
+
+Apply a realizing label of the table to $x$ over $E$, giving $y$. By injectivity of the records and joint injectivity of the projections the table target determines $y^{\otimes4}$, with target stabilizer $S=H_{y^{\otimes4}}$. Return the direct answer at zero. Otherwise take an $E$-linear form $\eta$ with $\eta(y)=1$ and extend it to $F$. For any other $y'$ in this fiber contract the last three factors of the equal fourth powers to get
+\begin{equation*}
+                             y=\eta(y')^3y'.
+\end{equation*}
+Thus the two vectors differ by a fourth root of unity in $E$, also in characteristic two. The orbit $y^S$ has at most four points. Traverse it, take its least member and recover the stabilizer by Lemma~\ref{lem:index}. Lemma~\ref{lem:fiber} restores the initial table witness and gives all transporters. This last choice is made on the original vector over $E$.
+\end{proof}

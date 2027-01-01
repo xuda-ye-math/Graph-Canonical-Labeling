@@ -1,0 +1,331 @@
+\chapter{Subspaces at fixed positions}\label{ch:cyclic}
+
+A direct product can act at many positions without permuting their names. Even then its subgroup need not allow a change at a single position. For instance the diagonal subgroup of two equal groups requires the same change in both. We retain the actual subgroup in the answer, even when we can choose an image by computing with smaller spaces or quotients.
+
+\section{The two subspace problems}
+
+The next three chapters treat named positions as in \citep[Definition~19.1]{YCL}. A single vector can generate a subspace of large rank. Stacking its basis would multiply the ambient dimension by that rank. We will bound the sum of these products over smaller ordinary problems by the prime dimension of the original space.
+
+\begin{definition}\label{def:namedlabels}
+Let $P$ be a solvable permutation group on an ordered domain $\Omega$. Let $G_1,\ldots,G_s$ be individually listed groups, represented by their regular permutations. We are given joint generators for
+\begin{equation*}
+                        H\Le P\times\prod_{i=1}^s G_i .
+\end{equation*}
+The positions have fixed names. A label is an element of $H$. Give an explicit finite field $F$ of characteristic $p$, a space $V$ over $F$ and a projective right action of $H$ on $V$ by generator lifts. On a nonzero space write
+\begin{equation*}
+            \rho(1)=1,\qquad
+            \rho(g)\rho(h)=\omega(g,h)\rho(gh),\qquad \omega(g,h)\in F^\times .
+\end{equation*}
+Only $H$ needs an action. The size counts the individual lists, the domains, the field degrees, the matrices and $p$ at value. The \emph{prime dimension} is $m=\dim_{\F_p} V$.
+\end{definition}
+
+In the \emph{cyclic problem} also give a unital algebra $C\Le\End_F(V)$ commuting elementwise with the lifts. The input $x\in V$ represents the cyclic subspace $X=xC$. The action $X^g=X\rho(g)$ is genuine. Choose a canonical image $X^*$ for this action, with the entire transporter
+\begin{equation*}
+                  T_H(X,X^*)=\{g\in H:X^g=X^*\}=H_X h_0=h_0 H_{X^*}.
+\end{equation*}
+Return also a generator $x^*$ depending only on $X^*$ and the fixed data, with $c_0\in C^\times$ such that $x\rho(h_0)c_0=x^*$ for the lift used. In particular the chosen generator must be constant under changes $x\mapsto x\rho(g)c$, $c\in C^\times$.
+
+In the \emph{ordinary problem} choose a canonical image of a subspace under $H$ with all transporting labels. There is no extra motion by units. At the zero subspace return the whole label group. On a zero space use the unique linear map and the trivial unit group.
+
+\begin{definition}\label{def:named}
+At \emph{named matrix positions} the listed groups are faithful matrix groups $G_i\Le\GL_{a_i}(q_i)$, $a_i\Ge1$, with $q_i$ powers of $p$. Omit trivial zero-dimensional positions. Put
+\begin{equation}\label{eq:namedweights}
+       w_i=a_i\lceil\log q_i\rceil,\qquad W=\sum_i w_i,\qquad
+       \mathfrak r\Ge\max\bigl(\{3,\lceil\log(s+2)\rceil\}
+                              \cup\{w_i:1\Le i\Le s\}\bigr).
+\end{equation}
+Take an integer $\mathfrak r$, say the least allowed. The empty product has $W=0$. Auxiliary representations may have central kernels where specified. Labels still belong to the actual subgroup.
+\end{definition}
+
+\begin{theorem}
+At named matrix positions\label{thm:named} cyclic and ordinary problems have deterministic bit cost
+\begin{equation*}
+                            2^{O(W+\mathfrak r^2)}N^{O(1)} .
+\end{equation*}
+The answers include one transporter and generators for both stabilizers, and in the cyclic case the fixed generator and a correcting unit.
+\end{theorem}
+
+The proof ends in Chapter~\ref{ch:widths}. For comparison, enumerating the joint image on all the listed positions by the bound $|\GL_{a_i}(q_i)|\Le q_i^{a_i^2}$ would allow an exponent of order $\mathfrak r W$.
+
+\section{Changing coordinates and labels}
+
+Use the presentations of Lemma~\ref{lem:presentation} and reduced bases in fixed coordinate order, transposing first for column spaces. Compute generator matrices by membership programs, dividing a projective matrix by its first nonzero entry when needed. Decompositions and sections may depend on a target already chosen. They must be independent of the temporary transporter to that target.
+
+\begin{lemma}\label{lem:cycliccoordinates}
+A cyclic image subspace and one attaining label suffice to choose its generator and recover a correcting unit in polynomial time. The same holds in invariant subquotients for the coefficients and lifts. After choosing an intermediate cyclic target, one may keep its whole label stabilizer even when its different elements require different correcting units.
+\end{lemma}
+
+\begin{proof}
+For a cyclic target $T$ put $J=\rad C$. Decompose $T/TJ$ over $C/J$. On a block $\Mat_e(K)$ use arrays with $z$ rows and $e$ columns, acted on by right multiplication. A generator has column span $K^z$, so $z\Le e$. Choose $[I_z\ 0]$ in each block, and lift by a fixed linear section to $t\in T$. The equality $T=tC+TJ$ implies $T=tC+TJ^j$ for every $j\Ge1$ by substitution. Nilpotence gives $T=tC$.
+
+By Lemma~\ref{lem:unitlift} the generators of $T$ are exactly $tC^\times$. From $X\rho(h_0)=T$ find $c_0$ with $x\rho(h_0)c_0=t$. For an image algebra first compute the unit there and lift it through the algebra epimorphism. A scalar change on the label lift is absorbed by the inverse scalar on the unit.
+
+In positive dimension use the multiplication on $H\times C^\times$ given by
+\begin{equation}\label{eq:correctedpair}
+                   (g,c)(h,d)=(gh,\omega(g,h)cd).
+\end{equation}
+Associativity of the lifts gives the scalar identity for this group law. It acts by $x\mapsto x\rho(g)c$. The stabilizer of $t$ projects onto $H_T$ by the unit calculation and its kernel consists of the units in $1+\{b\in C:tb=0\}$. Keep the projected subgroup and recompute corrections as needed. The corrections need not form a homomorphism.
+\end{proof}
+
+\begin{lemma}\label{lem:stack}
+An ordinary problem of rank $k>0$ in prime dimension $m$ needs one cyclic problem of prime dimension $km$ with the same labels. Both the image and all transporting labels are recovered from the answer.
+\end{lemma}
+
+\begin{proof}
+As in \citep[Lemma~19.3]{YCL} put a row basis of the subspace $Z$ in $V^{\oplus k}$, using the same lift on every copy and the full matrix algebra on the copies to take linear combinations of the rows. This algebra commutes with the lifts and the cyclic subspace is exactly $Z^{\oplus k}$, independently of the basis. Projection to the first copy recovers $Z$ and commutes with the labels.
+\end{proof}
+
+\begin{lemma}\label{lem:changecover}
+Let $L$ act through a supplied epimorphism $\pi:L\to L'$ and let $\alpha:\widetilde L\to L'$ be a second epimorphism, all in permutation presentations. An image and full transporter under $D\Le L$ can be obtained by pulling the action of $\pi(D)$ back to $\widetilde D=\alpha^{-1}(\pi(D))$. The transfer uses polynomial time apart from this call and preserves the dimension for points and subspaces.
+\end{lemma}
+
+\begin{proof}
+The reachable points coincide, and for each $x,y$,
+\begin{equation*}
+              T_D(x,y)=(\pi|_D)^{-1}\bigl(\alpha(T_{\widetilde D}(x,y))\bigr).
+\end{equation*}
+Every image label lifts to $\widetilde D$ and all lifts give the same action. Project the answer and take all preimages in $D$. Lemma~\ref{lem:presentation} applies since every preimage here is for a subgroup of the known image or its coset. The canonical choice may depend on the fixed cover and $D$. Only $\widetilde D$ needs to act in the new calculation.
+\end{proof}
+
+\section{Tables with few permutations of the rows}
+
+We will use small permutation images on some lists of subspaces. The objects in the rows can have much larger orbits. A full answer in the stabilizer of one row permits us to perform all the row calculations before enumerating any permutations of the list.
+
+\begin{lemma}\label{lem:namedcosets}
+For $A,B\Le H$ and $z\in H$ we can canonize $Az$ under right translation by $B$, with all transporting elements of $B$, in polynomial time in the data of Definition~\ref{def:namedlabels}.
+\end{lemma}
+
+\begin{proof}
+Use the right action $(a,b):z\mapsto a^{-1}zb$ of $A\times B$. At position $i$ enumerate the image of the current subgroup in $G_i^2$, of size at most $|G_i|^2$. Choose the least reachable coordinate, apply a joint lift to all coordinates and retain the full preimage of its stabilizer. By Lemma~\ref{lem:fiber} we pay a sum of local enumeration costs.
+
+For the last coordinate $f\in P$ write $a,b$ for the projected permutations. The graph moves to
+\begin{equation*}
+                  \{(\omega^a,(\omega^f)^b):\omega\in\Omega\},
+\end{equation*}
+the graph of $a^{-1}fb$. The actual remaining image in $P^2$ is solvable. Apply Theorem~\ref{thm:solvable} to the binary indicator vector on $\Omega^2$ and pull back the full pair transporter with the kernel of the projection.
+
+For the resulting $c\in AzB$ take $Ac$. Changing the representative $z$ preserves the pair orbit. A label $b\in B$ carries $Az$ to $Ac$ precisely when $a^{-1}zb=c$ for some $a\in A$. Project the whole pair answer to $B$.
+\end{proof}
+
+\begin{lemma}\label{lem:namedtable}
+Suppose $L\Le H$ acts on an explicit row set and transports objects with their row names by a genuine action. A table has one object per row. Assume a given label can be applied in polynomial time, standard named objects have fixed comparable encodings and the row permutation image has order at most $D$. The objects may be classes if the action respects the equivalence. After one full canonical answer per source row in a reference row stabilizer, one can canonize the table with all its transporters in time polynomial in $D$, the explicit data and the row answers.
+\end{lemma}
+
+\begin{proof}
+In each orbit fix a reference row and a canonical procedure for its stabilizer. Move each named object there and apply this procedure. For a standard named target $a$, total transporter $h$ and final stabilizer $L_a$, Lemma~\ref{lem:encode} gives the faithful record with tag $(a,L_a)$ and coset $L_a h^{-1}$. Movement preserves the tag and right translates the coset. The first row transporter has no effect on the code.
+
+Enumerate the attainable row permutations with one actual lift each. In the kernel on rows process the moved records in fixed row order by Lemma~\ref{lem:namedcosets}, restricting each time to the target stabilizer in the current subgroup. The left subgroup of each record stays fixed. Use the same kernel procedure across branches and combine all ties by Lemma~\ref{lem:branches}. Decode the records or apply a winning transporter to the original table. Each row calculation is used for all row permutations.
+\end{proof}
+
+\section{Decomposing a subspace}
+
+A cyclic subspace can have large dimension even though we specify it by just one vector. We will reduce it to ordinary problems with a bound on the sum of the products of rank and prime dimension. First we develop the affine and ordinary reductions used in that argument.
+
+\begin{definition}\label{def:charge}
+For a space of dimension $n$ over $K$ of characteristic $p$ put $m=n[K:\F_p]$. Charge $m$ for a cyclic problem, $km$ for an ordinary subspace of rank $k$ and $m$ for a point of a genuine affine action. An \emph{irreducible ordinary request} is on a nonzero space with no proper nonzero subspace over the current field invariant under all projective lifts. A zero charge needs no request. Count every call, including different branches. Each call asks for a canonical image and all transporting labels in the current subgroup.
+\end{definition}
+
+\begin{lemma}\label{lem:namedaffine}
+Under Definition~\ref{def:namedlabels} an affine point reduces to irreducible ordinary requests without increasing total charge. Only lines on simple genuine linear modules are needed. All other work is polynomial.
+\end{lemma}
+
+\begin{proof}
+Use prime coordinates and write the action as $v^g=vR_g+f(g)$ as in \eqref{eq:affine}. Take a submodule $T$ for the linear part with simple quotient. Canonize the quotient point first and apply a successful label to the whole vector. If $z$ is a fixed section value of the chosen quotient target, the moved point is $z+w$ with $w\in T$. Its quotient stabilizer acts on $T$ by
+\begin{equation*}
+                     w\longmapsto wR_g+zR_g+f(g)-z .
+\end{equation*}
+The offset belongs to $T$ and the origin uses only the quotient target. Continue by Lemma~\ref{lem:fiber}. The dimensions of the successive simple quotients sum to the initial prime dimension.
+
+On a simple quotient compute the linear kernel $J$ by Proposition~\ref{prop:structure}. If $f(J)\ne0$ apply Lemma~\ref{lem:translations} to get the full answer on the quotient.
+
+When $f(J)=0$ the action descends to the linear image. Test for a common fixed point by linear equations on generators. In its absence the descended cocycle is nonprincipal. We have a simple prime-field module and a subgroup of a solvable factor times individually listed groups. Thus by \citep[Lemma~7.36]{YCL} the affine action factors through the actual image on one listed coordinate. Find one by testing projection kernels. Enumerate that image, choose the least reachable point and pull back all attaining labels, including the kernel. This case is impossible with no listed coordinates.
+
+If there is a common fixed point choose one by a fixed linear solver and subtract it. Zero is finished. For a nonzero vector canonize its line on the simple module. Move the vector by a successful label and impose its scalar in the full line stabilizer on the original labels by Lemma~\ref{lem:scalar}. Undo the change of origin and combine the transporters by Lemma~\ref{lem:fiber}. The line charge is the prime dimension of this quotient.
+\end{proof}
+
+\begin{lemma}\label{lem:ordinary}
+An ordinary problem reduces to irreducible ordinary requests with no increase in total charge and with polynomial additional work. The requests arise either by invariant subspaces and quotients over the given field, or through the affine calculation of Lemma~\ref{lem:namedaffine}.
+\end{lemma}
+
+\begin{proof}
+In the reducible case fix a proper nonzero invariant subspace $B$ of the lift algebra. For the input subspace $X$ canonize $(X+B)/B$ in $V/B$, apply a transporter and canonize the intersection with $B$ in the full target stabilizer. Write $A,T$ for the quotient and intersection targets, and $X$ for the twice moved space.
+
+In the inverse image of $A$ modulo $T$, projection onto $A$ has kernel $B/T$. Its restriction to $X/T$ is an isomorphism. The inverse is a section, and $X$ is determined by that section as the preimage of its range. Select a linear section from the fixed spaces alone. Relative to this origin the section for $X$ is a point on the affine space with difference space $\Hom_F(A,B/T)$. A lift acts inversely on the argument of a section and directly on its value. Scalars cancel, giving a genuine affine action. Lemma~\ref{lem:namedaffine} applies. With the projections fixed, sections agree exactly when the subspaces agree. Use Lemma~\ref{lem:fiber} throughout.
+
+Set $n=\dim_F V$, $\ell=\dim_F B$, $k_1=\dim_F A$, $k_2=\dim_F T$ and $k=k_1+k_2$. In units of $[F:\F_p]$ the total is
+\begin{equation*}
+     k_1(n-\ell)+k_2\ell+k_1(\ell-k_2)
+         =k_1 n+k_2(\ell-k_1)\Le kn,
+\end{equation*}
+as in \citep[Lemma~19.5]{YCL}. Recurse on the two ordinary parts, omitting zero ranks. Their ambient dimensions add to the previous one and both decrease, so the number of splits is polynomial.
+\end{proof}
+
+\section{A cyclic subspace one layer at a time}
+
+The ordinary reduction charges the rank. To avoid charging the full rank of a cyclic subspace we will extract one column span and one affine point in each matrix block of a layer. The pure unit orbit has to be determined by these data, since the whole stabilizer of that orbit is needed at the next layer.
+
+\begin{definition}\label{def:cycliclayer}
+Put $J=\rad C$, $V_i=VJ^i$. Suppose a target cyclic subspace $X_i$ in $V/V_i$ has been chosen. Fix its generator by Lemma~\ref{lem:cycliccoordinates} and lift it by a fixed linear section to $a$. Put $H_0=H_{X_i}$. At $i=0$ we have $V_0=V$, $a=0$. In the step to $V/V_{i+1}$ write
+\begin{equation*}
+ \begin{aligned}
+      B&=V_i/V_{i+1},& I&=\{c\in C:ac\in V_i\},\\
+      W_0&=a(I\cap J)\bmod V_{i+1},&
+      \bar B&=B/W_0,\qquad \bar C=C/J,\qquad \bar I=(I+J)/J .
+ \end{aligned}
+\end{equation*}
+The label to the prefix $X_i$ and a correcting unit give a current generator $w\equiv a\bmod V_i$. A corrected lift over $g\in H_0$ is $\rho(g)c_g$ with $c_g\in C^\times$ and $a\rho(g)c_g\equiv a\bmod V_i$. It is pure when the label is the identity.
+\end{definition}
+
+\begin{lemma}\label{lem:offset}
+Within an input orbit the possible aligned generators form one orbit of the corrected lifts in $a+B$. The pure orbits there correspond bijectively to cyclic subspaces in $V/V_{i+1}$ with prefix $X_i$. After factoring out translations by $W_0$ one can choose coordinates $z\in\bar B$ from the prefix alone in which the pure action is right multiplication by
+\begin{equation*}
+                         (1+\bar I)\cap\bar C^\times .
+\end{equation*}
+Every corrected lift acts affinely in these coordinates, with offset fixed by all pure corrections.
+\end{lemma}
+
+\begin{proof}
+Use the fiber of \citep[Definition~19.6 and Lemma~19.7]{YCL}. The pairs giving corrected lifts form a subgroup for \eqref{eq:correctedpair}. It maps onto $H_0$ by Lemma~\ref{lem:cycliccoordinates} and has kernel $(1+I)\cap C^\times$. Two aligned vectors in one orbit are connected by a corrected pair since reducing their equation modulo $V_i$ gives its defining condition. Conversely a corrected pair keeps the prefix generator fixed. At identity label the same argument shows that two aligned vectors generate the same cyclic subspace precisely when they belong to one pure orbit. Every cyclic subspace with this prefix has an aligned generator by unit lifting.
+
+We have $BJ=0$. For $c\in C$,
+\begin{equation*}
+       ac\in V_i\quad\Longleftrightarrow\quad
+       a\rho(g)c_g c\in V_i\quad\Longleftrightarrow\quad ac_g c\in V_i,
+\end{equation*}
+by the prefix condition, commutation with $C$ and invariance of $V_i$. Thus $c_g I=I$ and $c_g(I\cap J)=I\cap J$. The right ideal $I\cap J$ maps to a right submodule $W_0$ preserved by $\rho(g)$ since $(a\rho(g)c_g-a)(I\cap J)\subseteq V_{i+1}$. The units $1+(I\cap J)$ translate $a+B$ by exactly $W_0$.
+
+On the quotient we have a well-defined right module map
+\begin{equation*}
+                  \bar I\longrightarrow\bar B,\qquad
+                  \bar c\longmapsto ac+W_0\quad(c\in I).
+\end{equation*}
+By semisimplicity it extends to the regular right module $\bar C$. Solve the extension equations in fixed coordinates and let $u$ be its value at $1$. Put
+\begin{equation*}
+                           z=(w-a)+W_0+u.
+\end{equation*}
+Right multiplication by a unit $1+c$ with $c\in I$ changes $w-a$ by $(w-a)c+ac$. The last term becomes $u\bar c$, giving $z\mapsto z(1+\bar c)$. All the indicated residue units lift since invertibility modulo $J$ suffices. A corrected lift acts affinely with linear part induced by $\rho(g)c_g$. The pure group is normal and fixes zero in the new coordinates, so it fixes every image of zero as well.
+\end{proof}
+
+\begin{lemma}\label{lem:twocolumns}
+In a block $\Mat_e(K)$ of $\bar C$ write its summand of $\bar B$ as arrays of $z_0$ rows and $e$ columns. A pure orbit in this block can be canonized by an ordinary and a genuine affine problem of total charge at most $z_0e[K:\F_p]$. We get a target array and all transporting labels in the current subgroup of $H_0$.
+\end{lemma}
+
+\begin{proof}
+As in \citep[Lemma~19.8]{YCL}, the right ideal $\bar I$ on the block consists of matrices with all columns in a common subspace of $K^e$. Matrix units can move a single column into any position. In a fixed basis taking this subspace to the first $k$ coordinates the pure group is
+\begin{equation*}
+             \Bigl\{\begin{pmatrix}A&D\\0&1\end{pmatrix}:
+                     A\in\GL_k(K),\quad D\in\Mat_{k\times(e-k)}(K)\Bigr\}.
+\end{equation*}
+By Lemma~\ref{lem:offset} the residue of $c_g$ preserves the same column subspace. Denote its lower right block by $E_g$. The uncorrected lift commutes with $\bar C$, hence fixes each block name and acts by left multiplication by one invertible matrix $L_g$ over $K$ on all columns. The maps $u\mapsto L_g u$ give a projective right action on columns, written on rows as $u^{\mathsf T}\mapsto u^{\mathsf T}L_g^{\mathsf T}$.
+
+Write the current array as $[U,V']$ with $k$ columns in $U$. If $k=e=1$ and $|K|=2$ the pure group is trivial here. The corrected action gives a genuine affine problem on the whole column. Its charge is the claimed one.
+
+In all other cases an offset fixed under the pure group has zero first $k$ columns. For $0<k<e$ vary $D$ freely. For $k=e>0$ the full linear group has no nonzero fixed row outside the exception. For $k=0$ this is vacuous. Write the offset as $[0,f_g]$. Varying the pure correction after a fixed corrected lift gives exactly
+\begin{equation*}
+                    [L_g U A',\ L_g V'E_g+L_g U D'+f_g],
+\end{equation*}
+with $A'$ arbitrary invertible and $D'$ arbitrary. The invertible upper left block of the chosen correction permits both independent choices.
+
+The pure orbit is determined by the column span of $U$ and the columns of $V'$ modulo that span. Indeed two first arrays with the same span are related by invertible column operations by matching bases of the kernels and then complements. The free block $D'$ can add any column in the first span at every remaining position. These conditions are also necessary by the displayed action.
+
+First canonize the column span of $U$ and apply a successful label with a correcting unit. With $S$ the chosen span, its full label stabilizer acts on the remaining coordinate by
+\begin{equation*}
+          [V']\longmapsto [L_g V'E_g+f_g]\qquad
+                     \text{in }(K^{z_0}/S)^{e-k}.
+\end{equation*}
+The expression is independent of the chosen corrected lift and the column representatives. For fixed $S$ every tuple of classes occurs, so the action on pure orbits gives the group law on this affine space. Use Lemma~\ref{lem:fiber} for the two coordinates. A target array uses a fixed basis of $S$ padded with zero columns and fixed section values for the remaining classes. For $j=\dim_K S\Le k$ the total charge is
+\begin{equation*}
+           \bigl(z_0 j+(z_0-j)(e-k)\bigr)[K:\F_p]\Le z_0 e[K:\F_p].
+\end{equation*}
+A zero-dimensional summand needs no calculation. Outside the exceptional case, $k=0$ or $k=e$ gives an empty first or second calculation, respectively.
+\end{proof}
+
+\begin{proposition}\label{prop:primedimension}
+A cyclic problem of prime dimension $m$ reduces to irreducible ordinary requests in actual label subgroups with total charge at most $m$. The additional deterministic work is polynomial. All answers are recovered on the original labels.
+\end{proposition}
+
+\begin{proof}
+Start at the zero quotient in Definition~\ref{def:cycliclayer}. On each layer use Lemma~\ref{lem:offset} and process the blocks of Lemma~\ref{lem:twocolumns} in fixed order. Pure units of the residue algebra can be chosen independently across blocks since $\bar I$ splits over central idempotents. The labels preserve the names. Keep the entire label stabilizer of each chosen block orbit. Apply a corrected lift of a successful label to the other blocks. Lemma~\ref{lem:fiber} on the product of the pure orbit coordinates shows that any such choice leaves the same orbit of remaining data.
+
+Combine the target arrays, subtract $u$, lift through the fixed section of $B\to\bar B$ and add $a$. This is attainable since the residue units lift and pure translations remove the remaining $W_0$ error. Its cyclic subspace gives $X_{i+1}$. The label stabilizer obtained is exactly that of $X_{i+1}$ within $H_0$ by the description of the pure orbits. It is also the full stabilizer in $H$ since every label stabilizing $X_{i+1}$ stabilizes $X_i$.
+
+For a chosen transporter of the new prefix find the unit anew by Lemma~\ref{lem:cycliccoordinates} in $V/V_{i+1}$. Before the next step select the generator from $X_{i+1}$ itself. At the final layer this gives the answer in $V$.
+
+The charge at layer $i$ before decomposing its ordinary and affine problems is at most $\dim_{\F_p}\bar B_i$, where the subscript denotes the quotient at that layer. Lemmas~\ref{lem:namedaffine} and~\ref{lem:ordinary} do not increase the sum. Thus
+\begin{equation*}
+             \sum_i\dim_{\F_p}\bar B_i
+                  \Le\sum_i\dim_{\F_p}(V_i/V_{i+1})=m .
+\end{equation*}
+The radical vanishes in at most $1+\dim_F C$ powers. The decompositions, corrections, restrictions and fixed sections use polynomial time. This gives the dimension estimate of \citep[Proposition~19.9]{YCL} for a canonical choice with its whole transporter.
+\end{proof}
+
+\section{A kernel with a central quotient}
+
+A normal $p$-subgroup can move lines in characteristic $p$. For instance upper unitriangular matrices in dimension two move the lines spanned by $(1,b)$ by translating $b$. We will pass to irreducible spaces before taking a quotient. Irreducibility also gives a short way of bounding the degree of a common splitting field.
+
+\begin{definition}\label{def:centralkernel}
+In the cyclic problem take a supplied epimorphism of permutation presentations $\pi:H\twoheadrightarrow H'$ with $N_1=\ker\pi$. Assume
+\begin{equation}\label{eq:centralkernel}
+   D\unlhd H,\quad D\Le N_1,\quad D\text{ a }p\text{-group},\quad
+   N_1/D\Le Z(H/D),\quad |N_1/D|\Le M .
+\end{equation}
+The bound $M\Ge1$ concerns only the central part. The original action need not descend through $\pi$.
+\end{definition}
+
+\begin{lemma}\label{lem:centralpairing}
+For an irreducible ordinary request on a space over $K$ under a subgroup $L\Le H$, the group $D\cap L$ acts projectively trivially. We can compute $L_0\unlhd L$ of index at most $M$ such that the lifts of $N_1\cap L_0$ commute with all lifts of $L_0$. The cost is polynomial in the data and $M$.
+\end{lemma}
+
+\begin{proof}
+We recall the pairing of \citep[Lemma~19.10]{YCL}. In the group of labels paired with all their scalar lifts, the preimage of $D\cap L$ is an extension of a $p$-group by the central scalars $K^\times$ of order prime to $p$. A Sylow $p$-subgroup maps isomorphically to $D\cap L$ and together with the scalars generates this preimage. It is therefore unique and normal in the whole lift group. Orbit counting on vectors modulo $p$ gives a nonzero fixed vector. The fixed space is invariant under all lifts, hence is the whole space.
+
+Put $A=(N_1\cap L)/(D\cap L)$. The commutator of a lift of $g\in L$ with one representing $a\in A$ is scalar by \eqref{eq:centralkernel} and the preceding paragraph. It is independent of the lifts and of the representative of $a$. Centrality makes this pairing multiplicative in each variable, giving a homomorphism
+\begin{equation*}
+                         L\longrightarrow\Hom(A,K^\times).
+\end{equation*}
+There are at most $|A|$ such characters. Indeed in a shortest nonzero linear dependence among distinct characters, translate by an element separating two characters and subtract a multiple of the original dependence to eliminate one of them. The shorter nonzero dependence is impossible. Thus the characters are linearly independent among functions on $A$.
+
+Take the kernel as $L_0$. Compute $N_1\cap L=\ker(\pi|_L)$ and evaluate the commutators on its generators. Their classes generate $A$ and the pairing kills $D\cap L$, so these tuples distinguish all characters in the image. The subgroup $D$ need not be supplied. Traverse their image of size at most $|A|\Le M$. This supplies the kernel and a transversal by Lemma~\ref{lem:index} without listing $K^\times$.
+\end{proof}
+
+\begin{lemma}\label{lem:centralsplit}
+In Lemma~\ref{lem:centralpairing} all lifts of $N_1\cap L_0$ split over a single extension of $K$ of degree at most
+\begin{equation*}
+                    |(N_1\cap L_0)/(D\cap L_0)|\Le M.
+\end{equation*}
+We can construct this extension containing all eigenvalues in time polynomial in the data and $M$.
+\end{lemma}
+
+\begin{proof}
+Let $V'$ be the space of the irreducible request. Take the $K$-span $R$ of all lifts of $N_1\cap L_0$ on $V'$. It is a commutative unital algebra by the projective product rule and Lemma~\ref{lem:centralpairing}. Lifts in one coset of $D\cap L_0$ differ by scalars. Hence $\dim_K R$ is at most the displayed index.
+
+The full group $L$ normalizes $R$ by conjugation since $N_1\cap L_0$ is normal in $L$. Thus $V'\rad(R)$ is invariant under $L$. Nilpotence excludes $V'$, so irreducibility forces zero. Faithfulness of the matrix algebra on $V'$ gives $\rad(R)=0$. Consequently $R$ is a product of finite fields. Its primitive idempotents form one orbit under $L$, since the sum of their images on $V'$ over one orbit is nonzero and invariant, and proper if another orbit exists.
+
+All the factors are therefore isomorphic over $K$. Take any one of them as the extension $E$. If $f=[E:K]$, then $f\Le\dim_K R$. Every element of $R$ satisfies $t^{|E|}=t$, so every eigenvalue belongs to $E$. Generate $R$ from lifts of subgroup generators and compute one field factor by Chapter~\ref{ch:algebras}. No enumeration of $E$ is needed.
+\end{proof}
+
+\begin{proposition}\label{prop:centraldescent}
+Under \eqref{eq:centralkernel}, a cyclic problem of prime dimension $m$ reduces to cyclic problems on subgroups of $H'$ with prime dimensions $m_\nu$ satisfying
+\begin{equation}\label{eq:centralcharge}
+                         \sum_\nu m_\nu\Le M^2 m .
+\end{equation}
+One recovers the canonical image, generator, correcting unit and full transporter on $H$. The remaining work is polynomial in the data and $M$. Under a second supplied epimorphism onto $H'$ one may use full preimages of the requested subgroups there without increasing the charge. These output problems use the supplied permutation presentations. The named-position bound requires separate named data for them.
+\end{proposition}
+
+\begin{proof}
+Use the two kinds of requests in the quotient argument of \citep[Proposition~19.12]{YCL}. The smaller extension degree in Lemma~\ref{lem:centralsplit} will save one factor of $M$ compared with the splitting bound of \citep[Lemma~19.11]{YCL}.
+
+Apply Proposition~\ref{prop:primedimension}. At each irreducible ordinary request under $L$ take $L_0$ as in Lemma~\ref{lem:centralpairing}. For each coset $aL_0$ first move the input by $a$ and then use the same $L_0$ and the extension in Lemma~\ref{lem:centralsplit}. Extending scalars preserves rank and is injective on subspaces by the rank test for equality. A branch image can be brought back by applying any returned label in the original coordinates. All returned labels give the same subspace there. Use Lemma~\ref{lem:ordinary} on the extended space.
+
+For requests reached by invariant subspaces and quotients over the extension, the surviving kernel lifts still commute with the lifts of the current subgroup. The characteristic polynomial of each inherited lift on an invariant subquotient divides the preceding polynomial. Rescaling over the extension preserves splitting and commutation. On an irreducible space each such lift has a nonzero invariant eigenspace and hence is scalar. The projective action now descends through $\pi$ on the current subgroup. Lift generators to compute the descended action and use Lemma~\ref{lem:stack} to make the cyclic request on its image. Pull the answer back with the full projection kernel.
+
+Affine calculations can return to prime coordinates. The translation and nonprincipal cases of Lemma~\ref{lem:namedaffine} are settled on the original labels. In the remaining case consider the genuine simple linear module just before requesting a line through a nonzero vector. Let $L_1\Le L_0$ be its current group. The normal $p$-subgroup $D\cap L_1$ acts trivially by the fixed-vector argument. Hence $N_1\cap L_1$ acts by endomorphisms commuting with the whole group, by centrality modulo $D$.
+
+The endomorphism ring of this simple module is a finite field, computable by Chapter~\ref{ch:algebras}. Use it as the scalar field on the vector. The additive space is unchanged and the new dimension times the absolute field degree is the old prime dimension. The kernel acts by nonzero scalars over this field, so the action on the set of lines factors through $\pi(L_1)$. Ask for the cyclic image of the current line there with scalar algebra. Pull all labels back to $L_1$ and use the original genuine action in these coordinates to impose the scalar by Lemma~\ref{lem:scalar}. This change to the endomorphism field concerns only the vector calculation.
+
+For example let a group of order two act on a one-dimensional space over $\F_3$ by the generator $-1$, with $\pi$ trivial. Both labels transport the line to itself. Only the identity fixes the vector $1$. This is why we recover the scalar after pulling back the line answer.
+
+Restore the affine origins, sections and prefixes by Lemma~\ref{lem:fiber}. Merge tied cosets by Lemma~\ref{lem:branches}, comparing in the original coordinates, and recover the correcting unit by Lemma~\ref{lem:cycliccoordinates}. Use a second cover only for the actual image subgroups by Lemma~\ref{lem:changecover}. Project these answers before the pullbacks and scalar corrections.
+
+The initial reduction has total charge at most $m$. Each charge is copied at most $M$ times and scaled by at most $M$ in each copy. Even with the vector calculation the second reduction does not raise a copy's charge. Stacking charges exactly the rank already counted. This proves \eqref{eq:centralcharge}, also when a group depends on a previous canonical answer. There are at most $M^2m$ positive-dimensional calls and the direct operations, including extensions and writing the compressed problems, take polynomial time in $M$ and the data.
+\end{proof}

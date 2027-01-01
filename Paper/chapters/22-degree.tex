@@ -1,0 +1,166 @@
+\chapter{The recursion on permutation degree}\label{ch:degree}
+
+We now prove Theorems~\ref{thm:strings} and~\ref{thm:main}. The recursive problem is $D(H)$ for a faithful permutation group. The first partition bounds the sizes of the blocks. The second collects siblings so that there are few blocks and the action inside each has small logarithmic order. Each request from the second partition leaves at most one candidate for recursion. We solve it directly if the degree has not fallen far enough.
+
+\section{The two partitions}
+
+Take $H\Le S_s$ in $\Gd$, with $s>d\Ge5$. Compress $H$, the two subgroups $A,B\Le H$ and the member $x$ as in Chapter~\ref{ch:choices}. Pass only $d$, an ordered domain, three lists and a permutation. The bit length is
+\begin{equation*}
+              O\bigl((s+2)^3\log(s+2)+\log(d+2)\bigr).
+\end{equation*}
+The caller keeps all maps to earlier domains. We count only the cost after compression in analyzing the recursion. Write $\sigma_s=(d+2)(1+\log(s+2))$.
+
+The first partition is the square-root partition of \citep[Lemma~12.5]{YCL}. To obtain it, stop the forest of Lemma~\ref{lem:blockforest} upon reaching a node of size at most $\sqrt s$. Write $\cB$ for the terminal nodes, $P$ for the permutation group induced on them and $L_\alpha$ for the action of $H_\alpha$ inside $\alpha\in\cB$. A terminal node which is an entire orbit has a fixed name in $P$. Delete just these names, retaining a faithful action of $P$.
+
+The remaining names form sets of siblings $C_\beta$ indexed by their parents $\beta$. All children of such a parent are terminal since they have equal size. The parents are therefore disjoint and each has more than $\sqrt s$ points. Thus their number $h$ is at most $\sqrt s$. The parent stabilizer induces a primitive group $R_\beta$ on $C_\beta$. It is a section of $H$. Its composition factors have order at most $d!$, so \citep[Lemma~4.12]{YCL} gives
+\begin{equation}\label{eq:parentorder}
+             \log|R_\beta|\Le14\lceil\log(d!)\rceil\log(s+2).
+\end{equation}
+
+\begin{lemma}\label{lem:secondcut}
+Apply Theorem~\ref{thm:partition} to $\cB$. Each group $G=(P\times E)\wr W$ of \eqref{eq:partitionrequest} has a faithful model of degree polynomial in $s+2$ with an invariant partition $\cC$ satisfying
+\begin{equation}\label{eq:secondcut}
+    b=|\cC|\Le\sqrt s\,\sigma_s^{O(1)},\qquad
+    \log|L'_\gamma|\Le14\lceil\log(d!)\rceil\log(s+2)
+                       \quad(\gamma\in\cC),
+\end{equation}
+where $L'_\gamma$ is the group induced on $\gamma$ by its stabilizer.
+\end{lemma}
+
+\begin{proof}
+Use a faithful action on $a_E$ letters for $E$. Take none for the trivial group. For $L_\alpha^2$ use two copies of $\alpha$, so $a_E\Le2\sqrt s$. In the other case \eqref{eq:vertexdegree} gives
+\begin{equation*}
+           a_E\Le6d(\log d)\log|L_\alpha|
+                \Le6d(\log d)\sqrt s\log(s+2).
+\end{equation*}
+Use the remaining names for $P$, these $a_E$ letters for $E$ and a marker at each of the $q$ positions of $W$. This is faithful even if both sets of letters are empty. The degree is at most $q(s+a_E+1)$, polynomial in $s+2$ since $q\Le(d+2)^{O(1)}$ and $s>d$.
+
+At each position use one block per sibling set and a singleton for every other point, including the marker. These blocks are permuted as a family. Their number is $q(h+a_E+1)$, giving the first bound in \eqref{eq:secondcut}. The stabilizer of a sibling set fixes its position. The induced action comes from the stabilizer in $H$ of the parent, the union of the siblings. Apply \eqref{eq:parentorder}. Singletons have trivial internal action.
+\end{proof}
+
+\section{Which projection to choose first}
+
+Let $Q$ be the permutation group on the $b$ new blocks. The second use of Theorem~\ref{thm:partition} is asymmetric. Its block image gives the candidate for recursion. Its extra factor admits selection even under dependent pairs by Corollary~\ref{cor:shortorder}. Thus we can use the freedom of the two independent sides on the first projection.
+
+\begin{proposition}\label{prop:degrees}
+For $s>d$ the compressed problem $D(H)$ reduces to at most $(s+2)^{O(1)}$ faithful problems of the same kind on degrees $v$ satisfying
+\begin{equation}\label{eq:proposal}
+                     v\Le\sqrt s\,\sigma_s^{C_1},
+\end{equation}
+for an absolute positive integer $C_1$. The local bit cost is polynomial in $\Qd(s+2)$.
+\end{proposition}
+
+\begin{proof}
+For each first request apply Theorem~\ref{thm:partition} to $\cC$ from Lemma~\ref{lem:secondcut}. Lift any request on a section by Lemma~\ref{lem:pullback}. The new group and its two projections have the form
+\begin{equation*}
+  H'=(Q\times E')\wr W',\qquad M=Q\wr W',\qquad J=E'\wr W',
+\end{equation*}
+where $W'\Le S_{q'}$ with $q'\Le(d+2)^{O(1)}$. All three groups belong to $\Gd$. The projections record the same outer permutation and together determine every base component, so the map into $M\times J$ is injective.
+
+By \eqref{eq:secondcut} the logarithmic order of $E'$ is bounded by $\sigma_s^{O(1)}$ if $E'=(L'_\gamma)^2$. In the conjugation case its degree is at most $6d(\log d)\log|L'_\gamma|$, also bounded by $\sigma_s^{O(1)}$. The logarithm of the factorial of this degree has the same type of bound. The trivial case is immediate. Hence
+\begin{equation*}
+               \log|J|\Le q'\log|E'|+\log(q'!)\Le\sigma_s^{O(1)}.
+\end{equation*}
+
+For a double coset in $H'$ choose the projection in $M$ first. The subgroup of pairs on this projection is the product of the two projected subgroups. One call to $D(M)$ therefore suffices by Lemma~\ref{lem:pairs}. The marked action of $M$ has degree
+\begin{equation*}
+                v=q'(b+1)\Le\sqrt s\,\sigma_s^{C_1} .
+\end{equation*}
+Here $C_1$ is an absolute constant. Recover the full transporter, lift it, move the original member and retain the full preimage of the target stabilizer. Its image on the other projection may contain dependent pairs. Apply Corollary~\ref{cor:shortorder} to these pairs in $J$, using a size bound that includes $s$. By Lemma~\ref{lem:fiber} and injectivity the two choices determine a canonical member. Only the call on $M$ remains to be implemented.
+
+This is the degree reduction of \citep[Lemma~12.6]{YCL} with the projections ordered for selection. The first application of Theorem~\ref{thm:partition} produces polynomially many requests in $s+2$. Each faithful degree in Lemma~\ref{lem:secondcut} is polynomial in $s+2$, so the second count per request is also polynomial in $s+2$. Multiply these counts by Lemma~\ref{lem:account}. The individual bit lengths may be polynomial in $\Qd(s+2)$. A fixed number of substitutions and compressions on the new domains keeps the local work within that same bound.
+\end{proof}
+
+\section{Summing the recursive costs}
+
+A proposed degree in \eqref{eq:proposal} need not be smaller than $s$ for every $d$. We use a direct test on the actual degree. Its decision is independent of the constants in the estimates.
+
+\begin{theorem}\label{thm:faithful}
+For $d\Ge5$ and $H\Le S_s$ in $\Gd$ there is a deterministic algorithm for $D(H)$ of bit cost $(\Qd N)^{O(1)}$. On a fixed ordered domain its choice depends only on $d,H,A,B$ and the double coset.
+\end{theorem}
+
+\begin{proof}
+Compress the input by Lemma~\ref{lem:presentation}. If $s\Le d$, use the graph of the permutation by Lemma~\ref{lem:graphs} and Proposition~\ref{prop:short}. This includes the trivial domains of size zero and one. Otherwise use Proposition~\ref{prop:degrees}. For a proposal of degree $v$ use its permutation graph on $v^2$ ordered pairs and Proposition~\ref{prop:short} if the following test fails. Recurse precisely when
+\begin{equation}\label{eq:dispatch}
+                              v^4\Le s^3 .
+\end{equation}
+For a fixed parent degree and parameter this installs the same choice rule for every occurrence of a given faithful problem. In particular the decision does not use the member to be moved. The recursive calls have strictly smaller degree. By induction they supply the required choices, and the direct cases do so by the graph encoding. All subsequent group data in the reductions are computed from the fixed inputs and the chosen targets. A witness used to reach a target can vary because we retain the full stabilizer there. Proposition~\ref{prop:degrees} proves correctness, including independence of the initial generating lists.
+
+To bound the direct cases, a failure of \eqref{eq:dispatch} implies by \eqref{eq:proposal} that
+\begin{equation*}
+        s^{1/4}<(d+2)^{C_1}\bigl(1+\log(s+2)\bigr)^{C_1}.
+\end{equation*}
+The last factor is at most $c_1s^{1/8}$ for an absolute $c_1$. Thus $s\Le(d+2)^{O(1)}$, and \eqref{eq:proposal} gives the same bound on $v$. The string on $v^2$ points is short. The cost of all direct choices belongs to the local bound.
+
+Write $T_d(s)$ for the maximum charged cost before the final simulation on compressed faithful inputs of degree at most $s$. A child receives only its compressed data and returns one permutation. The caller pays for its use and all action maps on the old domain. For an absolute integer $c>0$ and $s>d$ we obtain
+\begin{equation}\label{eq:recurrence}
+        T_d(s)\Le\Qd^c(s+2)^c+(s+2)^c T_d\bigl(\lfloor s^{3/4}\rfloor\bigr).
+\end{equation}
+For $s\Le d$ the first term alone suffices after increasing $c$. The coefficient of the recursive term is the bound on the number of requests in Proposition~\ref{prop:degrees}.
+
+To sum \eqref{eq:recurrence} consider an actual path with internal degrees $s_0,s_1,\ldots$. Since $\log s_{i+1}\Le(3/4)\log s_i$ for successive internal degrees, a path with an internal root satisfies
+\begin{equation*}
+             \sum_i\log s_i\Le4\log s_0,\qquad
+             \sum_i\log(s_i+2)\Le8\log s_0 .
+\end{equation*}
+The height is $O(1+\log(1+\log(s_0+2)))$. Divide weight equally among actual children. The second inequality bounds the sum of logarithms of the branching numbers by $8c\log s_0$. By Lemma~\ref{lem:paths} the tree has at most $(s_0+2)^{O(1)}$ vertices. A terminal root stands alone. At each vertex the local cost is at most $\Qd^c(s_0+2)^c$, giving the claim after initial compression and one bit simulation as in Chapter~\ref{ch:choices}.
+\end{proof}
+
+\section{From the choice of a permutation to the choice of a graph}
+
+We can now use Theorem~\ref{thm:tables} on a faithful group without any outstanding double coset requests. To use it on a string we need just one record at each position. There is a benefit to passing first to the actual permutation group on the positions. It makes the selected string independent of the presentation of the kernel.
+
+\phantomsection\label{proof:strings}\begin{proof}[Proof of Theorem~\ref{thm:strings}]
+Let $H$ be the permutation image of $J=L/R$ on $\Omega$. Use its fixed presentation from Lemma~\ref{lem:presentation}. Lemma~\ref{lem:closure} puts it in $\Gd$. Set $s=|\Omega|$. For an empty string return the identity and full group. Otherwise use $G=H$ in Definition~\ref{def:table}, with $U_\tau=H$ for each color. Now \eqref{eq:table} is the string action.
+
+Theorem~\ref{thm:tables} asks for at most $(d+s+2)^{O(1)}$ choices in \eqref{eq:table-request}. The marked domain of $H\wr W$ is faithful of degree $q(s+1)$ and the group lies in $\Gd$ by Lemma~\ref{lem:wreath}. Use Theorem~\ref{thm:faithful} on each. The individual sizes are polynomial in $\Qd N$, so Lemma~\ref{lem:account} gives the same cost bound for the completed procedure.
+
+The returned string belongs to the original orbit, which equals the $H$-orbit. Lift the witness to $L$ and take the full preimage in $L$ of the stabilizer of the returned string. Lemma~\ref{lem:presentation} includes every element of the kernel on $\Omega$ in this subgroup. The chosen string depends only on the fixed parameter, the ordered domain, the image group and the orbit.
+\end{proof}
+
+\phantomsection\label{proof:main}\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:graphcost} now gives a single algorithm with the bound \eqref{eq:strict} for all $n,d\Ge0$. It reads only the graph. Its output is an isomorphic copy independent of the presentation, a map onto it and the prescribed generators. If two outputs agree on the graph, $\lambda_G\lambda_H^{-1}$ is an isomorphism of the inputs.
+
+For $d\Ge2$ we have $\lceil\log(d+2)\rceil\Le\log d+2\Le3\log d$, whence
+\begin{equation*}
+            2^{a\lceil\log(d+2)\rceil^2}\Le d^{9a\log d}.
+\end{equation*}
+For $d=1$ the left side is constant. Since $n+2\Le2n$ for $n\Ge2$, all fixed constants can be absorbed in a power of $n$. Thus for absolute positive integers $a',b'$,
+\begin{equation*}
+            T(n,d)\Le d^{a'\lceil\log d\rceil}n^{b'}
+                      \qquad(n\Ge2,\ d\Ge1).
+\end{equation*}
+This proves the asserted running time, with degree factor one when $d=1$.
+\end{proof}
+
+\begin{corollary}\label{cor:window}
+For any fixed $c>0$ the algorithm of Theorem~\ref{thm:main} runs in polynomial time on graphs satisfying
+\begin{equation*}
+                    \log(\Delta(G)+2)\Le c\sqrt{\log(n+2)} .
+\end{equation*}
+It does not require $c$ as input.
+\end{corollary}
+
+\begin{proof}
+In \eqref{eq:strict} set $d=\Delta(G)$. Since $\log(n+2)\Ge1$ we have $\lceil\log(d+2)\rceil^2\Le(c+1)^2\log(n+2)$. The cost is at most $C_0(n+2)^{C+a(c+1)^2}$.
+\end{proof}
+
+\section{Selection in a permutation quotient}
+
+We can now remove the restriction on the number of simple factors in Corollary~\ref{cor:shortorder}. This also answers the double coset requests made by the table and affine algorithms on arbitrary permutation covers.
+
+\begin{corollary}\label{cor:allquotients}
+For any permutation quotient $J\in\Gd$, selection on $J$ under any fixed subgroup of pairs in $J^2$ has a deterministic algorithm of cost $(\Qd N)^{O(1)}$ returning a canonical image and the full transporter. In particular the same bound holds for $D(J)$.
+\end{corollary}
+
+\begin{proof}
+On a cover of degree $a$ we may take $h,k\Le\log(a!)$ in Theorem~\ref{thm:orderstrings}. Use Theorem~\ref{thm:strings} for all its binary string requests. Their sizes and their number give the bound by Lemma~\ref{lem:account}. For $D(J)$ take the direct product of the two subgroups.
+\end{proof}
+
+\begin{corollary}\label{cor:fullactions}
+The full answer for tables in Theorem~\ref{thm:tables} takes $(\Qd N)^{O(1)}$ bit operations. For affine points in Theorem~\ref{thm:affine} it takes $(\Qd NL)^{O(1)}$ bit operations with the same choices of $L$.
+\end{corollary}
+
+\begin{proof}
+All the groups in \eqref{eq:table-request} and \eqref{eq:affinerequest} lie in $\Gd$ by Lemma~\ref{lem:wreath}. Use Corollary~\ref{cor:allquotients} in both reductions. The number of requests is polynomial in $N$ and each size is polynomial in $\Qd N$. Add the local costs, using \eqref{eq:affinecost} for the affine action.
+\end{proof}

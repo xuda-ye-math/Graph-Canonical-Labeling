@@ -1,0 +1,251 @@
+\chapter{Arbitrary actions on rows}\label{ch:tables}
+
+The table of a string has one fixed color at each position. The more general tables of Chapter~\ref{ch:records} arise even for this input, since the restriction to a block of positions will be represented by a coset. Our aim is to bound the number of double coset choices in terms of the number of rows and $d$, independently of the size of a description of a record.
+
+\begin{theorem}\label{thm:tables}
+Let $H\in\Gd$ be a permutation quotient and $G\Le H$ have any supplied action on $m$ rows. For a table with one record per row there is a deterministic reduction computing a canonical table and a full answer in $G$ with at most $(d+m+2)^{O(1)}$ requests
+\begin{equation*}
+            D(H\wr W),\qquad W\Le S_q,\quad W\in\Gd,\quad
+            1\Le q\Le(d+2)^{O(1)} .
+\end{equation*}
+Each request asks only for a chosen member of a double coset. The local work and the length of every request are at most $(\Qd N)^{O(1)}$.
+\end{theorem}
+
+In this reduction local polynomial work means $(\Qd N)^{O(1)}$ bit operations. We prove the theorem first for a simple transitive image and then for primitive actions using one fixed chief series. A forest of blocks gives the general case. We finish the chapter with a direct algorithm for a different range, in which position groups can be listed but composition factors are unrestricted.
+
+\section{A simple transitive group}
+
+Suppose $P\Le H$ has row image a transitive nonabelian simple group $T$ of degree $\ell>1$, with row map $\pi:P\to T$. For a reference row $o$ put $V=T_o$. The row $o^\gamma$ corresponds to $V\gamma$. We shall use small auxiliary sets to describe these cosets, even if the row action itself is far from a smallest action of $T$.
+
+Write $\mu(T)$ for the least index of a proper subgroup. A nontrivial orbit of the embedding into $S_d$ gives $\mu(T)\Le d$. For $T\simeq A_v$ with $v\Ge7$ use the natural letters, regardless of the row action. Otherwise use the multiplication table. By \citep[Lemma~4.11 and Proposition~4.18]{YCL} the former case has $v=\mu(T)$, and in the latter
+\begin{equation*}
+                  \log|T|\Le512\log^2\mu(T),\qquad |T|\Le\Qd^{512}.
+\end{equation*}
+The cited construction gives the identifications in local polynomial time. It allows $A_5$ and $A_6$ in the listed case. Compute $V$ and the maps between the row and model actions by Lemma~\ref{lem:presentation}. All choices of models and references use only the ordered group data.
+
+\begin{lemma}\label{lem:listedsimple}
+Outside the natural alternating case, $O(\ell^\beta)$ requests of top degree at most $d^\beta$ and local polynomial work give a full answer, for an absolute integer $\beta\Ge1$.
+\end{lemma}
+
+\begin{proof}
+Apply \citep[Theorem~6.15]{YCL} to the multiplication table and $V$. In time polynomial in the table size it gives, after removing repetitions, a chain
+\begin{equation*}
+              T=T_0>T_1>\cdots>T_f=B,\qquad B\Le V,\qquad
+              [T:B]\Le\ell^\beta,\qquad [T_i:T_{i+1}]\Le\mu(T)^\beta .
+\end{equation*}
+Make $T_i\gamma$ the parent of $T_{i+1}\gamma$. Pull each row record back to all leaves above it under $B\gamma\mapsto V\gamma$. This surjection makes the encoding injective and equivariant. The tree has fewer than $2[T:B]$ nodes. At the leaves use Lemma~\ref{lem:ordered}, at the internal references Proposition~\ref{prop:smalltable} under their stabilizers, and combine by Lemma~\ref{lem:forest}. Pulling back did not change the transporter. Constructing the multiplication table and the chain has contributed only to local work.
+\end{proof}
+
+\begin{lemma}\label{lem:alternating}
+For the natural alternating model a full answer takes $O((d+2)\ell^{15\alpha+5})$ requests of top degree at most $d$ and local polynomial work, for an absolute integer $\alpha\Ge1$.
+\end{lemma}
+
+\begin{proof}
+Let $E$ be the $v$ natural letters. Apply \citep[Lemma~6.10]{YCL} to $V\Le A_v$ of index $\ell$. It gives a set $X\subseteq E$ with
+\begin{equation*}
+                A_X\Le V,\qquad |E\setminus X|\Le\alpha(1+\log\ell),
+\end{equation*}
+where $A_X$ fixes the complement pointwise. The choice is equivariant under relabeling, hence $V$-invariant. It takes polynomial work in $v$ with membership tests in $V$.
+
+Use Definition~\ref{def:label} with $Q=T$ on $E$, $\bar M=V$, $A=E\setminus X$ and $C=\varnothing$. Since $T_{(A)}=A_X\Le V$, Lemma~\ref{lem:labelrecord} identifies the labels $L_A(\gamma)$ bijectively with the cosets $V\gamma$. The active set is nonempty as $\ell>1$. Take a map from $o$ to each original row to construct the label and attach its record. This equivariant injection retains the row kernel on the contents.
+
+At an intransitive step separate the orbit of the first active letter from its complement. For a transitive active set of size $a\Ge2$ take the stabilizer of its first $\lfloor a/2\rfloor$ letters as a set in $L=\bar M^\Delta$. The index satisfies $2\Le I\Le2^a$. Traverse the subset orbit and lift by Lemmas~\ref{lem:index} and~\ref{lem:presentation}. Use three times the largest active orbit size as weight. Grouping cannot increase it. Each orbit after subdivision has size at most $\lceil a/2\rceil$, so the decrease is at least $3\lfloor a/2\rfloor\Ge a\Ge\log I$.
+
+Apply Proposition~\ref{prop:sparse}. At the single-point terminals the table on all $v\Le d$ letters uses Proposition~\ref{prop:smalltable}. Initially $w\Le3\alpha(1+\log\ell)$. The visit and label bounds are
+\begin{equation*}
+        2^{4w}(2|A|-1)\ell^3=O(\ell^{12\alpha+4}),\qquad
+        2^w\ell=O(\ell^{3\alpha+1}).
+\end{equation*}
+Multiplying the visit bound by $O(2^w\ell+d+1)$ gives the claim. These estimates also control the subset traversals and the sizes of the arrays.
+\end{proof}
+
+Let $\gamma_0=\max\{\beta,15\alpha+5\}$. If a row image $Y$ only contains $T$ as a transitive normal subgroup, we may pass to its preimage at a small cost. Indeed the preimage of $\Inn(T)$ under conjugation is $T C_Y(T)$. An element of $C_Y(T)$ fixing a row fixes its entire $T$-orbit. Hence by \citep[Lemma~4.20]{YCL},
+\begin{equation}\label{eq:simple-index}
+           [Y:T]\Le |C_Y(T)|\,|\Out(T)|\Le 3\ell\log d .
+\end{equation}
+Enumerate the cosets of the preimage of $T$ and apply Lemma~\ref{lem:branches}, using the same procedure of Lemma~\ref{lem:listedsimple} or~\ref{lem:alternating} after every preliminary move. Each branch takes $O((d+2)\ell^{\gamma_0})$ requests. The construction on natural letters thus involves only the action of $T$ itself.
+
+\section{Combining simple factors}
+
+A transitive product may have many useful partitions into orbits of subproducts. We use the nodes in the proof of \citep[Lemma~6.17]{YCL}, where maps between pairs of nodes were computed for the listed case. Here we store one canonical record on each orbit together with the set of factor names that defined it. This avoids paying for the possible orders of the factors.
+
+\begin{lemma}\label{lem:merge}
+Suppose $J'\Le H$ acts on $t\Ge2$ rows. In the actual row image let a transitive normal subgroup $P=T_1\times\cdots\times T_k$ be given, with isomorphic nonabelian simple factors. A full answer under $J'$ takes local polynomial work and at most $O((d+2)^2t^{\gamma_0+4})$ requests of top degree at most $d^\beta$.
+\end{lemma}
+
+\begin{proof}
+The action of $P$ is faithful and transitive. By \citep[Lemma~4.5]{YCL}, $2^k\Le t$, with no need for transitivity on factor indices. For each subset $I$ of indices take one node $(I,O)$ for each orbit $O$ of $P_I=\prod_{i\in I}T_i$. There are at most $2^k t\Le t^2$ nodes. The group $J'$ acts on them by conjugating the factors and moving the rows. Conjugation permutes the minimal normal subgroups of $P$ and we can identify their images by membership tests. Compute node stabilizers on this explicit list.
+
+Process nodes in order of increasing $|I|$. Encode the node name and the restriction of the original table to $O$ under $J'$ by Lemma~\ref{lem:encode}. For $I=\varnothing$ a reference stabilizer has a single record to process. For a nonempty reference $(I,O)$ put $G_0=J'_{(I,O)}$, choose $i_0\in I$ and set $G_1=(G_0)_{i_0}$. For each $i$ in the $G_0$-orbit of $i_0$ take a map $r_i$ carrying $i$ to $i_0$. These give all cosets $r_i G_1$, as the source for $g\in G_0$ is $i_0^{g^{-1}}$.
+
+After applying $r_i$, partition $O$ into the orbits of $P_{I\setminus\{i_0\}}$. Each piece has a previously computed record. Transport these records by the preliminary maps to the reference and to $i_0$. The table of pieces is equivariant under $G_1$ and determines the whole restriction to $O$. Its records are still moved by elements of $J'$.
+
+For a single piece use Lemma~\ref{lem:ordered}. Otherwise let $\ell>1$ be the number of pieces. Lifts of $P_I$ to $J'$ fix the factor names by inner conjugation and preserve $O$, so lie in $G_1$. They act transitively on the pieces, with all factors of $P_I$ except $T_{i_0}$ acting trivially. Thus $T_{i_0}$ acts nontrivially and faithfully by simplicity. It is normal in the image of $G_1$ since $G_1$ fixes $i_0$. Apply the procedure of \eqref{eq:simple-index} and the preceding lemmas.
+
+Use the resulting witnesses on the original restriction and combine all alignments by Lemma~\ref{lem:branches}. Include the map to the reference when encoding a node. At the node of all factors the orbit is the whole set, giving the required answer. Per node there are at most $k\Le t$ alignments, each with at most $3\ell\log d$ simple-group branches using $O((d+2)\ell^{\gamma_0})$ requests apiece. Multiply by $t^2$ and use $\ell\Le t$. Existing records can be used by several parents by right multiplication alone. Their types contain only restrictions of at most $t$ original entries, reference names and compressed groups.
+\end{proof}
+
+\section{One chief series for a primitive action}
+
+At an abelian chief factor we will introduce new rows on which the group acts by conjugation. Their action can look different from the one that produced them. We keep the original series for these rows, following the fixed series argument of \citep[Lemma~6.9]{YCL}. A common subgroup marker will make the choice on the auxiliary rows usable in the original action.
+
+Fix $J\Le H$ with a primitive image of degree $b\Ge 2$. By Proposition~\ref{prop:structure} lift a chief series of the image to
+\begin{equation}\label{eq:fixed-series}
+             J=R_0\triangleright R_1\triangleright\cdots\triangleright R_u,
+                       \qquad F_i=R_{i-1}/R_i ,
+\end{equation}
+where $R_u$ is the kernel. A \emph{visit at $j$}, for $0\Le j\Le u$, is a calculation on $t\Ge1$ rows for any $J$-action factoring through $J/R_j$. All records are acted on by $J$ itself. Each $R_i$ is normal in $J$.
+
+The partitions into $R_i$-orbits for $i=j,j-1,\ldots,0$ give a forest, using the level in each name even when successive orbits coincide. The leaves are individual rows and the roots are $J$-orbits. In a parent $B$ at level $i-1$ the children are its $R_i$-orbits. The group $R_{i-1}$ acts transitively on them through $F_i$. Every $F_i$ is elementary abelian or a direct power of a nonabelian simple group by \citep[Lemma~4.2]{YCL}.
+
+For a nonabelian link with several children, use Proposition~\ref{prop:structure} on the radical-free group $F_i$ to obtain its factors and compute their actions by lifts. The kernel on the children is a product of factors by the commutator argument in Lemma~\ref{lem:compact}. Remove the trivial factors from this row action. The rest give a transitive faithful product normal in the image of the parent stabilizer $J_B$. Apply Lemma~\ref{lem:merge} under $J_B$, retaining the action of all kernels on the records.
+
+\begin{lemma}\label{lem:abelianrows}
+If $F_i$ is abelian of order $f_i$ and $B$ has several children, their table under $J_B$ takes at most $f_i$ visits at $i-1$, with $f_i$ rows each, and $O(f_i^2)$ additional requests in $H$.
+\end{lemma}
+
+\begin{proof}
+Fix a child $C_0$ and let $L=(J_B)_{C_0}$. For every child $C$ choose $r_C\in J_B$ taking $C$ to $C_0$. These represent the left cosets of $L$ and there are at most $f_i$ of them. Move the table by one such $r_C$.
+
+For each $f\in F_i$ choose a lift $\widehat f\in R_{i-1}$. At auxiliary row $f$ put the record at $C_0^{\widehat f}$ and a marker with coset $L$. The child is independent of the lift and every child occurs. Let all of $J$ act on the rows by
+\begin{equation*}
+                 f^h=(h^{-1}\widehat f h)R_i\qquad(h\in J).
+\end{equation*}
+Normality makes this well defined. It factors through $J/R_{i-1}$ since $F_i$ is abelian. For $h\in L$ one has $(C_0^{\widehat f})^h=C_0^{h^{-1}\widehat f h}$. Hence the marked array gives an injective $L$-equivariant encoding.
+
+Compress each pair of records under $J$ by Lemmas~\ref{lem:ordered} and~\ref{lem:encode}. Use a visit at $i-1$ on the resulting array, and apply its witness to the original marked pairs. Lemma~\ref{lem:marker} now gives an $L$-image with exactly its transporter. Once the marker is restored, all repeated occurrences of a child agree. Read one record per child. This uses the same rule in every alignment and Lemma~\ref{lem:branches} gives the answer under $J_B$. There is one visit and at most $2f_i$ single-record operations per alignment.
+\end{proof}
+
+\begin{proposition}\label{prop:visits}
+For a visit at $j$ on $t$ rows, the total number of visits, including itself, is at most
+\begin{equation*}
+            t^2\prod_{\substack{i\Le j\\F_i\ {\rm abelian}}}(1+|F_i|^3)
+                        \Le t^2 b^{16}.
+\end{equation*}
+Every new visit has at most $b^4$ rows. Besides the leaves, a visit processes at most $ut$ parents and $t$ roots.
+\end{proposition}
+
+\begin{proof}
+At $j=0$ use the ordered list. In general use Lemma~\ref{lem:forest} on the partitions of \eqref{eq:fixed-series}. Leaves and parents with one child use a single-record operation. For several children use the nonabelian calculation above or Lemma~\ref{lem:abelianrows}. The latter calls a strictly smaller index, so induction proves correctness. There are at most $t$ parents at any level. Writing $V_j(t)$ for the visit count and $c_j$ for the product in the statement, we get, summing only over abelian links,
+\begin{align*}
+       V_j(t)&\Le 1+\sum_{i\Le j}t f_i V_{i-1}(f_i)
+               \Le 1+t\sum_{i\Le j}f_i^3 c_{i-1}\Le t^2 c_j,\\
+       c_j&=1+\sum_{i\Le j}f_i^3 c_{i-1}.
+\end{align*}
+The second identity follows by telescoping, and the first line uses induction and $t\Ge1$.
+
+Abelian links refine into cyclic factors and the other links into nonabelian simple factors. The product of the abelian orders is at most $b^4$ by \citep[Lemma~4.12]{YCL} on the original primitive image. Since $1+f_i^3\Le f_i^4$, this gives $c_j\Le b^{16}$. At an abelian link list $F_i$ by traversing at most $b^4$ elements, even if the action on the children has a kernel. Compute the conjugation action by quotient membership.
+\end{proof}
+
+\section{Passing from primitive to arbitrary actions}
+
+We now arrange the original rows in a forest whose child actions are primitive. All partitions in this step depend only on the given action. This allows the same child procedure to be used whenever a restriction is moved to a reference node.
+
+\begin{lemma}\label{lem:blockforest}
+For $m>0$ there is an invariant forest on the rows with fewer than $2m$ nodes, rooted at the $G$-orbits, such that each internal node stabilizer acts primitively on its children. The forest, stabilizers, induced actions and maps to references can be constructed in polynomial time.
+\end{lemma}
+
+\begin{proof}
+Work on a transitive orbit. A singleton is a leaf. Otherwise start at equality and look for two distinct classes that can be joined without forcing the universal relation. For each pair of points in different classes close the enlarged relation under generators, inverses and equivalence. Keep the first enlargement with at least two classes and repeat. This takes polynomial time since each enlargement decreases the number of classes. At termination no proper invariant coarsening is possible, so the action on the classes is primitive.
+
+Use these classes as children. A child stabilizer acts transitively on that child since a map between two points in it preserves the class. Construct the lower tree in a reference child under its stabilizer and transport it to all the others. Its invariance under the reference stabilizer makes the transported trees independent of the preliminary maps. There are fewer than $2m$ nodes as each internal node has at least two children. Use Lemma~\ref{lem:presentation} on the resulting explicit list to obtain the stabilizers with their original lifts.
+\end{proof}
+
+Once a target table is given we can recover all maps directly. For source and target records $(\tau_i,U_{\tau_i}a_i)$ and $(\sigma_j,U_{\sigma_j}b_j)$ put an empty constraint if the types differ. For equal types use
+\begin{equation}\label{eq:entrytransporter}
+               E_{ij}=\{g\in G:i^g=j\}\cap a_i^{-1}U_{\tau_i}b_j .
+\end{equation}
+Use Proposition~\ref{prop:transport} for the intersection in $H$. For ordered tuples require equal lengths and matching types. Intersect the row transporter with each coordinate coset. For empty tuples keep the row transporter alone. If $g\in E_{ij}$, $h\in E_{i'j}$ and $k\in E_{i'j'}$, then $gh^{-1}k$ sends $i$ with its contents to $j'$. The table is compatible, so the same proposition in $G$ gives the full transporter with no canonical choice requests.
+
+\begin{proof}[Proof of Theorem~\ref{thm:tables}]
+For $m=0$ return the empty table and $G$. Otherwise apply Lemma~\ref{lem:forest} to the forest of Lemma~\ref{lem:blockforest}. At a leaf use Lemma~\ref{lem:ordered}. At each internal reference take its stabilizer $J$ and apply Proposition~\ref{prop:visits} to the primitive child action of degree $b$, starting at the kernel of that action. The resulting record of the named node is under $G$. The ordered list of root records gives the full answer.
+
+Put $m_0=m+2$. Each primitive calculation has at most $m_0^{18}$ visits. There are at most $m_0^4$ rows per visit and at most $\log(b!)\Le m_0^2$ levels. Thus a visit handles at most $m_0^6$ parents. For $s\Le m_0^4$ children, a nonabelian link uses at most $O((d+2)^2 m_0^{4(\gamma_0+4)})$ requests by Lemma~\ref{lem:merge}. At an abelian link the $O(m_0^8)$ requests for record pairs are within this bound, and the other visits have already been counted. The leaves and roots take at most $2m_0^4$ additional requests per visit. Including the outer forest, the total is
+\begin{equation*}
+       O\bigl((d+2)^2m_0^{1+18+6+4(\gamma_0+4)}\bigr)
+                  =O\bigl((d+2)^2m_0^{4\gamma_0+41}\bigr).
+\end{equation*}
+
+We check the sizes independently of this count. Each nonabelian merge uses at most $m_0^8$ nodes. The simple group models cost a polynomial in $\Qd N$, the coset trees have polynomial size in $m_0$ and the alternating subdivisions have polynomially many simultaneous labels in $m_0$. Full letter sets there have size at most $d$. The wreath products occur only in the individual requests and their transporter calculations, with the original base group $H$ and top degree at most $d^\beta$. The result is returned to the original coordinates.
+
+At each new calculation retain its entrance dictionary as in Chapter~\ref{ch:records}. Node types use restrictions of the entrance array and a stabilizer on the original cover. For conjugation rows or label fragments, compress the pairs of records before the next calculation and restore their types in common coordinates before comparing targets. Thus the data passed on use a bounded number of indices and cosets per entry on the stated domains. There is no iterated substitution of the lengths of the earlier descriptions. All local calculations and request lengths are polynomial in $\Qd N$, and summing over the visits preserves this bound.
+\end{proof}
+
+\begin{corollary}\label{cor:tupletables}
+For ordered tuples of at most $s$ records per row the reduction takes at most $ms$ additional requests. If $H$ is a section of a given $K\in\Gd$, we may use $K$ as the base group of every request. An equivariant injective table encoding gives a full answer for the encoded object.
+\end{corollary}
+
+\begin{proof}
+Encode each tuple without its row name under the full acting group using Lemmas~\ref{lem:ordered} and~\ref{lem:encode}. Its record moves correctly when the row changes. Apply Theorem~\ref{thm:tables} and, for a section, Lemma~\ref{lem:wreath} to each request. For an injective encoding apply a table witness to the original input. The target is uniquely determined and the transporter unchanged. If the table map factors through an equivariant quotient and induces an injection on it, this argument gives a full answer for the quotient.
+\end{proof}
+
+\section{Listed groups on movable positions}
+
+A later calculation produces a small number of positions, each carrying an action of a group given by a list. The number of letters within a position can be much larger than the group order. We give a direct algorithm whose exponential cost depends on the number of positions.
+
+Let the ordered sets $I_j$ of positions of type $j$ have total size $k$. Each fiber of type $j$ is identified with a fixed set $E_j$ with a listed faithful group $A_j$ of order at most $M$, where $M\Ge1$. Let
+\begin{equation}\label{eq:listed}
+                Y\Le\prod_j(A_j\wr\Sym(I_j)),\qquad H=Y/D,\qquad D\unlhd Y .
+\end{equation}
+Give each fiber a marker fixed by its local group. Let $E$ be the ordered union of enlarged fibers. The action on $E$ is faithful. Write $\bar y$ for the position permutation and $y_i$ for the map from fiber $i$ to fiber $i^{\bar y}$ in the fixed coordinates. Include all lists, identifications and generators in $N$. Composition factors are unrestricted.
+
+\begin{lemma}\label{lem:halves}
+Let a presented group permute $r$ positions, each carrying an object. The move of a named object depends only on it and the group element. Suppose that at each position we can compute a full canonical answer for its object under every current subgroup fixing the position. A full array answer takes at most $2^{4r}$ visits, including single-position calls. The other work is $2^{O(r)}$ times a polynomial in the explicit sizes, the maximum object lengths in the orbits and the costs of acting and comparing.
+\end{lemma}
+
+\begin{proof}
+For an empty array return the whole group, and for one position use the assumption. For $r\Ge2$ fix a target set $J$ of $\lfloor r/2\rfloor$ positions. Enumerate its orbit under the acting group $P$ by Lemma~\ref{lem:index}. For each possible source $I$ take $p_I$ sending it to $J$. These give exactly the cosets $p_I P_J$ since the source of $p$ is $J^{p^{-1}}$.
+
+Move the full array by $p_I$. Under $P_J$ first process $J$ with witness $a$ and target stabilizer $S$. Move the array by $a$ and process the complement under $S$. For the latter transporter $T$ the whole branch has transporter $p_I aT$ by Lemma~\ref{lem:fiber}. Apply Lemma~\ref{lem:branches} over the source sets. The visit bound follows from
+\begin{equation*}
+        C(1)=1,\qquad
+        C(r)\Le1+2^r\bigl(C(\lfloor r/2\rfloor)+C(\lceil r/2\rceil)\bigr).
+\end{equation*}
+Indeed $C(2)\Le9$, $C(3)\Le81$ and $r+1+4\lceil r/2\rceil\Le4r-1$ for $r\Ge4$. Traversal and compression on the original group and the unions of tied answers have the asserted cost.
+\end{proof}
+
+\begin{theorem}\label{thm:listed}
+For the presentation \eqref{eq:listed} the following problems admit deterministic full canonical answers in $2^{O(k)}M^{O(1)}N^{O(1)}$ bit operations without external requests.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item Choose an image of $x\in H$ under $x\mapsto a^{-1}xb$ for any $P\Le H^2$.
+\item Choose an image of a table of records in $H$ under $G\Le H$ with any explicit row action.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If $k=0$ the group is trivial. For either problem return the input, the identity and the whole acting group. Assume $k\Ge1$.
+
+For the first assertion use Lemma~\ref{lem:liftpairs} and let $a,b,x$ denote lifts in $Y$. Begin with the position permutation $\sigma=\bar x$. At position $i$ put $i^\sigma$. A pair sends the row to $i^{\bar a}$ and the value to $(i^\sigma)^{\bar b}$, giving $\bar a^{-1}\sigma\bar b$. Apply Lemma~\ref{lem:halves}. At a fixed position compute the least value and all transporters in a point orbit on at most $k$ letters.
+
+Move the whole member and retain the stabilizer of the new position permutation, again written $\sigma$. Its pairs satisfy $\bar a\sigma=\sigma\bar b$. The remaining maps on fibers transform by
+\begin{equation*}
+               i\longmapsto i^{\bar a},\qquad
+               x_i\longmapsto a_i^{-1}x_i b_{i^\sigma}.
+\end{equation*}
+A point at $i^{\bar a}$ goes back along $a_i$ and ends at $(i^{\bar a})^\sigma$. Apply Lemma~\ref{lem:halves} again. At a fixed $i$ the partner $i^\sigma$ is fixed on the other side. Enumerate the joint image on these two fibers, of order at most $M^2$, and choose the least map in the local orbit. Lift the entire answer, including the joint kernel. The position permutation and the maps determine the member of $Y$. Lemmas~\ref{lem:fiber} and~\ref{lem:liftpairs} now give the answer in the quotient.
+
+This argument supplies the single-record operation without a composition factor hypothesis. For $Ux$ under $B$ use $P=U\times B$. From a chosen $z\in UxB$ take $Uz$. The second projection of the pair transporter is exactly $B\cap x^{-1}Uz$. For prescribed $x,y$ compare their canonical members. On equality, multiply the transporter from $x$ to the common member on the right by the inverse of one pair from $y$ to that member. The second projection is $B\cap x^{-1}Uy$. Taking $x=1$, $y=uv^{-1}$ and multiplying the projection on the right by $v$ computes $Uu\cap Bv$. All these operations are available also in $Y$ and its subgroups.
+
+We next solve tables on the entire set $E$ with record subgroups in $Y$, under any subgroup of $Y$ in the given action. Regard a fiber with its table as a position object and apply Lemma~\ref{lem:halves}. At a fixed fiber the current subgroup has image of order at most $M$ on its letters. Use Lemma~\ref{lem:roworder} there with the direct single-record operation. This has the claimed cost even when the fiber has more than $M$ letters.
+
+For any row action of $G\Le Y$ apply the label algorithm of Chapter~\ref{ch:records} on $E$. We use the listed weight of \citep[Proposition~6.6]{YCL}. Put $u=\lceil\log(2M)\rceil$ and let $s(O)$ count the fibers meeting an active orbit $O$. Use
+\begin{equation*}
+          w=\max_O\bigl(3(s(O)-1)+u\,\mathbf 1_{\{|O|>1\}}\bigr)
+                     \Le 3(k-1)+u .
+\end{equation*}
+In the intransitive case split off the first orbit, which cannot increase the weight. For a transitive active set $A$ of size at least two meeting $s>1$ fibers, stabilize in $\bar M^\Delta$ the part of $A$ in the first $\lfloor s/2\rfloor$ such fibers. The nonempty intersections are permuted transitively. The index $I$ is between two and $2^s$, and every resulting orbit meets at most $\lceil s/2\rceil$ fibers. The weight drops by at least $3\lfloor s/2\rfloor\Ge\log I$. For $s=1$ take the pointwise stabilizer of $A$. The action on $A$ lies in the image of the group on that fiber, so $2\Le I\Le M$ and the weight drops by $u$. Use subset or ordered-tuple orbits and Lemma~\ref{lem:index} to obtain the subgroups and cosets in polynomial time in $I$ and the explicit data.
+
+For each row orbit take a reference with stabilizer $V\Le G$. Apply Definition~\ref{def:label} with $P=Q=G$, $\pi$ the identity, $\bar M=V$, $A=E$ and $C=\varnothing$. By faithfulness the labels are exactly the right cosets $V\gamma$, which identify the rows by maps from the reference. Thus even a row action depending on the local maps is allowed. Use Proposition~\ref{prop:sparse} with the preceding weight and the two direct terminal procedures. Apply the answer to the original orbit table and encode it by Lemma~\ref{lem:encode}. Process the fixed list of orbit records under $G$ in order to impose one common map on them all.
+
+For orbit sizes $m_i$ of sum $m$, putting $w_0=3(k-1)+u$ gives at most $2^{4w_0}(2|E|-1)m^3$ visits since $\sum_i m_i^3\Le m^3$. There are at most $2^{w_0}m$ simultaneous labels. At each visit use at most one table on $E$ and $O(2^{w_0}m+|E|+1)$ single-record operations. These calculations use no sparse label recursion. The lengths are polynomial in $N+2^{w_0}m$ by the dictionary construction. Since $2^u\Le4M$ and $|E|,m\Le N$, the costs multiply to the asserted bound.
+
+Finally for $H=Y/D$ take the full inverse image of $G$ and lift the row action by the quotient map $\eta$. Replace $Ua$ in each record by $\eta^{-1}(U)\widetilde a$ for any lift $\widetilde a$, keeping the original type. This is the full inverse image of the coset and its translation depends only on the quotient element. Work on the cover throughout the intermediate label problems, where the denominator can move fragments. At return the chosen table again consists of full preimages and its transporter is the full preimage of the transporter to the projected table. Project the answer by Lemma~\ref{lem:presentation}. Ordered tuples can first be encoded under the lifted group using the direct single-record operation. Empty tables return the full group.
+\end{proof}
+
+\begin{corollary}\label{cor:smalldomain}
+On a permutation group on $k$ letters or any explicit section of it the two tasks of Theorem~\ref{thm:listed} take $2^{O(k)}N^{O(1)}$ bit operations. More generally the listed calculation has cost $(\Qd N)^{O(1)}$ whenever $k+\log M=O(\log^2(d+2)+\log N)$.
+\end{corollary}
+
+\begin{proof}
+Use $k$ positions with trivial local groups in the first case. The second bound follows by substitution.
+\end{proof}

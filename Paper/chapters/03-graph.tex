@@ -1,0 +1,103 @@
+\chapter{Growing a labeled graph}\label{ch:graph}
+
+Consider a four-cycle with one vertex marked as the root. After labeling the root and its two neighbors, we have one edge left at each neighbor. They lead to the same vertex. The degrees of the two endpoints alone would leave open whether they coincide. Recording it on the pair of edges also leaves us free to exchange the neighbors. Figure~\ref{fig:cycle} shows the part of the string that records the equality.
+
+\begin{figure}[ht]
+\centering
+\input{figures/flag-cycle}
+\caption{A cycle rooted at $r$, the two incidences leaving the first ball and the equality matrix of their endpoints. The dashed edges meet the second layer.}
+\label{fig:cycle}
+\end{figure}
+
+Babai and Luks~\citep[Sections~4.2--4.3]{BL83} permute outgoing edges at each vertex, record equality of their endpoints and order the new vertices by their first incident edge. We combine this construction with the rooted comparison of \citep[Lemmas~3.14--3.16]{YCL}. We retain the action on the old vertices and include degree colors and adjacency within the new layer in the same string. In this chapter we assume Theorem~\ref{thm:strings}. Its proof will use only group algorithms.
+
+\section{One layer of a rooted graph}
+
+Before assigning labels to the new endpoints, we can count the edges leaving each old vertex from its degree and its neighbors in the labeled ball. Fix $D=\max\{5,\Delta(G)\}$ for the entire graph. The order of color names and the parameter of the choice procedure will be the same in every component. We may include given vertex colors with fixed names. In a connected component choose a root $r$, mark it, and give each vertex its degree in the original graph as an additional color. Write $\chi$ for the resulting color, including any given color.
+
+Let $B_i$ be the colored subgraph induced on the vertices at distance at most $i$ from $r$. At this stage we want a canonical colored copy on $[|B_i|]$ with the root at $0$, a map onto it and generators of its full root- and color-preserving automorphism group $K$. For $i=0$ this is immediate and the group is trivial. Identify the old vertices with their chosen labels. The colors give the numbers of edges leaving them,
+\begin{equation}\label{eq:flags}
+      k_v=\deg_G(v)-\deg_{B_i}(v),\qquad
+      F=\{(v,j):v\in B_i,\ 0\Le j<k_v\}.
+\end{equation}
+Here the first degree is read from the color. Order $F$ by the displayed coordinates and call its elements \emph{flags}. At each vertex $v$ assign the leaving edges bijectively to its flags in any order. For a flag $f$ write $w_f$ for the new endpoint of its edge. All such endpoints are at distance $i+1$.
+
+On the disjoint union of the old vertices and $F$, lift $K$ with the local index $j$ unchanged. Adjoin the symmetric group on the flags at each vertex. Put the old labels before the ordered flags and use the trivial denominator. The resulting group $L$ acts on the positions of the following string,
+\begin{align*}
+     L&=\Bigl(\prod_{v\in B_i} S_{k_v}\Bigr)\rtimes K,\\
+     X(f,g)&=\bigl([w_f=w_g],\ [\{w_f,w_g\}\in E(G)],\ \chi(w_f)\bigr)
+                  \qquad(f,g\in F).
+\end{align*}
+Order $F^2$ lexicographically and put $(f,g)^u=(f^u,g^u)$ for $u\in L$. Brackets denote truth values. In particular, the diagonal positions give the colors even for a single flag.
+
+% PP 12_graph/1_main::lem::extension
+\begin{lemma}\label{lem:extend}
+If the old group $K$ belongs to $\widehat\Gamma_D$, one canonical string calculation with full answer in this class suffices for the next rooted copy, map and group. The new group still belongs to the class. If there are no flags the entire component is present.
+\end{lemma}
+
+\begin{proof}
+Every member of $K$ preserves the numbers in \eqref{eq:flags}. Since $k_v\Le D$, Lemma~\ref{lem:closure} gives $L\in\widehat\Gamma_D$. Both the ordered set of positions and the group depend only on the chosen old copy. Use Lemma~\ref{lem:presentation} to give $L$ its fixed list. If a vertex in the component of $r$ lies outside $B_i$, a shortest path from $r$ to it gives a leaving edge.
+
+An isomorphism between two rooted colored balls of radius $i+1$ restricts to one between their old balls. Conjugating the restriction by the two old maps gives an element of $K$ on the common copy. The bijection on the leaving edges extends this element to one of $L$, since all local numberings are allowed. Endpoints, adjacency and colors correspond. Thus the two strings lie in one orbit. This argument includes a change of the old labeling or of the numbering of the flags.
+
+Choose $X_*=X^t$ by Theorem~\ref{thm:strings}, retaining $t$ and $L_{X_*}$. Partition the flags by the equality coordinate of $X_*$. After the old vertices append one vertex for each class, in order of its least flag. Join $v$ to each class containing one of its flags. Read edges within the new layer and the new colors from the other coordinates. All entries are consistent because $X_*$ is an actual image. Compose the old map with the action of $t$ on old vertices. Send a new vertex to the class of $f^t$ for any flag $f$ reaching it. Each new vertex has such a flag on a shortest path, and the equality coordinate makes the resulting map well defined and bijective. It preserves the edges, colors and root.
+
+Every element of $L_{X_*}$ induces an automorphism of this reconstruction. Conversely, a rooted automorphism preserves distances since shortest paths from the root stay in the ball. Its restriction belongs to $K$, and its action on the two ends of a crossing edge specifies a unique flag because the graph is simple. This gives a member of $L_{X_*}$ inducing the automorphism. Hence the induced group is the full one. It belongs to $\widehat\Gamma_D$ by Lemma~\ref{lem:closure}. Compress its generators on the reconstructed vertices.
+\end{proof}
+
+Keeping the old vertices in the domain of $L$ retains automorphisms invisible on the flags. For example, attach two leaves and a path of length two to the root. In the first ball the leaves can be interchanged while every flag is fixed. The full preimage of the string stabilizer retains this interchange.
+
+\section{Removing the root}
+
+The root was chosen to control composition factors. To remove it, we compare the resulting labeled graphs for all roots. Ties now give the maps needed to move the root within its orbit.
+
+\begin{lemma}\label{lem:roots}
+For a connected graph at fixed $D$, one rooted calculation at each vertex gives an unrooted canonical colored copy, a labeling and the full color-preserving automorphism group.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:extend} through the last layer for every root. Forget the root mark and compare the vector of given colors followed by the upper triangular adjacency entries in row order. Degrees can be read from the adjacency entries. Any isomorphism pairs trials with identical words, so their minimum is invariant.
+
+Choose a winning root $r$, with map $\lambda_r$ onto the minimizing copy and rooted group $K_r$ on that copy. On the original component take the subgroup $\lambda_r K_r\lambda_r^{-1}$ and the elements
+\begin{equation*}
+                   \lambda_r\lambda_s^{-1}\qquad(s\text{ a winning root}).
+\end{equation*}
+The subgroup is the full stabilizer of $r$. Each displayed map sends $r$ to $s$ since both map to zero in their trials. Conversely an automorphism sends $r$ to a winning root by rooted invariance. Composing with the inverse of the corresponding map fixes $r$. This proves generation.
+\end{proof}
+
+\begin{lemma}\label{lem:disconnected}
+Given the copies, labelings and full groups of the components, the corresponding data for their disjoint union can be computed in polynomial time.
+\end{lemma}
+
+\begin{proof}
+Sort the components by order and then by the words of Lemma~\ref{lem:roots}. Assign consecutive intervals of labels, shifting each chosen map. A tie has no effect on the labeled graph, since the tied words coincide and no edge joins different components. The multiset of words is invariant and equal words give isomorphic components by their maps.
+
+Extend all internal generators by the identity. For adjacent components in a run of equal words exchange the vertices having the same local canonical labels, fixing everything else. These maps generate the full permutation action on the run. Each automorphism permutes components of equal word. Undoing these permutations leaves independent internal automorphisms. This includes isolated vertices. Compress on the original vertex set by Lemma~\ref{lem:presentation}.
+\end{proof}
+
+\section{Size of the string requests}
+
+Neither the unrooted automorphism group nor the permutations of repeated components need satisfy the composition factor bound. These groups are computed directly at the end. Only the groups in Lemma~\ref{lem:extend} enter the string calculations.
+
+% PP 12_graph/1_main::prop::graph_cost
+\begin{proposition}\label{prop:graphcost}
+Assume Theorem~\ref{thm:strings}. For all $n,d\Ge0$ a single program reading only the graph $G$ computes a canonical labeled copy, a labeling and at most $(n+1)^2$ generators of $\Aut(G)$ within the bound \eqref{eq:strict}.
+\end{proposition}
+
+\begin{proof}
+Measure the maximum row length. If it is zero, use the edgeless construction of Chapter~\ref{ch:intro}, including the empty map and list at order zero. Otherwise run Lemmas~\ref{lem:roots} and~\ref{lem:disconnected} with the measured $D$. Isomorphic inputs use the same $D$. The resulting graph is invariant and isomorphic to the input, so equality of the outputs on the graph implies isomorphism as well.
+
+There are at most $n$ root trials and at most $n$ steps per trial. At a step, $|F|\Le n\Delta(G)$. The faithful group acts on at most $n+n\Delta(G)$ points and the string has at most $n^2\Delta(G)^2$ positions. Construct the group from the compressed generators of $K$ and transpositions of flags. Its action on ordered pairs can be written in polynomial time. Build each request from a new generating list on the reconstructed ball. No previous string or map evaluation program is passed along. Each request has size polynomial in $n+2$.
+
+By Theorem~\ref{thm:strings} the summed cost is $Q_D^{O(1)}(n+2)^{O(1)}$. Each reply has bit length bounded by the cost of producing it. Reading it, inducing the generators on the new vertices and compressing the resulting lists on the whole ball take polynomial time in $Q_D(n+2)$ by Lemma~\ref{lem:presentation}. Applying the bit simulation and Lemma~\ref{lem:coding} gives \eqref{eq:strict}.
+\end{proof}
+
+\begin{corollary}\label{cor:colored}
+Under the same hypothesis, vertex colors with fixed names of total bit length $B$ are allowed at cost $Q_D^{O(1)}(n+B+2)^{O(1)}$. The output preserves the colors and gives the full color-preserving group.
+\end{corollary}
+
+\begin{proof}
+Sort the occurring names, use their ranks throughout the construction and restore the names on output. The layer and component calculations already use these colors. For an edgeless graph sort the color classes and take adjacent exchanges within each one. This extra work, including dictionary storage, is polynomial.
+\end{proof}
+
+The remaining task for Theorem~\ref{thm:main} is to construct the canonical string procedure with an absolute exponent of $N$. We begin with tables in which several records can occupy a row. This additional freedom will be needed when group factors are permuted.

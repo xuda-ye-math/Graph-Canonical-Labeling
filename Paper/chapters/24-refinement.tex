@@ -1,0 +1,195 @@
+\chapter{A parameter from color refinement}\label{ch:refinement}
+
+The parameter controlling the symmetric groups at a vertex can be much smaller than its degree. For instance, when all but two vertices of a given color are neighbors, it suffices to specify the two exceptions. We first make this choice for every pair of stable colors. We then allow the colors to change as we distinguish small classes. The resulting parameter is computable in polynomial time and can be two even when the degree and the number of nonneighbors of every vertex tend to infinity.
+
+\section{Complementation between color classes}
+
+Babai and Luks~\citep[Proposition~4.5]{BL83} gave a polynomial-time canonization algorithm at each fixed color valence. We use the same choice between neighbors and nonneighbors within each color, excluding the vertex itself. We will obtain an absolute polynomial exponent even as the color valence grows.
+
+Start with the uniform coloring of $G$. In one round give each vertex the record consisting of its old color and the numbers of its neighbors in the old colors in order. Rank the different records lexicographically and repeat until the partition is stable, meaning that another round would split no class. Use the resulting ordered partition $\cP$ throughout the graph, including in different components.
+
+\begin{definition}\label{def:colordegree}
+For $A,B\in\cP$ let
+\begin{equation}\label{eq:colorcounts}
+  d_{AB}=|N_G(v)\cap B|\quad(v\in A),\qquad
+  m_{AB}=|B|-\mathbf 1_{\{A=B\}} .
+\end{equation}
+Stability makes the first number independent of $v$. Put
+\begin{equation}\label{eq:colordegree}
+     b(G)=\max_{A,B\in\cP}\min\{d_{AB},m_{AB}-d_{AB}\},\qquad
+     P_{AB}=\mathbf 1_{\{2d_{AB}>m_{AB}\}}.
+\end{equation}
+Take $b(G)=0$ for the empty graph. Keep the global colors and toggle adjacency of distinct vertices in $A,B$ when $P_{AB}=1$. Write $F$ for this colored graph.
+\end{definition}
+
+\begin{lemma}\label{lem:restore}
+The matrix $P$ is symmetric, each vertex of $F$ has at most $b(G)$ neighbors per color, and
+\begin{equation}\label{eq:restore}
+       b(G)\Le\min\{\Delta(G),\Delta(\overline G)\},\qquad
+       \Aut(G)=\Aut_{\mathrm{col}}(F).
+\end{equation}
+Given the matrix $P$ and a full canonical answer for the colored graph $F$, one obtains a full answer for $G$ with polynomial additional work.
+\end{lemma}
+
+\begin{proof}
+For $A\ne B$ we have $|A|d_{AB}=|B|d_{BA}$ by counting edges. Thus the densities agree in both directions. On the diagonal \eqref{eq:colorcounts} excludes self-pairs. The rule \eqref{eq:colordegree} leaves ties unchanged and takes the smaller count for each pair of colors. The degree inequalities follow.
+
+Every graph isomorphism preserves the ranks at every round and carries the matrix $P$ to the same matrix. Conversely, on the entire colored vertex set the same toggles recover $G$. This gives the group equality. On a canonical colored copy of $F$ apply these toggles even across different components, then forget the colors. The result is invariant under input isomorphisms and is reached by the same labeling. The ranks, the matrix and the reconstruction require only polynomial time.
+\end{proof}
+
+Already the flags in Chapter~\ref{ch:graph} give a bound in terms of $b(G)$ alone. The subset algorithm of Chapter~\ref{ch:moments} will allow a further improvement.
+
+\begin{corollary}\label{cor:colordegree}
+On input $G$ one can compute the outputs of Theorem~\ref{thm:main} in at most the number of bit operations on the right of \eqref{eq:strict} with $d=b(G)$, for suitable absolute constants.
+\end{corollary}
+
+\begin{proof}
+Use $D=\max\{5,b(G)\}$ and the global colors for all components of $F$. At each old vertex in Lemma~\ref{lem:extend} use a separate set of flags for each color of a new endpoint. Its size is the total number of neighbors of that color less the number already in the ball. The total is determined by the two global colors by \eqref{eq:colorcounts} and \eqref{eq:colordegree}. It is unchanged when restricted to the component since all neighbors lie there.
+
+The old group preserves these sizes, so it lifts by matching local numbers within each color. Each independent symmetric group has degree at most $b(G)$. Every rooted colored isomorphism of larger balls induces an allowed flag bijection, and the string of Lemma~\ref{lem:extend} recovers the next ball with its full group. When $b(G)=0$ all components are singletons.
+
+Use Lemmas~\ref{lem:roots} and~\ref{lem:disconnected} and then Lemma~\ref{lem:restore}. There are at most $n$ colors and $n^2$ flags per step. The calculation of Proposition~\ref{prop:graphcost} with the modified parameter gives the bound.
+\end{proof}
+
+\section{A history of the color classes}
+
+The stable colors used in $F$ had fixed names. We now create new classes by splitting small classes into singletons. Which singleton receives which name is immaterial until the edges impose conditions. We must allow all permutations of the new names compatible with what we have recorded.
+
+\begin{definition}\label{def:threshold}
+Let $B$ be a nonempty graph on $b$ vertices with fixed ordered colors and a marked root $r$. Let $0\Le t\Le b$ be an integer. Begin with the partition by color and root mark. Use the procedure of \citep[Definition~17]{Neuen} with the mark in the initial colors, constant arc color and empty auxiliary set. We specify the operations on partitions.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item Refine each class by the counts of neighbors in all current classes. Repeat this simultaneous round to stability.
+\item At stability split every class of size at most $t$ simultaneously into its singletons. Leave larger classes unchanged. If the partition changes, return to refinement.
+\end{enumerate}
+Stop with success as soon as the partition is discrete. Stop with failure if a stable nondiscrete partition is unchanged by splitting. In particular $t=0$ permits refinement alone. Write $t(B,r)$ for the least successful threshold. It exists since $t=b$ succeeds.
+\end{definition}
+
+For a calculation within $B$ use ranks in $[b]$ for the distinct colors occurring there, retaining their order. The caller keeps the original dictionary. There are at most $b-1$ proper changes of the partition.
+
+\begin{definition}\label{def:history}
+The history has one layer of nodes for the initial classes and a new layer for every proper change. Record the sizes of all nodes and the initial colors and root mark. Each new layer records the operation and the surjection from its nodes to their parents. Even an unchanged class has a child. For a refinement round, record at each new node $C$ the counts for all old nodes $j$,
+\begin{equation}\label{eq:childcounts}
+                  a_C(j)=|N_B(v)\cap j|\qquad(v\in C).
+\end{equation} A split records no counts. An isomorphism of histories gives bijections on all layers preserving this information, with each count coordinate moved by the preceding bijection.
+\end{definition}
+
+Parent surjections recover earlier maps from the last. We keep a canonical numbered history, a map of the actual history onto it and its full automorphism group $K$ acting faithfully on the last layer $I$. In every layer the root node comes first, numbered zero. The history need not determine the edges of $B$.
+
+\begin{lemma}\label{lem:round}
+Let $d=\max\{5,t\}$. For $K\in\Gd$ a proper refinement round updates the history, map and group in $(\Qd(b+2))^{O(1)}$ bit operations. The new group is isomorphic to a subgroup of $K$.
+\end{lemma}
+
+\begin{proof}
+Name old classes by their current numbers. Record a child $C$ with parent $i_C$ by the set
+\begin{equation*}
+       \{(0,i_C),(1,|C|)\}\ \cup\
+              \{(2,j,a_C(j)):j\in I\}.
+\end{equation*}
+The tags give disjoint domains. Sizes range from one to $b$ and counts from zero to $b$, so the domain has $O((b+2)^2)$ points. Let $K$ move the names $i_C,j$ only. The records are distinct since two children of one parent differ in \eqref{eq:childcounts}.
+
+A change of the current identification changes this family by an element of $K$. Apply Theorem~\ref{thm:families}. Compose the old map with the witness, extending the witness to earlier layers by the parent maps. Sort the chosen records with the root first. This gives the numbered layer and the map from the actual children.
+
+Every element of the family stabilizer in $K$ extends uniquely to the children by distinctness of the records. Conversely a history automorphism restricts to this stabilizer. Its action on the children is faithful by surjectivity of the parent map. Thus the new group belongs to $\Gd$ by Lemma~\ref{lem:closure}. Compress its generators by Lemma~\ref{lem:presentation}. At most $b$ sets occur and all data have polynomial length in $b+2$.
+\end{proof}
+
+\begin{lemma}\label{lem:simultaneous}
+With the same $d$ a simultaneous split updates the history, map and group in polynomial time in $b+2$, preserving membership in $\Gd$.
+\end{lemma}
+
+\begin{proof}
+For a parent $i$ of size $c_i$ make $c_i$ singleton children if $c_i\Le t$ and one child otherwise. Order by parent and then by local serial number, assigning the actual members of a split class to these numbers arbitrarily. The numbered history is determined by sizes and parentage.
+
+Each element of $K$ preserves sizes and lifts by keeping local numbers unchanged. The kernel on parents consists exactly of independent permutations of the children of each split class. Hence the full new group is
+\begin{equation}\label{eq:splitgroup}
+             \biggl(\prod_{i\in I:\ c_i\Le t}S_{c_i}\biggr)\rtimes K .
+\end{equation}
+All changes of the temporary numbering lie in the product. Use adjacent transpositions and the lifted generators of $K$ and apply Lemmas~\ref{lem:closure} and~\ref{lem:presentation}.
+\end{proof}
+
+\section{The edges on the final layer}
+
+Even when the last layer consists entirely of singletons there may be more permutations in its history group than there are automorphisms of the graph. On a five-cycle with one root and uniform original color, refinement gives the root and the pairs at distances one and two. Splitting both pairs at threshold two gives the group $S_2\times S_2$ by \eqref{eq:splitgroup}. As shown in Figure~\ref{fig:history}, the edges between the pairs form a matching. Only the identity and the simultaneous exchange preserve it.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/history}
+\caption{The last split on a rooted five-cycle. The two highlighted edges join the distance classes.}
+\label{fig:history}
+\end{figure}
+
+\begin{proposition}\label{prop:rootedhistory}
+If $t$ succeeds, the rooted colored graph has a deterministic canonical labeled copy with root zero, a witnessing map and generators of its full rooted color-preserving automorphism group in $(\Qd(b+2))^{O(1)}$ bit operations, with $d=\max\{5,t\}$.
+\end{proposition}
+
+\begin{proof}
+Order the initial classes by color and mark with the root first. Their names are distinct, so the starting group is trivial. Apply Lemmas~\ref{lem:round} and~\ref{lem:simultaneous}. Omitting a round with no change is invariant under isomorphism. At success the map to the last layer is a bijection from the vertices onto $[b]$.
+
+Every rooted colored isomorphism induces a history isomorphism, by induction using the class sizes and the counts in \eqref{eq:childcounts}. In the final numberings it thus belongs to the common last-layer group $K$. Use Theorem~\ref{thm:strings} for the adjacency string on ordered pairs under $K$. Compose the vertex labeling with its witness. The history gives the root and all vertex colors. Isomorphic inputs give the same rooted colored copy.
+
+The target stabilizer preserves adjacency, root and colors. Conversely a rooted colored automorphism of the selected copy pulls back to one of the input and hence preserves its history. Conjugating back by the labeling shows that it lies in $K$ and in the target stabilizer. Pull the generators back to the input and compress them. There are at most $b-1$ proper changes. Each new call receives a group on at most $b$ nodes and fresh data of length polynomial in $b+2$, which proves the bound.
+\end{proof}
+
+\section{Choosing the root and the threshold}
+
+A less symmetric root can make a smaller threshold sufficient. For each component we will try just the roots minimizing the threshold there. This still allows us to recover the entire unrooted group.
+
+\begin{definition}\label{def:refinement}
+For the colored graph $F$ of Definition~\ref{def:colordegree} set
+\begin{equation}\label{eq:bestroot}
+         t_B=\min_{r\in V(B)}t(B,r),\qquad
+         t(G)=\max_{B\in\operatorname{Comp}(F)}t_B .
+\end{equation}
+Keep the global colors in each component $B$, and put $t(G)=0$ for the empty graph.
+\end{definition}
+
+\begin{lemma}\label{lem:rootbound}
+The parameter $t(G)$ is isomorphism invariant. Isomorphisms carry the minimizing roots to the corresponding minimizing roots. All these data can be computed in polynomial time, and
+\begin{equation}\label{eq:rootbound}
+              t(G)\Le b(G)\Le\min\{\Delta(G),\Delta(\overline G)\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+All partitions in Definition~\ref{def:threshold} are preserved by the corresponding rooted isomorphisms. Each trial has at most $|V(B)|-1$ changes. In fact one can use binary search for the least threshold. Refinement preserves the relation of one partition refining another, since counts into a coarse class are sums of counts into fine classes. The same holds for stabilization by iteration. If the finer partition uses a threshold at least as large, splitting preserves this relation as well. Iterate stabilization followed by splitting on both partitions, repeating a terminal partition unchanged. Thus success persists as the threshold increases. Trying every root now gives \eqref{eq:bestroot} and the minimizing sets in polynomial time.
+
+Suppose $\{v\}$ is a singleton in a stable partition of $B$. Every class lies entirely inside or entirely outside $N_F(v)$ by the count into $\{v\}$. Each neighbor class lies in a single global color and hence has size at most $b(G)$ by Lemma~\ref{lem:restore}. For $t=\min\{b(G),|V(B)|\}$ all neighbors are therefore singletons after the split. Starting from the marked root, induction on distance gives success. The last inequalities are \eqref{eq:restore}.
+\end{proof}
+
+\begin{theorem}\label{thm:refined}
+Given a finite simple undirected graph $G$ of order $n$, a deterministic algorithm returns a canonical labeled copy, a witnessing labeling and at most $(n+1)^2$ generators of $\Aut(G)$ with bit cost at most
+\begin{equation*}
+               C_0\,2^{a\lceil\log(t(G)+2)\rceil^2}(n+2)^C ,
+\end{equation*}
+where $C_0,a,C$ are absolute positive integers. The algorithm requires neither a threshold nor a root as input.
+\end{theorem}
+
+\begin{proof}
+Compute the data of Lemma~\ref{lem:rootbound}. For each component $B$ apply Proposition~\ref{prop:rootedhistory} at threshold $t_B$ to every minimizing root. Use local color ranks in the order of the global names and restore the global names on all candidates before comparing them.
+
+Isomorphic colored components have equal thresholds, and isomorphic rooted trials give identical rooted copies. Compare the unmarked copies with the root still in position zero, as in Lemma~\ref{lem:roots}. Every color-preserving automorphism of $B$ sends a winning root to a minimizing root which must also win. Therefore the rooted group and the maps between tied trials generate the full color-preserving group on $B$ by the same argument. Assemble the components by Lemma~\ref{lem:disconnected} and recover $G$ by Lemma~\ref{lem:restore}. This includes the specified empty answer.
+
+There are at most $n$ rooted labeling trials with parameter $\max\{5,t_B\}\Le\max\{5,t(G)\}$. The computations of thresholds, color dictionaries and the final group operations add polynomial work. Apply Lemma~\ref{lem:coding} with $t(G)$ in place of $d$ to obtain the asserted bound.
+\end{proof}
+
+The two inequalities in \eqref{eq:rootbound} can behave quite differently on regular graphs. In the next family complementation leaves all adjacencies unchanged. A single root suffices to reduce the threshold to two.
+
+\begin{proposition}\label{prop:cyclepower}
+For $m\Ge1$ join distinct vertices of a cycle of length $4m+1$ whenever their cyclic distance is at most $m$. The resulting graph $G$ satisfies
+\begin{equation*}
+                     \Delta(G)=\Delta(\overline G)=b(G)=2m,
+                     \qquad t(G)=2 .
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+The uniform coloring is stable by regularity. Every vertex has $2m$ neighbors and $2m$ other vertices to which it is not adjacent. The tie gives $F=G$ with uniform color. Mark any root. The first round separates its neighbors from its nonneighbors other than the root. For a vertex at cyclic distance $j$ the number of common neighbors with the root is
+\begin{equation*}
+                 \begin{cases}
+                    2m-j-1,& 1\Le j\Le m,\\
+                    2m+1-j,& m< j\Le 2m .
+                 \end{cases}
+\end{equation*}
+For lifts $0$ and $j$ the integer intervals $[-m,m]$ and $[j-m,j+m]$ intersect in $[j-m,m]$, of size $2m+1-j$. No other translate contributes as $4m+1-j\Ge2m+1$. Remove both centers exactly when $j\Le m$.
+
+These counts distinguish all distances within each of the two classes. Reflection fixing the root interchanges the two vertices at each positive distance, so refinement alone cannot separate them. Thresholds zero and one fail, and two succeeds at every root. Thus the same uniform algorithm of Theorem~\ref{thm:refined} runs in polynomial time throughout the family.
+\end{proof}

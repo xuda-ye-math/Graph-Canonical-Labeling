@@ -1,0 +1,347 @@
+\chapter{Frames and complementary positions}\label{ch:frames}
+
+When we remove positions, their labels can still constrain the others. We choose a common span and inside it subspaces indexed by short lists of vectors and forms. In the stabilizer of these data, every perfect subgroup acting trivially on passive positions and with small movement on active ones fixes the aligned cyclic subspace. This leaves one more problem on the same positions.
+
+The group order pays for local enumeration. The maximum element order bounds the number of field identifications that require separate recursive calls. To separate these costs we call the algorithm on the complement after choosing the span and before enumerating row permutations.
+
+\section{A batch of named positions}
+
+Labels supported on opposite sides of a batch commute. Their projective lifts may commute only up to scalar. For the span retain complementary labels whose lifts commute exactly with every lift supported in the batch.
+
+Use Definition~\ref{def:namedlabels}, with a cyclic input $X=xC$ of ambient prime dimension $m$. The zero case is immediate, so assume $x\ne0$. We use the two projections of \citep[Definition~20.1]{YCL} on the actual group $H$.
+
+\begin{definition}\label{def:batch}
+For a nonempty set $B$ of listed positions put
+\begin{equation*}
+ \begin{aligned}
+     u_i&=1+\lceil\log|G_i|\rceil,& b_i&=\log\max_{g\in G_i}|g|,\\
+     u(B)&=\sum_{i\in B}u_i,& b(B)&=\sum_{i\in B}b_i .
+ \end{aligned}
+\end{equation*}
+Here $|g|$ denotes element order. A batch on $B$ uses an explicit set of $R_0$ row names with $H$ acting through the projection onto $B$. Define
+\begin{equation*}
+ \begin{aligned}
+     K_B&=\ker\Bigl(H\to P\times\prod_{i\notin B}G_i\Bigr),\qquad
+     D_B=\ker\Bigl(H\to\prod_{i\in B}G_i\Bigr),\\
+     D_B^0&=\{d\in D_B:\rho(d)\rho(k)=\rho(k)\rho(d)
+                                   \text{ for all }k\in K_B\},\\
+     U_x&=\Span_F\{x\rho(d):d\in D_B^0\}.
+ \end{aligned}
+\end{equation*}
+Both kernels refer to full listed coordinates even when auxiliary representations have kernels.
+\end{definition}
+
+\begin{lemma}\label{lem:batchorder}
+The subgroup $D_B^0$ is normal in $H$, computable in polynomial time and satisfies
+\begin{equation}\label{eq:batchorder}
+             |H/D_B^0|\Le 2^{2u(B)},\qquad
+             \max_{h\in H/D_B^0}|h|\Le 2^{2b(B)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The two projection kernels are normal and commute on labels. Their scalar commutators on lifts are independent of choices and multiplicative in each variable. Conjugation preserves their being one. This gives normality and the injection of \citep[Lemma~20.2]{YCL},
+\begin{equation*}
+                         D_B/D_B^0\hookrightarrow\Hom(K_B,F^\times).
+\end{equation*}
+Independence as in Lemma~\ref{lem:centralpairing} gives at most $|K_B|$ characters. Each has order at most the largest element order in $K_B$ since a generator of its cyclic image lifts to $K_B$. Both $K_B$ and $H/D_B$ embed in the batch product of order at most $2^{u(B)}$ and element orders at most $2^{b(B)}$. For the second bound in \eqref{eq:batchorder} raise each element to the order of its image in $H/D_B$ and apply the bound in $D_B/D_B^0$.
+
+To find $D_B^0$ form the span of the lifts of $K_B$ by closing the identity under right multiplication by generator lifts. Projective scalar factors leave the span unchanged. Conjugation by $D_B$ acts genuinely and linearly on it with kernel $D_B^0$. Use Proposition~\ref{prop:structure}.
+\end{proof}
+
+\begin{lemma}\label{lem:alignspan}
+The $C^\times$-class of $U_x$ is equivariant in $xC$. In $2^{O(u(B))}N^{O(1)}$ bit operations we can find a canonical class representative $U$, all labels $h$ with $U_x\rho(h)c=U$ for some $c\in C^\times$, and one successful pair. Put
+\begin{equation*}
+ \begin{aligned}
+    H_1&=\{g\in H:U\rho(g)c_g=U\text{ for some }c_g\in C^\times\},\\
+    A_0&=\{a|_U:a\in C,\ Ua\subseteq U\},\qquad s(g)=(\rho(g)c_g)|_U .
+ \end{aligned}
+\end{equation*}
+Then $H_1$ is the full target stabilizer and contains $D_B^0$. The corrected lifts $s(g)$ normalize $A_0$, are determined modulo right multiplication by $A_0^\times$ and satisfy $s(g)s(g')\in s(gg')A_0^\times$. We may use $s(d)=\rho(d)|_U$ on $D_B^0$.
+\end{lemma}
+
+\begin{proof}
+By normality and commutation with $C$,
+\begin{equation*}
+                       U_{x\rho(h)c}=U_x\rho(h)c
+                   \qquad(h\in H,\ c\in C^\times).
+\end{equation*}
+Lemma~\ref{lem:unitlift} gives the assertion on generators of $xC$. Find $U_x$ by closing $Fx$ under generator lifts of $D_B^0$. Every translate of this span is $D_B^0$-invariant. Enumerate $H/D_B^0$ by Lemma~\ref{lem:batchorder}, canonize the subspace by units at each value using Corollary~\ref{cor:subspaces}, choose the least and combine all attaining cosets. The union is the entire transporter to the chosen unit class and gives $H_1$. Apply a successful pair to get $w=x\rho(h)c$ with $U_w=U$.
+
+From $U$ alone find correcting units on generators of $H_1$ by normalizing $U\rho(g)$ and $U$ to the same space and composing the witnesses. The subalgebra of $C$ preserving $U$ maps onto $A_0$, with surjection on units by Lemma~\ref{lem:unitlift}. The full corrected matrices preserve $U$ and normalize $C$, hence their restrictions normalize $A_0$. Two choices at one label differ on the right by the restriction of a preserving unit. The product rule follows, absorbing the projective scalar. On $D_B^0$ no correction is needed. The uncorrected restriction commutes with $A_0$ and with every corrected lift of $H_1\cap K_B$. These are the corrected lifts of \citep[Lemma~20.3]{YCL}.
+
+If $w_i=x\rho(h_i)c_i$ are two successful choices and $g=h_1^{-1}h_2$, then $g\in H_1$. There is a nonzero scalar $\zeta$ with
+\begin{equation*}
+            w_2=w_1s(g)a,\qquad
+            a=(\zeta c_g^{-1}c_1^{-1}c_2)|_U\in A_0^\times .
+\end{equation*}
+The remaining unit preserves $U$ since both choices align the whole span. One alignment suffices.
+\end{proof}
+
+\section{The full object at a batch}
+
+The first span need not determine $xC$. To retain more information we close the current vector under the lifts supported inside the batch that fix each row in turn. The other labels then act on the resulting submodules.
+
+\begin{definition}\label{def:batchobject}
+At any span $U=U_w$ use the stabilizer, restriction algebra and corrected lifts of Lemma~\ref{lem:alignspan}. For each row name $\xi$ put
+\begin{equation*}
+          L_\xi=(H_1)_\xi\cap K_B,\qquad
+          A_\xi^U=\sum_{\ell\in L_\xi}s(\ell)A_0 .
+\end{equation*}
+Write $A_\xi$ when $U$ is clear. The batch object before alignment is
+\begin{equation*}
+            \cB_B(x)=\bigl[U_x,\ (\xi,xA_\xi^{U_x})_\xi\bigr]_{C^\times}.
+\end{equation*}
+Brackets denote simultaneous right multiplication by one unit of $C$ on the span and all the indicated subspaces. A unit fixes the names. A label moves the spaces by its lift and the names by $\xi\mapsto\xi^g$.
+\end{definition}
+
+\begin{lemma}\label{lem:batchaction}
+The batch object is well defined on $xC$ and equivariant under $H$. At a fixed span $U$ equality in its fiber is equality of the tables $(\xi,wA_\xi)_\xi$. The group $H_1$ acts genuinely on these tables by the corrected lifts. At a reference row $\xi$ the action on its submodules factors through the actual complementary projection
+\begin{equation*}
+                         E=(H_1)_\xi/L_\xi ,
+\end{equation*}
+including the solvable factor. For $A=A_\xi$ lifts of $E$ normalize $A$ and multiply modulo $A^\times$. The image $R$ of $D_B^0$ is normal in $E$ and fixes all block centers pointwise in $A/\rad A$. Then $E/R$ is a section of $H/D_B^0$.
+\end{lemma}
+
+\begin{proof}
+We use the row algebras of \citep[Definition~20.4 and Lemma~20.5]{YCL}. The product rule of Lemma~\ref{lem:alignspan} gives a unital algebra $A_\xi$. Indeed the summands for $\ell,\ell'$ multiply into the summand for $\ell\ell'$ since $s(\ell')$ normalizes $A_0$. Generate the algebra from $A_0$ and lifts of generators of $L_\xi$. Changing the lifts by $A_0$-units has no effect.
+
+Take $T=\rho(g)c$, $c\in C^\times$. It sends $U$ onto $UT$. The stabilizers of the two unit classes are conjugate by $g$, and $K_B$ is normal. Conjugation by $T$ transports the restriction algebras, and corrected lifts become corrected lifts at the new span up to restriction units. This follows since $T$ normalizes $C$ and the labels are conjugated by $g$. Hence, between span coordinates,
+\begin{equation*}
+                         T^{-1}A_\xi^U T=A_{\xi^g}^{UT}.
+\end{equation*}
+
+This proves equivariance and independence of the generator by Lemma~\ref{lem:unitlift}. At fixed $U$ a preserving unit restricts to a unit of $A_0$, so preserves each $A_\xi$-submodule. Thus the tables determine the objects in that fiber. The discrepancies in products of corrected lifts preserve the submodules, giving a genuine action.
+
+The kernel on complementary labels in the row stabilizer is $L_\xi$. Its lifts lie in $A^\times$ since a unital matrix algebra contains the inverses of its invertible elements. They fix all $A$-submodules. Thus changing a lift from $E$ changes the operator by a right $A$-unit, proving multiplication and normalization.
+
+The subgroup $D_B^0$ fixes every row name and its original lifts commute with the generators of $A$. Other choices give at most an inner automorphism on $A$, which fixes the block names and centers modulo the radical. The remaining quotient is a quotient of $(H_1)_\xi/D_B^0$. For any $E'\Le E$ the quotient by $E'\cap R$ therefore obeys the same order and element order bounds.
+\end{proof}
+
+\section{One calculation per field identification}
+
+A lift on a semisimple subquotient may permute blocks and move their fields. Once a block and the identification of its center are fixed, the remaining action is projective on a single column space. We need to count calls for the distinct identifications, even if several give the same final image.
+
+\begin{lemma}\label{lem:rowblocks}
+Use $E,R,A$ from Lemma~\ref{lem:batchaction} and $I=\rad A$. Let a subgroup $E'\Le E$ preserve an $A$-subquotient of prime dimension $m_0$ killed by $I$. Suppose the submodule to be canonized there embeds in a cyclic semisimple $A/I$-module. For each source block $\Mat_e(K)$ with ambient and submodule multiplicities $c,j$ one needs at most $2^{2b(B)}$ cyclic requests of dimension $cj[K:\F_p]$ on actual complementary subgroups. The prime dimensions $m_\nu$ satisfy
+\begin{equation*}
+             m_\nu\Le m_0,\qquad \sum_\nu m_\nu\Le 2^{2b(B)}m_0 .
+\end{equation*}
+The other work for the image and full transporter is polynomial in $2^{u(B)}$ and the explicit data.
+\end{lemma}
+
+\begin{proof}
+On a block $\Mat_e(K)$ the module component consists of $c$ by $e$ arrays. A submodule consists of all arrays with columns in one subspace $S\Le K^c$ since matrix units can copy any column to any position. Its simple multiplicity is $j=\dim_K S$. A cyclic semisimple module has at most $e$ independent columns, so the embedding gives $j\Le e$ even when the submodule is supplied without a generator.
+
+Treat the blocks as names and their submodules as contents. First move each source block to the reference block in its orbit with the induced field identification. The sizes and multiplicities correspond because the lift gives compatible isomorphisms on the blocks and module components. In the reference block let $L\Le E'$ be its stabilizer and $L_0$ the kernel on its center.
+
+For $L_0$ the induced automorphism of the matrix algebra is inner by \citep[Lemma~14.26]{YCL}. Compose the operator on the right with a block unit to make it commute with the matrix units. Extend by the identity in the other blocks and lift to an $A$-unit by Lemma~\ref{lem:unitlift}. Such a unit preserves every submodule. The corrected operator is $K$-linear with the same transformation on every column. Freedom in the inner correction is scalar. A change of lift by an $A$-unit is absorbed, and products give corrections for product labels. Thus $L_0$ acts projectively over $K$ on the column space.
+
+The group $L/L_0$ is cyclic and a quotient of $L/(L\cap R)$. Lift a generator of this cyclic group through the relevant sections of $H/D_B^0$. Its order divides that of an element of $H/D_B^0$, so by \eqref{eq:batchorder}
+\begin{equation*}
+                                [L:L_0]\Le 2^{2b(B)} .
+\end{equation*}
+Determine the field action on a basis. One may enumerate the image modulo $E'\cap R$ of order at most $2^{2u(B)}$ to get the required kernels and lifts. Use one coset $rL_0$ for each distinct field map. First move the submodule by $r$, then canonize the column space under $L_0$ in common reference coordinates.
+
+By Lemma~\ref{lem:stack} a positive rank costs one cyclic request of prime dimension $cj[K:\F_p]\Le ce[K:\F_p]$. At rank zero use no request. Recover all ties by Lemma~\ref{lem:branches} and restore the initial move. The column calculation is that of \citep[Lemma~20.6]{YCL}. Sending each source to just one reference and retaining its full record avoids a second sum over target blocks. Use Lemma~\ref{lem:namedtable} after completing every block record. The name permutation image factors through $E'/(E'\cap R)$ and combination requires no new cyclic calls. Since the block dimensions $ce[K:\F_p]$ sum to $m_0$, we obtain both bounds.
+\end{proof}
+
+\section{A linear sum for one row}
+
+We now lift an entire row through the radical of $A$. The intersection with a layer need not be cyclic. We first remove a common submodule as in \citep[Proposition~20.7]{YCL}. To bound the sum of the dimensions themselves we use a shared multiplicity bound for the intersection and the remaining section.
+
+\begin{lemma}\label{lem:rowcost}
+At one reference row, a cyclic submodule of $U$ can be canonized under its row stabilizer with all transporting labels by cyclic requests only on subgroups of the complementary product. For prime dimension $m$ at the start of the batch their prime dimensions satisfy
+\begin{equation}\label{eq:rowlinear}
+                  m_\nu\Le m,\qquad \sum_\nu m_\nu\Le 2^{2b(B)}m .
+\end{equation}
+The other work is polynomial in the data and $2^{u(B)}$.
+\end{lemma}
+
+\begin{proof}
+Work in $E$ with $A=A_\xi$ and $I=\rad A$. Canonize the successive images of the row submodule in $U/UI^l$, beginning with the zero quotient. The lifts normalize $A$ and preserve the filtration. In the complete stabilizer of the preceding target, work in $U/UI^{l+1}$. Write $X$ for the current cyclic row image and put
+\begin{equation*}
+                   B_0=UI^l/UI^{l+1},\qquad Z=X+B_0,\qquad
+                   T=ZI\cap B_0 .
+\end{equation*}
+
+The submodule $Z$ is the preimage of the preceding target, so $Z,T$ are fixed. As $B_0 I=0$ we have $T=XI\cap B_0\Le X\cap B_0$. The intersection $X\cap B_0$ alone need not embed into a cyclic semisimple module. For example, in the regular module $X=U=F[a,b]/(a,b)^2$ the radical has two simple copies over a single block of size one. Removing $T$ always gives an injection
+\begin{equation*}
+                      (X\cap B_0)/T\hookrightarrow X/XI .
+\end{equation*}
+Canonize this submodule in $B_0/T$ by Lemma~\ref{lem:rowblocks}. Move $X$ by a successful label. The inverse image of the chosen target in $B_0$ is now the fixed $B_1=X\cap B_0$. Work in its full stabilizer.
+
+With $Y=Z/B_0$ the remaining data determine a section of
+\begin{equation*}
+             0\longrightarrow B_0/B_1\longrightarrow Z/B_1
+                 \longrightarrow Y\longrightarrow0 .
+\end{equation*}
+Indeed the projection on $X/B_1$ is an isomorphism onto $Y$, whose inverse is an $A$-linear section. Choose an origin among all such sections by fixed linear equations for the sequence. It exists by the current $X$, but is chosen independently of its section. The difference space is
+\begin{equation*}
+                            \Hom_A(Y,B_0/B_1).
+\end{equation*}
+Move a section by the inverse lift on its argument and the direct lift on its value. Both lifts have the same twist on $A$, so this preserves $A$-linearity. An $A$-unit acts trivially on sections, giving a genuine affine action independent of lift choices. The group lies in the solvable factor times the remaining listed groups. Apply Lemma~\ref{lem:namedaffine} to this action. Its line requests are cyclic problems with scalar algebra. Their total charge is at most the prime dimension of the difference space. The section determines $X$ as the preimage of its range in $Z$. Use Lemma~\ref{lem:fiber} at both refinements of every layer and pull the final answer in $E$ back with the kernel $L_\xi$.
+
+To add the two costs use the exact sequence of semisimple modules
+\begin{equation*}
+             0\longrightarrow B_1/T\longrightarrow X/XI
+                    \longrightarrow Y/YI\longrightarrow0 .
+\end{equation*}
+Indeed the inverse image of $YI$ in $X$ is $B_1+XI$ and $B_1\cap XI=T$. At a block $\Mat_e(K)$ let $c,j,t$ be the multiplicities in $B_0/T,B_1/T,Y/YI$, respectively. Since $X/XI$ is cyclic, exactness gives $j+t\Le e$. The multiplicity in $B_0/B_1$ is $c-j$. This last module is killed by $I$, so every difference map factors through $Y/YI$. The block contributes $t(c-j)[K:\F_p]$ to the prime dimension of the difference space by the matrix-unit description of simple modules.
+
+For the intersection Lemma~\ref{lem:rowblocks} used at most $q=2^{2b(B)}$ calls of dimension $cj[K:\F_p]$ at this block. A move to the chosen intersection may have permuted the blocks. Their sizes and multiplicities correspond, so sum the costs in the new coordinates. The two contributions sum to at most
+\begin{equation*}
+           \bigl(qcj+t(c-j)\bigr)[K:\F_p]
+                \Le q c(j+t)[K:\F_p]\Le qce[K:\F_p].
+\end{equation*}
+Here we sum the section dimensions across all blocks before applying the affine lemma. No independent action on individual section components is needed.
+
+The sum is at most $q\dim_{\F_p}(B_0/T)$ on this layer. Each individual intersection request is bounded by its ambient block dimension, and each section request by the layer dimension. Summing over the filtration gives \eqref{eq:rowlinear} since the dimensions of the layers sum to $\dim_{\F_p}U\Le m$. The polynomial number of layer calculations and local enumerations give the other work bound.
+\end{proof}
+
+\begin{proposition}\label{prop:onebatch}
+The object $\cB_B(x)$ admits a canonical image and full transporter with the complementary requests of at most $R_0$ source rows, each obeying \eqref{eq:rowlinear}. Apart from these requests the bit cost is
+\begin{equation*}
+                       2^{O(u(B))}\bigl((R_0+1)N\bigr)^{O(1)} .
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Take the first entry and one alignment by Lemma~\ref{lem:alignspan}. By Lemma~\ref{lem:batchaction} the remaining data form a genuine table in a fixed $H_1$. Encode them by the fixed $U$ and the row subspaces themselves. Canonize each source row once by moving it to its reference name, applying Lemma~\ref{lem:rowcost} and restoring the preliminary row move. The row permutation image has order at most $|H_1/D_B^0|\Le 2^{2u(B)}$. Apply Lemma~\ref{lem:namedtable} and restore the initial alignment label. Different alignments leave the same $H_1$-orbit.
+
+The enumeration for the first entry ends before the first row calculation. Enumeration of row permutations starts only after all row records are complete. Neither multiplies the number of complementary calls.
+\end{proof}
+
+\section{Small movement and a family of frames}
+
+We now select the rows. We will require all short lists of vectors and linear forms at active positions, each accompanied by an additional test at one position. A small movement subgroup can be detected by one of the lists. The extra tests separate the possible actions of that subgroup by Proposition~\ref{prop:separation}.
+
+\begin{definition}\label{def:frames}
+Choose a set $I$ of active listed positions. All other positions and the solvable domain are passive. At each active position take a representation
+\begin{equation*}
+           \eta_i:G_i\to\GL(V_i),\qquad
+           V_i=\F_{Q_i}^{\,n_i},\qquad \ker\eta_i\Le Z(G_i),
+\end{equation*}
+where $Q_i$ is a power of $p$ and $n_i\Ge1$. For integers $r_0,t$ and an absolute constant $C_*$ assume
+\begin{equation}\label{eq:framebounds}
+  \begin{aligned}
+      r_0&\Ge\max(3,\lceil\log(s+2)\rceil),& 1&\Le t\Le r_0,\\
+      n_i\lceil\log Q_i\rceil&\Le r_0,& \log|G_i|&\Le C_* n_i^2\log Q_i .
+  \end{aligned}
+\end{equation}
+For $B\subseteq I$ a frame is an ordered list of at most $4t$ marks. Each mark specifies $i\in B$, a choice of $V_i$ or its dual and an element of that space. For a form $\lambda$ put $\lambda^g(v)=\lambda(vg^{-1})$. Allow zero marks, repetitions and the empty frame. A row is a frame followed by an empty test or by an ordered tuple of at most fourteen additional vectors at one named position of $B$, possibly absent from the frame. Use every such row.
+\end{definition}
+
+\begin{definition}\label{def:gap}
+For a matrix group $Y$ on $V$ write $[V,Y]$ for the span of the differences $vy-v$ and $V^Y$ for the common fixed space. Set
+\begin{equation*}
+       \operatorname{mov}_V(Y)=\dim[V,Y]+\operatorname{codim}_V V^Y,\qquad
+       g_I(Y)=\sum_{i\in I}\operatorname{mov}_{V_i}(\eta_i(Y_i)),
+\end{equation*}
+where in the second expression $Y$ is a label subgroup with projections $Y_i$. Use each space's own field. Call $Y$ eligible if it is perfect, trivial at all passive positions including the solvable domain, and $g_I(Y)\Le4t$. A label group has the \emph{movement gap} if its only eligible subgroup is trivial.
+\end{definition}
+
+These are the frames and movement parameters of \citep[Definitions~18.1, 18.2 and~20.9]{YCL}. For a family of batches we take the indexed tuple of their objects. The label is common. The units used in defining the objects may be chosen independently in different batches.
+
+\begin{lemma}\label{lem:frameseparation}
+Let a fixed family of nonempty batches contain every nonempty set of at most $4t$ active positions as a subset of some batch. Suppose $a$ transports the family of objects to its selected target, with full target stabilizer $S$ in $H$. Then every eligible subgroup $Y\Le S$ fixes $X'=(xC)^a$.
+\end{lemma}
+
+\begin{proof}
+Put $x'=x\rho(a)$. By equivariance the family at $x'$ represents the selected target. At an active position with trivial matrix image the perfect group $Y_i$ lies in a central kernel, hence is trivial. Every other position contributes at least one to $g_I(Y)$. Thus for nontrivial $Y$ its support lies in a batch $B$.
+
+Use the span $U=U_{x'}$ and the corrected data for this batch alone. Its first entry is preserved by $Y$, so $Y\Le H_1\cap K_B$. For $y\in Y$ the whole object is fixed and Lemma~\ref{lem:batchaction} gives
+\begin{equation*}
+             (x'A_\xi)s(y)=x'A_{\xi^y},\qquad x's(y)\in x'A_{\xi^y}.
+\end{equation*}
+Choose a member of $A_{\xi^y}$ agreeing with $s(y)$ on $x'$. Both operators commute literally with the original lifts of $D_B^0$ on $U$ by Lemma~\ref{lem:alignspan} and the definition of the row algebras. They therefore agree on the spanning family $x'\rho(D_B^0)$ and are equal. Since $y$ permutes the rows,
+\begin{equation}\label{eq:allrows}
+                         s(Y)\subseteq\bigcap_\xi A_\xi .
+\end{equation}
+
+Use the separation argument of \citep[Lemma~20.10]{YCL} in $\Pi=H_1\cap K_B$. Mark bases of the difference spaces $[V_i,\eta_i(Y_i)]$ and of the annihilators of the fixed spaces $V_i^{\eta_i(Y_i)}$. Their total length is $g_I(Y)$. Let $L$ be the stabilizer of this frame in $\Pi$. For the matrices $y_i,\ell_i$ at a position of $y\in Y$, $\ell\in L$ the two kinds of marks give
+\begin{equation*}
+                 (y_i-1)(\ell_i-1)=0,\qquad
+                 (\ell_i-1)(y_i-1)=0 .
+\end{equation*}
+
+Indeed $\ell_i$ fixes the differences pointwise and the image of $\ell_i-1$ lies in the fixed space of $Y_i$. Thus the matrices commute. The common matrix kernel in $\Pi$ is central since all complementary labels are trivial there. For a fixed $\ell$ the label commutator is consequently a homomorphism on $Y$ into an abelian group. Perfection gives $[Y,L]=1$ on labels.
+
+Use the stabilizers in $\Pi$ after all additional tests on this frame as $\cL$, including $L$ itself. If $D\Le L$ surjects onto a nonabelian simple group, its intersection with the common matrix kernel maps trivially by centrality. The map factors through a single matrix projection. Otherwise each projection kernel would have full image by normality, and so would their intersection, by successively taking commutators of normal subgroups with full image. This contradicts the trivial image of the common kernel.
+
+Apply \citep[Lemma~18.5]{YCL} to the image of $D$ at this position with the induced surjection. There is a tuple of at most fourteen vectors whose pointwise stabilizer has proper image. Pull back this test to obtain $L'\in\cL$ cutting down the image of $D\cap L'$. We have the separating family of Definition~\ref{def:tests}. The lifts normalize $A_0$ and multiply modulo its units. For $L'\in\cL$ the algebra $\sum_{\ell\in L'}s(\ell)A_0$ is exactly its row algebra and contains $s(Y)$ by \eqref{eq:allrows}. Proposition~\ref{prop:separation} gives $s(Y)\subseteq A_0^\times$.
+
+Every such unit lifts to a preserving $C$-unit by Lemma~\ref{lem:alignspan}. Undoing the correction gives $x'\rho(y)\in x'C^\times$. Thus $Y$ fixes $X'$. This uses only the chosen batch and needs no common correcting unit across batches.
+\end{proof}
+
+\section{Keeping only one remaining problem}
+
+The eligible subgroups need not generate another eligible subgroup. They do generate a normal subgroup that fixes the entire remaining orbit. We compute it from frames, so we need no list of the eligible subgroups.
+
+\begin{lemma}\label{lem:frameresidual}
+Assume the family target in Lemma~\ref{lem:frameseparation} was chosen canonically. Let $K$ be generated by all eligible subgroups of $S$. In $2^{O(r_0(t+1))}N^{O(1)}$ bit operations one can compute $K\unlhd S$ and $J\Le S$ with $S=KJ$ and $K\cap J$ nilpotent. Then $J$ has the movement gap. A single cyclic answer for $X'$ in $J$ suffices for the full answer at the current positions.
+\end{lemma}
+
+\begin{proof}
+Eligibility is preserved by conjugation in $S$ by the movement formula and the passive kernel condition. Thus $K$ is normal and perfect. Take the passive kernel $S_0$ in $S$ and its image $\bar S_0$ on the active matrices, with central kernel. For every frame $\xi$ of length at most $4t$ on all active positions let $U_i$ be the span of its marked vectors and $A_i$ the annihilator of its marked forms at $i$. Form
+\begin{equation*}
+         \bar S_0[\xi]=\{g\in\bar S_0:V_i(g_i-1)\subseteq U_i,\
+                              A_i(g_i-1)=0\text{ for every }i\}.
+\end{equation*}
+These conditions fix bases of $U_i^\perp$ in the dual and $A_i$ in the original space. The stable derived term is perfect with movement at most the frame length, since each difference space lies in $U_i$ and each fixed space contains $A_i$. Conversely the marks used in Lemma~\ref{lem:frameseparation} put every perfect subgroup of movement at most $4t$ into one such group, hence into its stable derived term. This is the construction of \citep[Lemma~18.3]{YCL}.
+
+Each of these perfect subgroups lifts to a perfect subgroup of the same movement by taking the stable derived term of its preimage in $S_0$. Thus $K$ maps onto the generated subgroup in the matrix image. For its full preimage $D$ in $S_0$, the quotient $D/K$ is an image of the central kernel, hence abelian. The stable derived term of $D$ is therefore exactly $K$.
+
+The vector and dual domains at one position have size at most $2^{r_0}$. By \eqref{eq:framebounds} a mark with its position uses $O(r_0)$ bits, so there are at most $2^{O(r_0(t+1))}$ frames. Use Lemma~\ref{lem:presentation} and Proposition~\ref{prop:structure} for the image, point stabilizers and derived groups. Apply \citep[Proposition~4.17(iii)]{YCL} to $K\unlhd S$ to obtain $J$ within the cost. Every eligible subgroup of $J$ lies in $K\cap J$, and a nilpotent perfect group is trivial.
+
+By Lemma~\ref{lem:frameseparation} we have $K\Le S_{X'}$. For a target $Z$ in the remaining orbit Lemma~\ref{lem:fiber} therefore gives
+\begin{equation*}
+            (X')^S=(X')^J,\qquad T_H(xC,Z)=a K T_J(X',Z) .
+\end{equation*}
+Adjoin $K$ to the source stabilizer in $J$, using normality in $S$. Make the choice of $J$ from the fixed descriptions of $S,K$. Different alignment labels give the same remaining $S$-orbit and hence the same $J$-orbit. Finally apply Lemma~\ref{lem:cycliccoordinates} to recover the generator and unit in the original module.
+\end{proof}
+
+\section{The recursion on complementary positions}
+
+A small batch may remove too little of the problem. We include a common set of positions in every batch at a node and then add positions to cover all small supports. The mass of the common set determines the depth. As in \citep[Definition~20.8 and Proposition~20.12]{YCL}, the order and the maximum element order enter different parts of this count.
+
+\begin{definition}\label{def:frametree}
+At the root with active set $I_{\rm in}$ fix
+\begin{equation}\label{eq:treethreshold}
+ \begin{aligned}
+       A&=\sum_{i\in I_{\rm in}}u_i,&
+       e&=\max\bigl(\{0\}\cup\{u_i:i\in I_{\rm in}\}\bigr),\\
+       v&=r_0(t+1),&
+       M_0&=\max(1,2e,\lceil\sqrt{Av}\rceil).
+ \end{aligned}
+\end{equation}
+Fix these parameters and lists throughout. At each node retain all passive positions and let $I$ be the remaining active set. If $\sum_{i\in I}u_i\Le M_0$, the node is terminal. Otherwise take a fixed order and accumulate positions until their mass first reaches $M_0/2$. This seed has mass at most $M_0$ since $e\Le M_0/2$. Take all batches consisting of the seed and at most $4t$ further active positions, with the rows of Definition~\ref{def:frames}. Their positive-dimensional complementary requests are its children. Settle zero dimensions directly. A residual request or one at a terminal on passive positions alone is outside this tree.
+\end{definition}
+
+\begin{proposition}\label{prop:frametree}
+At a node of prime dimension $m>0$ assign weight
+\begin{equation}\label{eq:linearweight}
+                    \Psi=m 2^{c_0+\sum_{i\in I}c_i},
+                    \qquad c_0\Ge0,\quad c_i\Ge 2b_i ,
+\end{equation}
+with fixed coefficients throughout the tree. At each nonterminal node at most one residual request of the same weight is needed, on a group with the movement gap. At each terminal at most $2^{M_0}$ passive requests are needed. Every child has prime dimension at most the parent's, and
+\begin{equation}\label{eq:treeweight}
+               \sum_{\text{nodes}}\Psi\Le\Psi_{\rm in}\,2^{O(v+Av/M_0)} .
+\end{equation}
+The work of a node with explicit description of size $N_{\rm node}$ apart from these requests and children takes $2^{O(M_0+te+v)}N_{\rm node}^{O(1)}$ bit operations. All requests ask for canonical images with full transporters.
+\end{proposition}
+
+\begin{proof}
+At a terminal enumerate the actual image on the active labels, of order at most $2^{M_0}$. Its kernel embeds in the passive product. Use one joint lift per image value to move the input, then ask for a cyclic answer in this kernel on the passive domains. Combine all ties by Lemma~\ref{lem:branches}. This includes the empty active set.
+
+At a nonterminal node take the batch objects of Proposition~\ref{prop:onebatch} and apply Lemma~\ref{lem:namedtable} with trivial permutation of the batch names. This imposes one common label on all records in the actual group. The unit choices in distinct records are independent because each record already denotes a class under one simultaneous unit for its batch. Obtain a joint transporter $a$ and the whole stabilizer $S$ of the resulting family. The batches cover every support in Lemma~\ref{lem:frameseparation}. Lemma~\ref{lem:frameresidual} gives one residual request on the same space and algebra. Recompute all group descriptions from the fixed ordered domains.
+
+There are at most $(s+1)^{4t}$ ways to add positions to the seed, using padding in an ordered list. Each row has at most $4t$ marks and at most fourteen additional vectors, each with $O(r_0)$ bits. This gives $2^{O(v)}$ batches and source rows in total. Since $u(B)\Le M_0+4te$, the stated local bound follows from the batch, table and residual calculations. Enumeration of spans precedes the row calls. Enumeration of row or block permutations uses their completed records. Neither gives a multiplier on the number of children.
+
+Each child for $B$ deletes the entire batch. By \eqref{eq:rowlinear} the child weights per source row sum to at most
+\begin{equation*}
+                    2^{2b(B)}m 2^{c_0+\sum_{i\in I\setminus B}c_i}
+                             \Le\Psi ,
+\end{equation*}
+using $2b(B)\Le\sum_{i\in B}c_i$ in \eqref{eq:linearweight}. Each individual dimension is at most $m$. Thus all children of one node have total weight at most $2^{O(v)}\Psi$. Every edge removes mass at least $M_0/2$, so the depth is at most $2A/M_0$. Summing over the levels proves \eqref{eq:treeweight}. With the outside calls supplied this depth also gives termination. Recovering the transporters in reverse order gives the asserted reduction.
+\end{proof}
