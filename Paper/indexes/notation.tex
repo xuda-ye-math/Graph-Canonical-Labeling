@@ -45,30 +45,30 @@ The symbols below are grouped by the problem under consideration. For example, $
 \IndexBlock{Fixed positions and subspaces}
 \Notation{P,G_i,H}{Solvable group, listed groups and actual subgroup of their product}{def:namedlabels}
 \Notation{m,xC}{Dimension over the prime field and a cyclic subspace}{def:namedlabels}
-\Notation{w_i,W,\mathfrak r}{Individual widths, their sum and a bound on the widths and log number of positions}{eq:namedweights}
+\Notation{w_i,W,\mathfrak r}{Widths, their sum and a bound on widths and log number of positions}{eq:namedweights}
 \Notation{N_1,D,M}{Kernel, normal $p$-subgroup and order bound on the central quotient}{eq:centralkernel}
 \Notation{u(B),b(B)}{Sums on a batch from group orders and maximum element orders}{def:batch}
 \Notation{K_B,D_B}{Subgroups supported on the batch and on its complement}{def:batch}
-\Notation{D_B^0,U_x}{Complementary subgroup with commuting lifts and the span of the translates of $x$}{def:batch}
+\Notation{D_B^0,U_x}{Complementary subgroup with commuting lifts and span of translates of $x$}{def:batch}
 \Notation{\eta_i,V_i}{Local representation and space at an active position}{def:frames}
 \Notation{\operatorname{mov}_V(Y)}{Dimension of the difference space plus codimension of the fixed space}{def:gap}
 \Notation{B_*}{Threshold on the log order of a nonabelian simple section}{def:small}
 \IndexBlock{Moving positions and affine points}
 \Notation{\widehat G,H}{Ambient product of alternating and wreath factors and the given subgroup}{eq:mixed}
 \Notation{\lambda,\cH}{Width threshold and positions of at least this width}{eq:heavy}
-\Notation{a_i,h(a_i),\omega}{Rounded log order bounded below by one, its bit length and the sum of bit lengths}{eq:orderwidth}
+\Notation{a_i,h(a_i),\omega}{Rounded log order at least one, bit length and total bit length}{eq:orderwidth}
 \Notation{P(U),A(U),s(g)}{Stabilizer of the span up to units, restricted algebra and corrected lift}{eq:batchlifts}
 \Notation{L_q(U),D_q,D_*}{Test subgroup, test algebra and intersection of the algebras}{def:batchtests}
 \Notation{\cH\cup I,t}{Heavy positions with selected light positions and the size limit on $I$}{def:marked}
 \Notation{M_i,A_i}{Chief factor and algebra spanned by the corresponding normal subgroup}{def:homogeneous}
-\Notation{\mu(T),\Sigma}{Least proper subgroup index and sum of the log indices over the original slots}{eq:slotweight}
-\Notation{n_0,a,L}{Prime dimension, permutation source degree when available and cost factor for the linear part}{thm:affine}
+\Notation{\mu(T),\Sigma}{Least proper subgroup index and sum of log indices over original slots}{eq:slotweight}
+\Notation{n_0,a,L}{Prime dimension, source degree when available and linear cost factor}{thm:affine}
 \Notation{\cU,D_v(t)}{Conjugacy class and displacement of a point by a member of the class}{eq:displacement}
 \IndexBlock{Blocks and the recursion on degree}
 \Notation{\cB,P,L_\alpha}{Partition, action on blocks and induced group within a block}{def:paired}
 \Notation{\widetilde G,P_0,K_0}{Paired cover, common action on blocks and its kernel}{def:paired}
 \Notation{F_\alpha}{Kernel of restriction to the two copies of a block}{eq:blockkernels}
-\Notation{G,K,R}{Group of the current search, kernel on blocks and denominator on the paired cover}{eq:searchgroup}
+\Notation{G,K,R}{Search group, block kernel and denominator on the paired cover}{eq:searchgroup}
 \Notation{E,W}{Extra group and top group in a request from a partition}{eq:partitionrequest}
 \Notation{e,\theta_e^X}{Directed edge with a row name and the isomorphism it carries}{lem:linkcriterion}
 \Notation{\phi_D,V_D}{Map at a vertex and object rooted there}{eq:rootmatch}
@@ -81,10 +81,33 @@ The symbols below are grouped by the problem under consideration. For example, $
 \Notation{C_\beta,R_\beta}{Siblings with a common parent and its primitive group on these siblings}{eq:parentorder}
 \Notation{v}{Proposed degree tested before a recursive call}{eq:dispatch}
 \IndexBlock{Families of subsets and graph refinement}
-\Notation{h,r,w,l}{Ground set size, family size, smaller of the present and absent counts, and required order}{eq:momentorder}
+\Notation{h,r,w,l}{Set size, family size, smaller count of present or absent sets, required order}{eq:momentorder}
 \Notation{u_A,M_j,B_s}{Augmented incidence vector, incidence moment and matrix of tensor rows}{def:moments}
 \Notation{d_{AB},m_{AB}}{Actual and possible numbers of neighbors in $B$ of a vertex in $A$}{eq:colorcounts}
 \Notation{b(G),P,F}{Bound per color, matrix of toggles and resulting colored graph}{eq:colordegree}
 \Notation{t(B,r)}{Least successful splitting threshold at a specified root}{def:threshold}
 \Notation{t_B,t(G)}{Best threshold in a component and maximum over components of $F$}{eq:bestroot}
+\IndexBlock{Positions and separating marks}
+\Notation{R,\Theta,D}{Position group, prescribed subgroup and normal subgroup fixing letters}{def:mark}
+\Notation{\Omega,Z}{New alphabet and marked set of tuples}{eq:mark}
+\Notation{K,M,P,L}{Chief quotient, minimal normal subgroup, supplement and their intersection}{eq:markfactor}
+\Notation{\cL}{Orbit of prime-field forms specifying the affine equations}{eq:markequations}
+\Notation{I,\tau,s_\tau,\Theta_\tau x}{Ground set, type name, number of positions and coset of injections}{def:injections}
+\Notation{C,\rho_C,k_C(g)}{Occupied parent, least injection and change of coordinates in a parent}{eq:parentaction}
+\Notation{J}{Stabilizer of the mark, giving the next position group}{eq:parentmark}
+\Notation{k}{Maximum length of an orbit on positions of one type}{thm:positionorbits}
+\IndexBlock{Cores and labeled pieces}
+\Notation{K_h}{Complete graph whose subdivision is excluded}{thm:topological}
+\Notation{\cl_t(P,A)}{Ordinary closure of the seed set $A$ at threshold $t$}{def:twoclosures}
+\Notation{\cl_t(W,\chi,A)}{Closure on the complete graph with the pair colors and adjacency bit}{def:twoclosures}
+\Notation{\xi_\infty,\chi_W}{Stable triple colors and induced pair colors on the interior}{eq:paircolors}
+\Notation{P,S,W}{Induced graph of a piece, its marked boundary and its interior}{def:piece}
+\Notation{X,B_X,D}{First successful candidate, its trial set and the core of the piece}{eq:trials}
+\Notation{Z,U_Z,P_Z}{Interior, boundary and induced graph of a child}{eq:piecechild}
+\Notation{\tau_{\mathrm{size}}(G)}{Least successful threshold using the boundary size test}{prop:sizethreshold}
+\Notation{\alpha_v H_v}{Family of numberings of the core at trial vertex $v$}{eq:corecovariance}
+\Notation{T,S_T,\beta_T}{Canonical marked child copy, its boundary and the increasing map onto it}{eq:childrecord}
+\Notation{\Theta_T,y_Z,R_Z}{Induced boundary group, injection into the core and child record}{eq:childrecord}
+\Notation{\gamma,K,F_v}{Selected numbering of the core, target stabilizer and pointed labeling}{lem:corechoice}
+\Notation{\cB(P,S),\tau(G)}{Stable classes on the marked boundary and the threshold using their sizes}{def:boundaryclasses}
 \end{NotationList}

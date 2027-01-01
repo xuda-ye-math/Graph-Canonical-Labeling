@@ -15,7 +15,7 @@ imports:
 
 # Affine actions with a coprime linear image
 
-The refinement argument will act on spaces of dimension polynomial in the number of listed subsets. These spaces need no certificate of origin from a permutation module. We use the string and double coset algorithms after their recurrences have been solved.
+The refinement argument will act on spaces of dimension polynomial in the number of listed subsets. These spaces need no certificate of origin from a permutation module. We use the string and double coset algorithms after their recurrences have been solved. The weight argument follows [YCZ](../references.md#references::ref::YCZ). We derive its degree comparison here from the simple group and classical model estimates of Ye, Chu and Lin.
 
 <a id="13_refinement/1_nonmodular::lem::coprime_weight"></a>`lem::coprime_weight` << [7_vectors/5_coordinates::def::leaf](../7_vectors/5_coordinates.md#7_vectors/5_coordinates::def::leaf)
 
@@ -26,7 +26,30 @@ For a homogeneous input of dimension $m$ over a field of characteristic $p$ with
 
 Let $T_v$ be the simple group in a slot and $h_v$ the dimension of its projective factor in [coordinates](../7_vectors/5_coordinates.md#7_vectors/5_coordinates::lem::coordinates). Each $T_v$ is a section of $H$, so $p\nmid |T_v|$. Conjugation on the endomorphism space of the factor is a faithful genuine representation of dimension $h_v^2$. Averaging yields complete reducibility. Hence it has a nontrivial simple constituent over the algebraic closure.
 
-Use the ordinary degree and nonmodular comparison in [YCZ](../references.md#references::ref::YCZ). In characteristic prime to the order, the least nontrivial simple degree equals the least nontrivial ordinary irreducible degree $D_0(T_v)$. The minimum index estimate gives an absolute $c$ with
+Write $T=T_v$ and let $e=D_0(T)$ be the smallest degree of a nontrivial irreducible complex representation. First $e\le h_v^2$. Indeed the primitive central idempotents of the complex group algebra have the form
+
+$$
+          e_\chi=\frac{\chi(1)}{|T|}\sum_{g\in T}\chi(g^{-1})g .
+$$
+
+Their coefficients lie in $\mathbb Z[\zeta_{|T|},1/|T|]$ by the eigenvalues of group elements. Reduce at a prime over $p$ into $\overline{\mathbb F}_p$. On the regular module the characteristic polynomial of multiplication by $e_\chi$ is
+
+$$
+                  X^{|T|-\chi(1)^2}(X-1)^{\chi(1)^2}.
+$$
+
+The polynomial reduces with the same two multiplicities. The reduced idempotents are therefore nonzero, orthogonal and of the same ranks. They remain primitive since the dimension of the center is the number of conjugacy classes in either field, by the class sums. Both algebras are split semisimple, so the dimensions of their simple modules are the square roots of these ranks. The idempotent of the trivial module stays the trivial one. This gives the inequality from the nontrivial constituent above.
+
+We next prove $\mu(T)\le e^c$ for an absolute $c$ using the families of [YCL_4](../references.md#references::ref::YCL_4). A nontrivial representation is faithful. In $A_j$ the disjoint three-cycles give an elementary abelian group of rank $\lfloor j/3\rfloor$. The characters occurring in a faithful restriction must span its dual, so $e\ge\lfloor j/3\rfloor$, whereas $\mu(T)\le j$.
+
+For a classical model of natural dimension $l\ge16$ and field parameter $q$, use the matrix subgroup of [YCL_5](../references.md#references::ref::YCL_5) arising from $\operatorname{SL}_j(q)$, with $j\ge(l-2)/2$. Its first-row unipotent subgroup $\mathbb F_q^{j-1}$ embeds in $T$. The lower block $\operatorname{SL}_{j-1}(q)$ permutes all nontrivial characters transitively. Indeed these are the maps $x\mapsto\psi(xz)$ for nonzero columns $z$ and one fixed nontrivial additive character $\psi$ of $\mathbb F_q$. Faithfulness forces one such character to occur, hence all of them. The action on projective points has a nontrivial orbit over a field of size at most $q^2$, giving
+
+$$
+           e\ge q^{j-1}-1,\qquad
+           \mu(T)\le q^{2l}\le(e+1)^8 .
+$$
+
+For the remaining Lie families the rank is bounded and the order estimate in the proof of the model proposition of [YCL_5](../references.md#references::ref::YCL_5) gives $|T|\le e^{O(1)}$. The remaining finite list is absorbed since $e\ge2$. Thus
 
 $$
        \log\mu(T_v)\le c\log D_0(T_v)\le 2c\log h_v .

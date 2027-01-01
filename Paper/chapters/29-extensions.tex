@@ -1,0 +1,171 @@
+\chapter{Large boundaries and relations of arbitrary arity}\label{ch:extensions}
+
+A boundary may contain many vertices while its automorphisms have only small orbits there. For instance a path of arbitrary length allows at most two images of any vertex. We first replace the number of positions in Theorem~\ref{thm:shortinjections} by the largest orbit length of a position group. This will allow us to test boundary classes separately. We finish with an application of Theorem~\ref{thm:topological} to relational structures.
+
+\section{The first unequal projection}
+
+A position group may link permutations on many blocks. For instance it could allow flips of pairs of positions provided an even number of pairs are flipped. Omitting any one pair loses this condition. We will detect the first difference between two groups on successive unions of blocks, using two copies of the last block as the permutation domain for Theorem~\ref{thm:separate}. The resulting alphabet may be larger.
+
+% PP 14_attachments/3_orbits::lem::prefix
+\begin{lemma}\label{lem:prefixmark}
+Let $\Theta<R\Le\prod_{i=1}^l\Sym(O_i)$ on disjoint ordered blocks of sizes at most $k$. A mark for $\Theta<R$ with trivial prescribed subgroup can be found in $(Q_{\max\{5,k\}}N)^{O(1)}$ deterministic bit operations.
+\end{lemma}
+
+\begin{proof}
+First replace the given blocks by the orbits of $R$ in order of their least positions. These refine the given partition and still have size at most $k$. Write $O_1,\ldots,O_l$ for the resulting list. Choose the first $j$ where the projections of $\Theta$ and $R$ to the first $j$ blocks differ. Such a $j$ exists since the full action on the positions is faithful. Write $a$ for restriction to the preceding blocks and $b$ for restriction to $O_j$, allowing $a$ to be trivial. Put $P=(a,b)(\Theta)$.
+
+For each $r\in R$ we can choose a member of $\Theta$ agreeing with $r$ on the preceding blocks because $a(\Theta)=a(R)$. Keep its action $c$ on $O_j$ alongside $b(r)$. Form the group and maps
+\begin{equation}\label{eq:prefixgroups}
+ \begin{aligned}
+      L&=\{(r,c)\in R\times\Sym(O_j):(a(r),c)\in P\},\\
+      p(r,c)&=r,\qquad \psi(r,c)=(b(r),c),\\
+      U&=\psi(L),\qquad V=\psi(p^{-1}(\Theta)),\qquad D=\psi(\ker p).
+ \end{aligned}
+\end{equation}
+Now $p$ is onto, $D\unlhd U$ and $D\Le V$. Taking any lift of $r$ in $L$ and applying $\psi$ modulo $D$ gives a well-defined epimorphism $\pi:R\to U/D$.
+
+We claim that
+\begin{equation}\label{eq:prefixpreimage}
+           \pi^{-1}(V/D)=\{r\in R:(a(r),b(r))\in P\}.
+\end{equation}
+Indeed let $a_0=a(r)$ and $b_0=b(r)$ and choose a lift $(r,c)$. If $(a_0,b_0)\in P$, replace $r$ by a member of $\Theta$ having this same prefix and keep $c$. This gives $(b_0,c)\in V$.
+
+Conversely $\pi(r)\in V/D$ implies $(b_0,c)\in V$ since $D\Le V$. Some $a'$ then satisfies $(a',c),(a',b_0)\in P$. Together with $(a_0,c)\in P$ this gives
+\begin{equation*}
+                  (a_0,c)(a',c)^{-1}(a',b_0)=(a_0,b_0)\in P .
+\end{equation*}
+Thus \eqref{eq:prefixpreimage} holds. Its right side contains $\Theta$ and is proper in $R$ by the choice of $j$, proving $V<U$.
+
+The groups $U,V,D$ act on two copies of $O_j$. Apply Theorem~\ref{thm:separate} to $D\Le V<U$. The action on letters factors through $U/D$ even if its kernel strictly contains $D$. Pull it back along $\pi$. Surjectivity makes the stabilizer of the pulled-back mark proper in $R$, and \eqref{eq:prefixpreimage} shows that it contains $\Theta$.
+
+We can find the first unequal projections by comparing orders. For each generator $r$ of $R$ lift $a(r)$ to $\theta\in\Theta$ and take $c=b(\theta)$. Adjoin generators of
+\begin{equation*}
+                       \ker p=\{1\}\times b(\Theta\cap\ker a).
+\end{equation*}
+These generate $L$ since they generate its image under $p$ and its kernel. For $p^{-1}(\Theta)$ use $(\theta,b(\theta))$ for the generators of $\Theta$ and the same kernel. Use Lemma~\ref{lem:presentation} for the images, kernels and lifts. Evaluating the letter action on the chosen lifts supplies the desired action of $R$. Finally $Q_{\max\{5,2k\}}\Le Q_{\max\{5,k\}}^{O(1)}$.
+\end{proof}
+
+% PP 14_attachments/3_orbits::thm::orbits
+\begin{theorem}\label{thm:positionorbits}
+Let $H\in\Gd$ act on the target of the injections of Definition~\ref{def:injections}. Let $k$ be the largest orbit length of the groups $\Theta_\tau$ on their respective positions, with $k=0$ if there are no positions. We can compute a deterministic full answer in
+\begin{equation*}
+                        (Q_{\max\{d,k\}}N)^{O(1)}
+\end{equation*}
+bit operations. The number of positions in each injection is unrestricted.
+\end{theorem}
+
+\begin{proof}
+Use the orbits of each $\Theta_\tau$ in order of their least positions as the initial blocks in Lemma~\ref{lem:parentdescent}. All subsequent position groups lie inside the product of symmetric groups on those blocks. Lemma~\ref{lem:prefixmark} supplies the mark at each strict step, so $q=\max\{d,k\}$ suffices.
+\end{proof}
+
+\section{Full labeling cosets}
+
+When a single record meets the entire ground set, we can use it to supply the first numbering. Its position group then controls the group on the target as well.
+
+% PP 14_attachments/3_orbits::cor::labelings
+\begin{corollary}\label{cor:fulllabelings}
+For a multiset of records on $m$ points in which every injection is a bijection, the group acting on the target may be the full symmetric group $S_m$. A canonical multiset, a labeling onto it and generators of its full automorphism group can be computed in $(Q_{\max\{5,k\}}N)^{O(1)}$ deterministic bit operations, with $k$ the largest position orbit length.
+\end{corollary}
+
+\begin{proof}
+The empty multiset allows all labelings. Otherwise take the least occurring type and write $\Theta$ for its position group. For each distinct record $\Theta x$ of this type use $x^{-1}$ to number the common ground set by $[m]$. Exactly the labelings in $x^{-1}\Theta$ send this record to $\Theta$. In this branch apply Theorem~\ref{thm:positionorbits} to the whole numbered multiset with $\Theta$ acting on $[m]$. It embeds in a product of symmetric groups of degrees at most $k$, so Lemma~\ref{lem:closure} permits $d=\max\{5,k\}$.
+
+Changing the representative changes the numbered input only by $\Theta$. Relabeling the ground set permutes the trials up to the same action. Choose the least resulting multiset. It contains the record $\Theta$ of the chosen type. Every labeling onto this multiset must send some tried record to that occurrence. The corresponding branch has the winning output in its orbit, hence also as its canonical image. Thus all the labelings onto the selected multiset are exactly the union of the winning branch answers.
+
+Write a winning branch answer as $A_i t_i$ in source coordinates, conjugating the returned group if necessary. Fix a winning labeling $t$. Right multiplication of the union by $t^{-1}$ gives the source automorphism group. It is generated by the $A_i$ and the maps $t_i t^{-1}$. Indeed it contains $t_i t^{-1}$ and all $a t_i t^{-1}$ with $a\in A_i$, hence contains $A_i$. Conversely the indicated generators produce every translated coset. There are at most as many trials as listed records.
+\end{proof}
+
+% PP 14_attachments/3_orbits::rem::comparison
+\begin{remark}\label{rem:cosetcomparison}
+For a set of full labeling cosets with one common position group, inversion of the maps gives the convention of \citet[Definition~5.10 and Theorem~5.11(2)]{WiebkingDiss}. In this case Corollary~\ref{cor:fulllabelings} replaces the factor $2^{O(k)}$ by $2^{O(\log^2(k+2))}$. For partial injections Theorem~\ref{thm:positionorbits} charges for both $d$ and $k$. The algorithm of \citet[Theorem~B]{Ganz} allows arbitrary position groups in time $N^{O(\log d)}$.
+\end{remark}
+
+\section{The stable classes on a boundary}
+
+We can test large boundaries before computing any child automorphisms. An ordered partition preserved by those automorphisms supplies an upper bound on the lengths of their orbits.
+
+% PP 15_topological/5_extensions::def::blocks
+\begin{definition}\label{def:boundaryclasses}
+In each piece $(P,S)$ start ordinary color refinement with just the boundary bit. Refine to stability without splitting, ranking the signatures lexicographically at every round. Let $\cB(P,S)$ be the resulting ordered list of classes inside $S$, empty if $S=\varnothing$.
+
+In Definition~\ref{def:coretest} replace the test $|S|\Le t$ by the requirement that every member of $\cB(P,S)$ have size at most $t$. Keep all other choices unchanged. Write $\tau(G)$ for the least successful $t\Ge5$ under this rule.
+\end{definition}
+
+% PP 15_topological/5_extensions::thm::boundary
+\begin{theorem}\label{thm:boundaryclasses}
+The parameter $\tau(G)$ is a polynomial-time computable isomorphism invariant satisfying $\tau(G)\Le\tau_{\mathrm{size}}(G)$. On every graph a canonical labeled copy, a labeling and generators of the full automorphism group can be computed in
+\begin{equation*}
+                          \bigl(Q_{\tau(G)}(n+2)\bigr)^{O(1)}
+\end{equation*}
+deterministic bit operations.
+\end{theorem}
+
+\begin{proof}
+The new test depends only on the marked piece. At fixed $t$ the cuts stay the same wherever both tests pass, and every success for the size test gives success for the class test. Thus the search and counting arguments of Lemma~\ref{lem:pieceforest} and Proposition~\ref{prop:sizethreshold} apply.
+
+In Proposition~\ref{prop:coretrials} number the boundary using consecutive intervals for its ordered classes. Allow all permutations within each class and no exchange of classes. This is covariant since marked isomorphisms respect the ordered partition. The product group belongs to $\widehat\Gamma_t$ by Lemma~\ref{lem:closure}, even when $|S|>t$.
+
+For a child with marked copy $T$ its boundary group $\Theta_T$ preserves each class of $\cB(T,S_T)$ in the position coordinates of $\beta_T$. Thus its position orbits have size at most $t$. Keep the actual group $\Theta_T$ in \eqref{eq:childrecord}, since the permutations on different classes can be constrained by one another. Apply Theorem~\ref{thm:positionorbits} to the full trial data in place of Theorem~\ref{thm:shortinjections}. The cost remains $(Q_t N)^{O(1)}$. The extension criterion of Lemma~\ref{lem:childextension}, the kernel calculation of Lemma~\ref{lem:piecekernel} and the removal of the trial bit in Proposition~\ref{prop:pieceanswer} use only the exact record action. Proposition~\ref{prop:forestcost} now gives the stated bound by the same count.
+\end{proof}
+
+\section{A separation of the thresholds}
+
+The gain from testing the classes separately can be unbounded even when the parameter from Chapter~\ref{ch:refinement} is large. We give an example in which the boundary has all the vertices of a long path.
+
+% PP 15_topological/5_extensions::prop::example
+\begin{proposition}\label{prop:boundexample}
+Let $m\Ge8$. Join every vertex of a path $P_m$ to every vertex of an independent set $U$ of size $m$. Add two nonadjacent vertices $a,b$, each adjacent to the entire path and to its own $m$ private leaves. The resulting graph $G_m$ satisfies
+\begin{equation}\label{eq:boundexample}
+       \tau(G_m)=5,\qquad \tau_{\mathrm{size}}(G_m)\Ge m-1,\qquad
+                         t(G_m)\Ge m-1 .
+\end{equation}
+Both $G_m$ and its complement contain subdivisions of complete graphs of unbounded order as $m$ increases.
+\end{proposition}
+
+\begin{proof}
+The path vertices have degrees $m+3$ and $m+4$. The other degrees are $m$ on $U$, $2m$ at the two centers and one at the leaves. Ordinary refinement separates the path by distance to its nearer endpoint, successively distinguishing pairs from the ends. The two centers form a class of size two. The diagonal colors of \eqref{eq:paircolors} distinguish degrees by counting adjacent replacements. Since an automorphism exchanges the two centers, they also form a diagonal class. Either center as seed brings both into its pair closure. Thus there is a successful candidate.
+
+For $5\Le t<m-1$, any one seed leaves at least $m-1$ interchangeable vertices in $U$ and in each private leaf set. Within each such set all transpositions of the remaining vertices preserve the initial pair colors and fix every vertex outside the set. These vertices stay in one class during refinement, and a split at this threshold cannot separate them. In particular the whole interior fails, as does every diagonal class containing leaves or vertices of $U$.
+
+The selected $X$ therefore consists of path vertices or centers. The ordinary core consists exactly of the path and the two centers. Indeed giving $X$ singleton colors can only refine the path and center classes already described. Each has size at most two before the split. The untouched sets of twins cannot split. Every vertex of $U$ now gives a child with the entire path as boundary. Every leaf gives a child with its center as boundary.
+
+At $t=5$ the boundary bit distinguishes the path in each child arising from $U$. Its stable boundary classes again have size at most two. Every child has just one interior vertex, so the class test succeeds. In contrast, for every $5\Le t<m-1$ a child boundary of size $m$ fails the size test.
+
+Consider next the graph $F$ of Definition~\ref{def:colordegree}. All edges between the centers and the path disappear. The leaves have one stable color by symmetry. The density between centers and leaves is exactly one half, so their edges remain. Two components of $F$ are therefore stars with $m$ leaves. Every choice of root in either star leaves at least $m-1$ indistinguishable leaves. This gives the lower bound for $t(G_m)$ by \eqref{eq:bestroot}.
+
+Finally let $q\Le m$ satisfy $\binom q2\Le m$. Choose $q$ path vertices and join each pair by a path of length two through a different vertex of $U$. These paths give a subdivision of $K_q$. In the complement $U$ itself is a clique.
+\end{proof}
+
+\section{Listed relational structures}
+
+A tuple may have many entries but only a few distinct ones. What allows the graph decomposition to work for tuples is that all the distinct entries of one tuple form a clique in the Gaifman graph. We use the graph construction of \citet[Corollary~9.1]{Ganz}.
+
+% PP 15_topological/5_extensions::def::relations
+\begin{definition}\label{def:listedrelations}
+A finite relational structure has an explicit universe and an ordered signature of named relations with their arities. Each relation is a set of explicitly listed tuples. Isomorphisms preserve the names and all tuple positions. The \emph{Gaifman graph} on the universe joins distinct elements occurring together in a tuple. Include the universe, the signature even for empty relations, all tuple entries and the nullary data in the input length $N\Ge2$. A canonical copy uses the universe $[n]$ and retains the full signature.
+\end{definition}
+
+% PP 15_topological/5_extensions::cor::relations
+\begin{corollary}\label{cor:listedrelations}
+Let $h\Ge3$. Given a listed structure whose Gaifman graph excludes a subdivision of $K_h$, we can find a canonical copy, a labeling onto it and generators of the full automorphism group in
+\begin{equation*}
+                        2^{O(\log^2(h+2))}N^{O(1)}
+\end{equation*}
+deterministic bit operations. The arities are unrestricted and the algorithm is independent of $h$.
+\end{corollary}
+
+\begin{proof}
+Build the Gaifman graph in polynomial time and use the size test of Proposition~\ref{prop:sizethreshold}. Keep the signature and the truth values of nullary relations globally. At each piece retain the induced subgraph of the original Gaifman graph. An edge in it may have been witnessed only by a tuple containing a vertex outside the piece. Keep all nonnullary tuples supported in the piece. A child type now includes this marked graph and the retained relations, and its group preserves both.
+
+Use the three kinds of records from Chapter~\ref{ch:assembly} with these richer child types. After the choice on the core, consider the nonnullary tuples supported entirely in the core, in the selected coordinates. Encode each tuple $(x_1,\ldots,x_l)$ by the subset
+\begin{equation*}
+                            \{(i,x_i):1\Le i\Le l\}
+\end{equation*}
+with its relation name as a fixed color. Only the second coordinate moves. Use the maximum length of a tuple present on the core for the position range. This allows repeated entries and avoids allocating positions for a large arity specified only by an empty relation.
+
+If there are no such tuples, keep the existing stabilizer. Otherwise use its fixed presentation on the ordered core by Lemma~\ref{lem:presentation}. It belongs to $\widehat\Gamma_t$ by Lemma~\ref{lem:closure}. Apply Theorem~\ref{thm:families} and use the witness also on the core numbering and all earlier data. Lemma~\ref{lem:fiber} gives the exact target stabilizer for the combined data.
+
+The support of a nonempty tuple is a clique. If it meets an interior $Z$ outside the core, all its vertices lie in $Z\cup U_Z$. Otherwise the support is in the core. Thus the proof of Lemma~\ref{lem:childextension} applies to the combined data in both directions. On overlaps take the union of the tuple sets. Duplicates agree because each piece retained every tuple supported there. Use the new stabilizer in Lemmas~\ref{lem:corechoice} and~\ref{lem:piecekernel}. Compare the full relational data when removing the trial bit and sorting components.
+
+Every automorphism of the original structure preserves its Gaifman graph. Discarding the auxiliary graph at the end therefore leaves the full required group. Append the global nullary data even on an empty universe. Each answer has length polynomial in $N$, and the additional choice costs $(Q_t N)^{O(1)}$ per trial. The count in Proposition~\ref{prop:forestcost} and the estimate of Proposition~\ref{prop:topstrict} give the bound.
+\end{proof}

@@ -1,0 +1,192 @@
+\chapter{Separating two permutation groups}\label{ch:marks}
+
+Suppose we have numbered the vertices where a component meets the rest of a graph. Some changes of numbering extend to automorphisms of the component. Others may still be possible on the rest of the graph. How can we recognize even one distinction between the two groups without listing the numberings?
+
+For example, a square on four numbered vertices distinguishes its two diagonals from its four sides. The set of diagonals is preserved by the symmetries of the square and moved by some permutations of the four vertices. There need be no such distinction on pairs. The alternating and symmetric groups of degree $b$ have the same orbits on tuples of length at most $b-2$. In that example we can introduce two new letters, the two parities of a numbering, and mark one of them.
+
+We use the construction of Ye, Chu and Zhang~\citep[Sections~6--8]{YCZ}. We give the argument here using the group and module algorithms already used in this paper. We will also need to prescribe a normal subgroup which fixes every new letter.
+
+\section{A chief factor}
+
+Write $R\Le S_b$ on a fixed ordered set. We are given a proper subgroup $\Theta<R$ and a normal subgroup $D\unlhd R$ contained in $\Theta$. Put $B=\max\{5,b\}$. In this chapter we call a construction \emph{small} if it takes $(Q_B N)^{O(1)}$ deterministic bit operations, including the cost of writing its output.
+
+% PP 14_attachments/1_marks::def::mark
+\begin{definition}\label{def:mark}
+A \emph{separating mark} consists of a finite ordered set $\Omega$ with an action of $R$ specified on generators and a listed set $Z$ of ordered tuples in $\Omega$ such that
+\begin{equation}\label{eq:mark}
+              D\Le\ker(R\longrightarrow\Sym(\Omega)),\qquad
+              \Theta\Le\Stab_R(Z)<R .
+\end{equation}
+The action on tuples applies the same permutation to each entry, keeping all positions fixed. A subset of $\Omega$ gives a set of one-letter tuples.
+\end{definition}
+
+We list only the tuples belonging to $Z$. The order on $\Omega$ specifies coordinates and need not be preserved by $R$. We make all choices from the ordered data $(R,\Theta,D)$, first replacing generating lists by the fixed lists of Lemma~\ref{lem:presentation}. In most applications $D=1$.
+
+% PP 14_attachments/1_marks::def::layer
+Compute a chief series of $R/D$ by Proposition~\ref{prop:structure} and lift it to
+\begin{equation*}
+                         D=R_0<R_1<\cdots<R_c=R.
+\end{equation*}
+Let $h$ be the first index for which $\Theta R_h=R$. We can test this by group orders since each term is normal. Put
+\begin{equation}\label{eq:markfactor}
+        K=R/R_{h-1},\qquad M=R_h/R_{h-1},\qquad
+        P=\Theta R_{h-1}/R_{h-1},\qquad L=P\cap M .
+\end{equation}
+Thus $K=PM$, $P<K$ and $L<M$, with $L\unlhd P$. The minimal normal subgroup $M$ of $K$ is elementary abelian or a direct product of isomorphic nonabelian simple groups~\citep[Lemma~4.2]{YCL}.
+
+% PP 14_attachments/1_marks::lem::reduction
+It suffices to find a small $K$-set and a small set of tuples on it preserved setwise by $P$ and moved by $M$. Indeed its stabilizer is proper in $K$ and we can pull the action back to $R$, killing $R_{h-1}$ on every letter. In specifying an action of $K$ we can give the permutations first on generators from $\Theta$ and $R_h$. Once we have proved the action law, constructive membership in their product $R$ gives the permutations on the original generators by Lemma~\ref{lem:presentation}.
+
+\section{Scalars on an abelian factor}
+
+Suppose $M$ is elementary abelian of exponent $p$. Write $V=M$ additively over $\F_p$ and let $R$ act by conjugation. Since $M$ centralizes $L$ and $P$ normalizes $L$, we have $L\unlhd K$. Hence $L=1$ by minimal normality. The cosets $P x$ for $x\in M$ therefore give an affine space on which $P$ fixes the origin. Its size $|M|$ can be too large. We will mark the origin by a family of linear equations.
+
+The tensor coordinates of Chapter~\ref{ch:coordinates} will give us a line of forms over an extension field. We have to bound how many different forms can occur on this one line.
+
+% PP 14_attachments/1_marks::lem::scalars
+\begin{lemma}\label{lem:markscalars}
+Every eigenvalue of every element of $R$ on $V$ or $V^*$ over the algebraic closure has multiplicative order at most $b^2$.
+\end{lemma}
+
+\begin{proof}
+Fix $g\in R$ and let $U$ be a Sylow $p$-subgroup of $R_h$. Its image in $V$ has index a power of $p$ dividing $[R_h:U]$, so is all of $V$. As $R_h$ is normal in $R$, Sylow conjugacy gives $a\in R_h$ with $U^a=U^{g^{-1}}$. Now $s=ag$ normalizes $U$ and has the same action as $g$ on $V$, since $R_h$ acts trivially there.
+
+Represent $R$ by permutation matrices on $W=\F_p^b$. In the algebra spanned by $U$ let $I$ be the ideal spanned by the differences $u-1$ for $u\in U$. A finite $p$-group acting on a nonzero prime-field space in characteristic $p$ fixes a nonzero vector by counting orbits. Repeating this on quotients puts $U$ in unitriangular form. Thus $I^b=0$, and $s$ preserves $I$ by conjugation.
+
+Set $U_j=U\cap(1+I^j)$ for $1\Le j\Le b$. We have $U_1=U$ and $U_b=1$. For $1\Le j<b$ the map
+\begin{equation*}
+            U_j/U_{j+1}\longrightarrow I^j/I^{j+1},\qquad
+            uU_{j+1}\longmapsto u-1+I^{j+1}
+\end{equation*}
+is an equivariant additive injection because $I^{2j}\subseteq I^{j+1}$. In particular the group on the left is a prime-field space. It maps onto the corresponding successive quotient of the images of the $U_j$ in $V$.
+
+It follows that every eigenvalue on $V$ occurs on $\End(W)$ under conjugation by $s$. This action permutes the $b^2$ matrix units. On a cycle of length $k$ all eigenvalues satisfy $X^k=1$, even if $p$ divides $k$. Duality inverts the eigenvalues and preserves their orders.
+\end{proof}
+
+\section{One orbit of equations}
+
+We need only one orbit of nonzero forms, since the simplicity of $V$ will then give the spanning property. First allow multiplication of a form by a nonzero scalar.
+
+% PP 14_attachments/1_marks::lem::direction
+\begin{lemma}\label{lem:markline}
+Put $u=\dim_{\F_p} V$. There is a small construction of a finite extension $E/\F_p$ of degree at most $u$ and a nonzero $\F_p$-linear map $f:V\to E$ such that the line $Ef$ has at most $Q_B^{O(1)}$ images under $R$. The action on forms is by inverse substitution.
+\end{lemma}
+
+\begin{proof}
+Minimal normality makes $V$ a simple $R$-module. Its permutation source in Definition~\ref{def:source} is precisely the section $R_h/R_{h-1}$ on $b$ points. We have $p\Le b$ and $u\Le\log(b!)$. Obtain coordinates by Proposition~\ref{prop:structure}.
+
+Follow one path in Proposition~\ref{prop:simplelinear}. Over its endomorphism field $E_0$ the module $V$ is absolutely simple. At a nonscalar center of dimension $z$ extend the field by degree at most $z$, project to one of the $z$ summands of Lemma~\ref{lem:centersplit} and restrict to its stabilizer of index $z$. The dimension falls by the factor $z$.
+
+At a homogeneous leaf $X$ of dimension $m$ over $E$ for $Y\Le R$, the dimension drops give
+\begin{equation*}
+                    [E:\F_p]m\Le u,\qquad [R:Y]m\Le u .
+\end{equation*}
+Extending all the projections to $E$ and composing gives a $Y$-equivariant surjection $E\otimes_{E_0}V\to X$. The image of $1\otimes V$ spans $X$ over $E$. By Lemma~\ref{lem:inherit} the weight $\Sigma$ of \eqref{eq:slotweight} on this leaf is $O(\log(b+2))$.
+
+Use the tensor decomposition over $E$ of \citet[Lemmas~7.7--7.8 and Proposition~7.9]{YCL}, as in the proof of Lemma~\ref{lem:tensorcoordinates} before taking tensor powers. The nontrivial factors consist of one space for each contributing elementary abelian layer and one for each simple slot. Their dimensions multiply to $m$. Fixing the names of all simple slots costs index at most $\lfloor\log m\rfloor!$. The resulting subgroup acts projectively on the individual factors and normalizes each corresponding projective image by conjugation. We choose a line in the dual of each factor and count its possible images.
+
+For an elementary abelian layer $A$ with factor dimension $a>1$, the projective lifts $B_x$ for $x\in A$ form a basis of the matrix algebra, with $|A|=a^2$. The normalizer of this projective group in $\PGL_a(E)$ has order at most $|\Aut(A)|\,|A|$. Indeed an element in the kernel of the action on $A$ conjugates each $B_x$ to $c_xB_x$. The $c_x$ form a character because $B_xB_y$ is proportional to $B_{xy}$. A trivial character means that a lift centralizes the full matrix algebra and so is scalar. There are at most $|A|$ characters, and an automorphism is determined on at most $\log |A|$ generators. Thus any dual line has at most $2^{O(\log^2 a)}$ images.
+
+For a simple slot $T$ with factor dimension $e$, the projective representation is faithful and absolutely simple, and the lifts span the full matrix algebra. The same argument injects the projective normalizer into $\Aut(T)$ since $T$ is perfect. Unless $T=A_j$ for $j\Ge7$, we may take any dual line, since
+\begin{equation*}
+                |\Aut(T)|\Le |T|^2=2^{O(\log^2\mu(T))}
+\end{equation*}
+by \citet[Lemmas~4.7 and~4.11]{YCL}.
+
+For $A_j$ with $j\Ge7$ use \citet[Proposition~4.18]{YCL} to identify the natural letters and lift generators to the given projective action. Proposition~7.11 of \citet{YCL} gives a dual line over $E$ invariant under the alternating group on the complement of $s\Le32\log e$ prescribed letters. The normalizer embeds in $S_j$ and contains the inner action. The index of the indicated alternating group in $S_j$ is at most $2j^s$. This also bounds the number of images under any subgroup of the normalizer. Here $j=\mu(A_j)\Le b$ by Lemma~\ref{lem:closure} and \citet[Lemma~4.11]{YCL}.
+
+Take the tensor of representatives of the chosen lines. When $m=1$ take any nonzero form on $X$. The intersection of the individual line stabilizers preserves the tensor line, so we can multiply the orbit bounds even when different factors move together. Adding their logarithms, including the cost of fixing the slots, gives a logarithmic orbit size for the resulting line under $Y$ of at most
+\begin{equation*}
+     O\bigl(\log^2(m+1)+\Sigma^2+\log(b+2)\log m\bigr)
+               =O(\log^2(b+2)).
+\end{equation*}
+Here we used the product of the dimensions for the elementary abelian and alternating factors and the sum of the weights for the other simple slots.
+
+Pull the form back to $E\otimes_{E_0}V$ and restrict to $1\otimes V$. The result is nonzero by the spanning property. Both operations commute with $Y$, and passage to $R$ increases the orbit bound by at most $[R:Y]\Le u$. The algebra calculations of Chapter~\ref{ch:algebras} and the cited tensor and line constructions on this one path have small cost. The fields at the successive nodes have absolute degree at most $u$, and we need no enumeration of their elements.
+\end{proof}
+
+% PP 14_attachments/1_marks::lem::equations
+\begin{lemma}\label{lem:markequations}
+For abelian $M$ we can construct a small mark with stabilizer in $R$ the preimage of $P$.
+\end{lemma}
+
+\begin{proof}
+The stabilizer of the line $Ef$ from Lemma~\ref{lem:markline} acts on the line by a cyclic subgroup of $E^\times$. A generator of this subgroup occurs as an eigenvalue on $E\otimes_{\F_p}V^*$ for an element of $R$. By Lemma~\ref{lem:markscalars} there are at most $b^2$ scalars. Thus the orbit of $f$ has size at most $b^2|(Ef)^R|$.
+
+Choose a prime-field coordinate of $f$ nonzero on some basis vector of $V$. Taking this coordinate commutes with inverse substitution, so the orbit $\cL$ of the resulting form is no larger. List it by Lemma~\ref{lem:index}. It spans $V^*$, since its annihilator is a proper invariant subspace of the simple module $V$.
+
+Write $M=\{n_x:x\in V\}$ with row coordinates. Since $P\cap M=1$, every $g\in K$ has a unique expression $g=y n_{a_g}$ with $y\in P$. Define $D_g$ by $n_{xD_g}=g^{-1}n_xg$. The right action on $P n_x$ sends $x$ to $xD_g+a_g$, so
+\begin{equation*}
+               D_{gh}=D_gD_h,\qquad a_{gh}=a_gD_h+a_h .
+\end{equation*}
+Generators from $\Theta$ have zero translation and those from $R_h$ give their translations in the coordinates of $V$.
+
+A pair $(\lambda,c)$ in $\Omega=\cL\times\F_p$ stands for the equation $x\lambda=c$, with $\lambda$ a column. Take
+\begin{equation}\label{eq:markequations}
+          (\lambda,c)^g=(D_g^{-1}\lambda,\ c+a_gD_g^{-1}\lambda),
+          \qquad Z=\cL\times\{0\}.
+\end{equation}
+The displayed rule takes each equation to its image under the affine action. The two identities for $D$ and $a$ give the right action law on the pairs themselves. An element fixes $Z$ precisely when its translation annihilates every form in $\cL$, hence precisely when it belongs to $P$. Pull back this action on $p|\cL|$ letters to $R$.
+\end{proof}
+
+\section{Pairs from simple factors}
+
+Now let $M=\prod_{i\in I}T_i$ with $T_i$ nonabelian simple. Put $r=|I|$ and let $L_i$ be the projection of $L$ to $T_i$.
+
+% PP 14_attachments/1_marks::def::letters
+Give each $T_i$ its own block $\Omega_i$ of letters. For $T_i\simeq A_j$ with $j\Ge7$ take the $j$ natural letters. In all other cases take the elements of $T_i$. Put $\Omega=\coprod_i\Omega_i$. Each $g\in K$ acts between blocks by the letter maps of the isomorphisms $x\mapsto g^{-1}xg$ between factors.
+
+% PP 14_attachments/1_marks::lem::blocks
+\begin{lemma}\label{lem:markblocks}
+This is a small action of $K$. Each $T_i$ acts faithfully on its own block and trivially elsewhere. The projections $L_i$ are all trivial, all full, or all nontrivial and proper.
+\end{lemma}
+
+\begin{proof}
+The factors are the minimal normal subgroups of $M$ by the proof of Lemma~\ref{lem:compact}. The solvable radical of $M$ is trivial, so Proposition~\ref{prop:structure}(ii) applied to $M$ lists them. Conjugate their generators and test membership to identify the resulting factors. Conjugation by $K$ permutes them transitively since the product over any orbit is normal in $K$. Already $P$ is transitive, since $K=PM$ and $M$ fixes the indices. As $P$ normalizes $L$, it carries the projections to one another.
+
+On natural blocks use Lemma~\ref{lem:compact}. Elsewhere enumerate the elements and apply the factor isomorphisms themselves. Indeed $r\Le\log(b!)$ and each $T_i$ embeds in $S_B$ by Lemma~\ref{lem:closure}, so the order bound of \citet[Lemma~4.11]{YCL} makes this enumeration small. The letter maps respect composition by uniqueness on natural blocks and by definition on element blocks. Inner automorphisms act faithfully since the factors have trivial center. Distinct factors commute.
+\end{proof}
+
+The projections do not alone tell us whether two blocks can move independently. With full projections a correlation between two factors can already be seen on a pair of letters.
+
+% PP 14_attachments/1_marks::lem::pairs
+\begin{lemma}\label{lem:markpairs}
+Suppose some $L_i$ is nontrivial. Either $M$ moves a $P$-orbit on $\Omega^2$, or all blocks are natural alternating blocks and the $P$-orbit of any ordering of one block has size at most $rQ_B^{512}$ and is moved by $M$.
+\end{lemma}
+
+\begin{proof}
+Suppose all projections are full. Since $L<M$, for some distinct $i,j$ the projection of $L$ to $T_i\times T_j$ is the graph of an isomorphism $\phi:T_i\to T_j$~\citep[Proposition~4.4]{YCL}. To see this, let $N_i$ be the kernel of the $i$th projection on $L$. Equal kernels give such an isomorphism. If all kernels are distinct, then for fixed $i$ each $N_j$ with $j\ne i$ maps onto $T_i$ by maximal normality of the kernels. Their intersection still maps onto $T_i$ by taking successive commutators and using perfectness. This puts $T_i$ in $L$ for every $i$, a contradiction.
+
+Let $\bar\phi$ be the induced letter bijection. Choose $x\in\Omega_i$ so that $y=x^{\bar\phi}$ is moved by some $m\in T_j$. If $(x,y)^p=(x,y)^m$ for $p\in P$, then $p$ fixes $x$ and preserves the two blocks individually. Its factor maps intertwine $\phi$ because it normalizes $L$. Their letter maps therefore intertwine $\bar\phi$, forcing $p$ to fix $y$. This proves the assertion in the full case.
+
+Now suppose all projections are nontrivial and proper and $M$ preserves every pair orbit of $P$. On an element block take any $x\in L_i$. For each $m\in T_i$ the pair $(x,x)^m$ equals $(x,x)^p$ for some $p\in P$ preserving the block. Such a $p$ preserves $L_i$, so $L_i$ would be normal in $T_i$. This is impossible.
+
+On a natural block of size $j\Ge7$ let $F\Le S_j$ be the action of its stabilizer in $P$. It normalizes $L_i$ on the natural letters, so cannot contain $A_j$. The factor $T_i$ is transitive on ordered pairs of distinct letters. By the pair hypothesis the same holds for $F$. In particular $F$ is primitive.
+
+Apply the primitive order alternative of \citet[Lemma~4.10]{YCL}. A product action on two or more coordinates preserves Hamming distances. An action on $k$-subsets of $v$ letters for $2\Le k\Le v/2$ preserves intersection sizes. In either case there is more than one orbit on ordered pairs of distinct points. The remaining natural case would contain $A_j$. We conclude that
+\begin{equation*}
+                            \log |F|\Le512\log^2 j .
+\end{equation*}
+An ordering of the block has $|F|$ images in the block and as many in each of the $r$ blocks by transitivity. Since $j\Le b$ this gives the required bound. An even permutation outside $F$ moves that ordering outside its $P$-orbit.
+\end{proof}
+
+\section{Constructing the mark}
+
+If the pair and ordering tests both fail, the two groups $P$ and $M$ intersect trivially. In that case we can use the same letters twice, changing only the action on the second copy.
+
+% PP 14_attachments/1_marks::thm::separate
+\begin{theorem}\label{thm:separate}
+Let $D\unlhd R\Le S_b$ and $D\Le\Theta<R$. With $B=\max\{5,b\}$ we can construct a separating mark in $(Q_B N)^{O(1)}$ deterministic bit operations. Its action on letters factors through $R/D$.
+\end{theorem}
+
+\begin{proof}
+Form \eqref{eq:markfactor}. If $M$ is abelian apply Lemma~\ref{lem:markequations}. Otherwise construct the blocks of Lemma~\ref{lem:markblocks}. Test every $P$-orbit on ordered pairs under the generators of $M$. Take any orbit they move as $Z$.
+
+On natural blocks also try the ordering of the first block given by its coordinates. Stop the orbit traversal if the number of images exceeds $rQ_B^{512}$. Only if the traversal finishes within the bound do we test whether $M$ moves the orbit. If it does, use the orbit as $Z$. Each tuple has length at most $b$ and all traversals have small cost by Lemma~\ref{lem:index}.
+
+If no mark was found, Lemma~\ref{lem:markpairs} gives $L=1$, even if the traversal was stopped. Hence $P\to K/M$ is an isomorphism. Use two tagged copies of $\Omega$. Let $K$ act as before on the first and on the second through
+\begin{equation*}
+                            K\longrightarrow K/M\simeq P .
+\end{equation*}
+The actions agree on $P$ and the second kills $M$. On the given generators from $\Theta$ and $R_h$ the second action is therefore immediate. Mark the ordered pairs consisting of the two copies of the same letter. The group $P$ preserves this set and every nonidentity element of $M$ moves it by faithfulness on the first copy. Pulling back to $R$ gives \eqref{eq:mark} in all cases.
+\end{proof}

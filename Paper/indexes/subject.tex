@@ -16,8 +16,10 @@
 \Topic{Algebra of an edge}{eq:edgealgebra}
 \Topic{Alternating series}{def:normalized}
 \Topic{Arrow at a parent}{def:arrow}
+\TopicPair{Attachments, overlapping}{def:injections}{eq:childrecord}
 \Topic{Automorphisms of a simple group}{lem:compact}
 \TopicTriple{Automorphisms of one graph}{thm:main}{lem:roots}{lem:disconnected}
+\TopicPair{Automorphisms of a piece}{lem:piecekernel}{prop:pieceanswer}
 
 \SubjectLetter{B}
 \Topic{Ball about a root}{eq:flags}
@@ -29,10 +31,14 @@
 \Topic{Block bijections}{lem:reset}
 \TopicPair{Block kernel}{def:paired}{eq:searchgroup}
 \TopicPair{Block partition}{thm:partition}{lem:secondcut}
+\TopicPair{Boundary, marked}{def:piece}{def:pieceanswer}
+\TopicPair{Boundary classes}{def:boundaryclasses}{thm:boundaryclasses}
+\Topic{Boundary group}{lem:childgroup}
 \Topic{Branches with equal targets}{lem:branches}
 
 \SubjectLetter{C}
 \TopicTriple{Canonical labeling}{thm:main}{prop:graphcost}{proof:main}
+\TopicTriple{Canonical labeling, excluded topological minor}{thm:topological}{prop:forestcost}{proof:topological}
 \TopicPair{Canonical string}{thm:strings}{proof:strings}
 \Topic{Center field}{lem:centers}
 \Topic{Central quotient of the label kernel}{def:centralkernel}
@@ -40,7 +46,10 @@
 \Topic{Change of groups}{prop:twochange}
 \TopicPair{Charge, prime dimension}{def:charge}{prop:primedimension}
 \Topic{Chief factor multiplicity}{thm:orderstrings}
+\Topic{Child record}{eq:childrecord}
 \TopicPair{Class under two unit groups}{def:units}{thm:twounits}
+\TopicPair{Closure, ordinary and pair}{def:twoclosures}{lem:closurebounds}
+\Topic{Closure, partial numbering}{prop:numberclosure}
 \TopicPair{Color names}{cor:colored}{def:colordegree}
 \TopicPair{Color refinement}{def:threshold}{thm:refined}
 \TopicPair{Common span}{lem:alignspan}{eq:batchspan}
@@ -54,16 +63,20 @@
 \Topic{Compression, moments}{lem:momentdouble}
 \Topic{Conjugacy class, small}{lem:affineclass}
 \Topic{Conjugation by units}{thm:units}
+\TopicPair{Core of a piece}{eq:core}{lem:corechoice}
 \TopicPair{Corrected lifts}{lem:alignspan}{lem:batchlifts}
 \TopicPair{Correlated pairs}{lem:pairs}{cor:allquotients}
 \Topic{Coset intersection}{prop:transport}
+\TopicPair{Coset of injections}{def:injections}{lem:parentcoordinates}
 \Topic{Coset traversal}{lem:index}
+\TopicPair{Covariant family}{def:covariance}{prop:coretrials}
 \Topic{Cycle powers}{prop:cyclepower}
 \TopicPair{Cyclic subspace}{def:namedlabels}{thm:light}
 
 \SubjectLetter{D}
 \TopicPair{Degree of a faithful action}{prop:degrees}{eq:dispatch}
 \Topic{Degree per color}{cor:colordegree}
+\Topic{Diagonal class}{eq:paircolors}
 \TopicPair{Diagonal subgroup}{eq:diag}{lem:diagonal}
 \TopicPair{Difference spaces}{eq:differencequotient}{lem:separateblocks}
 \Topic{Disconnected graph}{lem:disconnected}
@@ -77,6 +90,8 @@
 \Topic{Enumeration, small images}{cor:enumerate}
 \Topic{Equivariant encoding}{lem:encode}
 \Topic{Exact moment order}{lem:exactmoment}
+\TopicPair{Excluded subdivision}{thm:topological}{cor:forbidden}
+\Topic{Extension across a boundary}{lem:childextension}
 \Topic{Extension by one layer}{lem:extend}
 
 \SubjectLetter{F}
@@ -86,14 +101,18 @@
 \Topic{Field splitting for a kernel with central quotient}{lem:centralsplit}
 \TopicPair{Fixed names}{def:named}{thm:named}
 \TopicTriple{Fixed-parameter bound}{thm:main}{eq:strict}{proof:main}
+\TopicPair{Fixed-parameter bound, topological minor}{thm:topological}{eq:topstrict}
 \Topic{Flags}{eq:flags}
 \Topic{Forest of blocks}{lem:blockforest}
+\TopicPair{Forest of pieces}{lem:pieceforest}{prop:forestcost}
 \Topic{Fragments of a label}{lem:fragments}
 \TopicTriple{Frames}{def:frames}{lem:frameseparation}{prop:frametree}
 \Topic{Full answer}{eq:transport}
+\Topic{Full labeling cosets}{cor:fulllabelings}
 \Topic{Fullness of a unit class}{eq:unitrestriction}
 
 \SubjectLetter{G}
+\Topic{Gaifman graph}{def:listedrelations}
 \Topic{Generator bound}{lem:presentation}
 \TopicPair{Graph isomorphisms}{thm:main}{proof:main}
 \Topic{Group of a history}{def:history}
@@ -106,6 +125,7 @@
 \Topic{Identity words}{eq:identityword}
 \Topic{Incidence moments}{def:moments}
 \TopicPair{Incoming maps}{fig:incoming}{lem:incoming}
+\TopicPair{Injections, typed}{thm:shortinjections}{thm:positionorbits}
 \Topic{Inner automorphisms, propagation}{lem:propagate}
 \Topic{Intersection of test algebras}{eq:testalgebras}
 \Topic{Irreducible ordinary requests}{lem:ordinary}
@@ -113,6 +133,7 @@
 \SubjectLetter{K}
 \Topic{Kernel of a linear action}{lem:translations}
 \Topic{Kernel on a block}{eq:blockkernels}
+\Topic{Kernel on a core}{lem:piecekernel}
 
 \SubjectLetter{L}
 \TopicPair{Labels on injections}{def:label}{prop:sparse}
@@ -127,6 +148,7 @@
 
 \SubjectLetter{M}
 \Topic{Marked copies}{eq:wreath}
+\Topic{Matching of children}{lem:childextension}
 \TopicTriple{Maximum degree}{thm:main}{eq:strict}{cor:window}
 \Topic{Moment matrix, rank test}{lem:momentprime}
 \TopicPair{Movement of subgroups}{def:gap}{eq:eligible}
@@ -138,6 +160,7 @@
 \Topic{Normalization of labels}{prop:normalization}
 
 \SubjectLetter{O}
+\Topic{Occupied parent}{def:occupied}
 \Topic{Orbit of a projection}{lem:fiber}
 \Topic{Ordered factors}{prop:orderedfactors}
 \Topic{Ordered tuple of records}{lem:ordered}
@@ -153,7 +176,11 @@
 \TopicPair{Perfect subgroups}{lem:perfectorbit}{lem:positionsupport}
 \Topic{Permutation quotient}{def:quotient}
 \TopicPair{Permutation source}{def:source}{lem:inherit}
+\TopicPair{Piece with marked boundary}{def:piece}{prop:pieceanswer}
+\Topic{Pointed copy}{lem:corechoice}
 \Topic{Polynomial range of degrees}{cor:window}
+\Topic{Position orbit}{thm:positionorbits}
+\Topic{Prefix of a position action}{eq:prefixgroups}
 \Topic{Prescribed target}{prop:transport}
 \Topic{Prime dimension}{def:charge}
 \Topic{Primitive group on siblings}{eq:parentorder}
@@ -167,6 +194,7 @@
 \TopicPair{Recursion on the degree}{prop:degrees}{eq:recurrence}
 \Topic{Recursion on unit classes}{lem:unitcount}
 \TopicPair{Refinement history}{def:history}{prop:rootedhistory}
+\Topic{Relational structures}{cor:listedrelations}
 \TopicPair{Restriction, strict}{def:restriction}{lem:restart}
 \Topic{Restriction of one side}{def:side}
 \TopicPair{Root, choice of}{lem:roots}{eq:bestroot}
@@ -176,7 +204,9 @@
 
 \SubjectLetter{S}
 \Topic{Search on blocks}{def:blocksearch}
+\TopicPair{Seeds, movable}{lem:seedstart}{prop:numberclosure}
 \Topic{Selection under a subgroup of pairs}{cor:allquotients}
+\TopicPair{Separating mark}{def:mark}{thm:separate}
 \TopicPair{Separation by tests}{def:tests}{prop:separation}
 \TopicPair{Short domain}{def:short}{cor:shortorder}
 \Topic{Simple factors in a chief series}{thm:orderstrings}
@@ -197,9 +227,13 @@
 \Topic{Tensor coordinates}{lem:tensorcoordinates}
 \TopicPair{Test subgroup}{def:batchtests}{eq:positiontests}
 \TopicTriple{Threshold for splitting}{def:threshold}{lem:rootbound}{thm:refined}
+\TopicPair{Threshold for the boundary}{prop:sizethreshold}{thm:boundaryclasses}
 \Topic{Ties between roots}{lem:roots}
+\Topic{Topological minor}{thm:topological}
 \TopicPair{Translations}{lem:translations}{eq:commonshift}
 \Topic{Transporter coset}{eq:transport}
+\TopicTriple{Trial vertex}{eq:trials}{prop:coretrials}{prop:pieceanswer}
+\Topic{Tuple sets with markers}{lem:tuplemarks}
 \Topic{Tuples in a table}{cor:tupletables}
 \Topic{Two commuting algebras}{thm:twounits}
 
@@ -211,6 +245,7 @@
 \Topic{Vertex of a link graph}{lem:maximal}
 
 \SubjectLetter{W}
+\Topic{Weisfeiler--Leman refinement}{eq:paircolors}
 \TopicPair{Width of a position}{eq:namedweights}{eq:heavy}
 \Topic{Witness, graph labeling}{thm:main}
 \TopicPair{Wreath product}{eq:wreath}{lem:wreath}

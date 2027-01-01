@@ -1,0 +1,233 @@
+\chapter{One core for each piece}\label{ch:cores}
+
+If we start at the center of a large star, the first layer can have arbitrarily many vertices. Taking the center as our core leaves one component per leaf, each attached to a single vertex of the core. We shall choose a set of vertices, called the core, so that each remaining component has a small set of attachment vertices. We will then be able to use Chapter~\ref{ch:attachments}.
+
+Two choices have different roles here. We choose the core as a set before we try any numberings. We may have to try several vertices to number that set. The components outside it will be the same for all these trials. This is the reason for using one expansion per piece as in \citet[Section~4]{YCZ}. We describe the cuts first and then give the numbering procedure, following the single-input method of \citet[Section~8]{Ganz}.
+
+\section{Two closures}
+
+The process of Definition~\ref{def:threshold} can stop with classes of size greater than the threshold. We now use the singleton classes even when this happens. We will need to distinguish between refinement on the edges of a graph and refinement on all pairs of its vertices.
+
+% PP 15_topological/1_cores::def::closure
+\begin{definition}\label{def:twoclosures}
+Fix an integer $t\Ge5$. In a graph with vertex colors and colors on both orientations of each edge, start with the vertex color classes and separate every member of a seed set $A$ into its own singleton. Keep the old class of each vertex and count its neighbors in each old class by the ordered pair of outgoing and incoming arc colors. Refine all classes by these counts simultaneously until stable. Then split all classes of sizes from two through $t$ into singletons simultaneously and repeat. At stability under both operations the union of the singleton classes is the \emph{closure}.
+
+Write $\cl_t(P,A)$ for the ordinary closure in an uncolored graph $P$. Given a coloring $\chi$ of all ordered pairs of vertices of $W$, write $\cl_t(W,\chi,A)$ for the closure in the complete graph on $V(W)$ with vertex colors $\chi(v,v)$ and arc colors
+\begin{equation*}
+                 \bigl(\mathbf 1_{\{v,w\}\in E(W)},\chi(v,w)\bigr)
+                           \qquad(v\ne w).
+\end{equation*}
+\end{definition}
+
+Thus nonneighbors also contribute to the second calculation. Both operations preserve the refinement order on partitions. Indeed counts for a coarser class are sums over its parts, and each part of a class of size at most $t$ has size at most $t$. Consequently every common stable refinement of the starting partition refines each successive partition. The final partition is the coarsest such refinement. Each proper change increases the number of classes, and both the partition and its singleton set are preserved by isomorphisms.
+
+% PP 15_topological/1_cores::def::diagonal
+For a nonempty connected graph $W$ use three-dimensional Weisfeiler--Leman refinement. The initial color of a triple records all equalities and adjacencies among its entries. Given the current coloring $\xi$, keep the old color of $(u,v,w)$ and append the multiset
+\begin{equation*}
+        \bigl\{\!\bigl\{(\xi(a,v,w),\xi(u,a,w),\xi(u,v,a)):
+                                      a\in V(W)\bigr\}\!\bigr\}.
+\end{equation*}
+The same vertex supplies all three replacements. Sort each multiset and rank the signatures lexicographically. At the first stable partition let $\xi_\infty$ be the resulting coloring and put
+\begin{equation}\label{eq:paircolors}
+                            \chi_W(v,w)=\xi_\infty(v,w,w).
+\end{equation}
+We call the nonempty classes of $v\mapsto\chi_W(v,v)$ the \emph{diagonal classes} and order them by this value. Isomorphisms respect that order. There are at most $|V(W)|^3$ proper refinements, each of polynomial cost.
+
+% PP 15_topological/1_cores::lem::structure
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:closurebounds}
+Suppose the graphs in the following assertions contain no subdivision of $K_h$, where $h\Ge3$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item For $t\Ge3h^3$ and any $A\subseteq V(P)$, put $D=\cl_t(P,A)$. Each component of $P-D$ has fewer than $h$ neighbors in $D$.
+\item There is an absolute constant $c_*$ such that for $t\Ge c_*h^5$ and $W$ nonempty and connected, some diagonal class $X$ satisfies
+\begin{equation*}
+             X\subseteq\cl_t(W,\chi_W,\{v\})\qquad\text{for every }v\in X.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i) use the proof of Grohe, Neuen and Wiebking~\citep[Theorem~4.1 and Lemma~4.3]{GNW}, also stated for ordinary closure in \citet[Theorem~3.3]{NeuenTop}. We refer to the numbering in the full versions of both papers. Let $Z$ be a component of $P-D$. Let $V_2$ be the union of all final classes meeting $Z$, and put $V_1=N_P(V_2)$. Each class in $V_2$ has size greater than $t$. If a vertex of $V_1$ in a nonsingleton class has a neighbor in a class meeting $Z$, then by stability some vertex of that class in $Z$ has a neighbor in the same nonsingleton class. This neighbor would be in $Z$, contrary to the definition of $V_1$. Thus
+\begin{equation*}
+                        N_P(Z)\subseteq V_1\subseteq D .
+\end{equation*}
+On $P[V_1\cup V_2]$ the restricted coloring is still equitable since we retained whole classes. The graph on the classes in $V_2$, joining classes linked by an edge, is connected since $Z$ is connected. If $|V_1|\Ge h$, the cited Lemma~4.3 now gives a subdivision of $K_h$ in this induced subgraph, a contradiction.
+
+For (ii) we use the proof of \citet[Theorem~4.1]{NeuenTop}, with the threshold of equation~(1) there. We give the details that concern stopping. A round of refinement can leave the partition unchanged even when a subsequent small-class split changes it. For example, after selecting a vertex of a triangle, the other two vertices remain equivalent under refinement, and the split separates them. Throughout we use stability under both operations, as required by the class size estimates in the proof of \citet[Lemma~4.12]{NeuenTop}.
+
+Put $D(u)=\cl_t(W,\chi_W,\{u\})$. On $V(W)$ form the directed graph $H$ with arcs $uv$ for $v\ne u$ in $D(u)$. We verify that the pair coloring $\chi_W$ is stable under two-dimensional refinement on $H$. This is the closure graph property established in \citet[Theorem~4.6 and Claims~4.7--4.8]{NeuenTop}.
+
+Write $\xi=\xi_\infty$. The color $\xi(u,v,w)$ determines the color of every permutation of the three entries. This follows inductively since permuting the positions permutes the three replacement coordinates. It also determines the color obtained by copying one entry to another position. In the replacement multiset pick the replacement equal to the retained entry, which is recognized by equality in the new triple. Thus $\chi_W$ determines equality, adjacency and the multiset of pairs
+\begin{equation*}
+           \bigl\{\!\bigl\{(\chi_W(u,a),\chi_W(a,v)):a\in V(W)\bigr\}\!\bigr\}
+\end{equation*}
+at $(u,v)$ by the replacements in $(u,v,v)$.
+
+Run one refinement round followed by one split, repeating this pair of operations $|V(W)|$ times for every $u$. This reaches the same coarsest common stable refinement by the partition comparison above. We claim that at each stage the relation $E(u,v,w)$ saying that $v,w$ are in the same class for seed $u$ is determined by $\xi(u,v,w)$. This holds initially by the diagonal colors and equality tests. A split only requires the size of the class of $v$, obtained by counting $a$ with $E(u,v,a)$ in the replacement multiset.
+
+For refinement, fix a vertex $z$ representing an old class. The color $\xi(u,v,z)$ gives the counts from $v$ into this class, separated by the two arc colors. Indeed the simultaneous replacements give $\xi(u,a,z)$ to test $E(u,a,z)$ and $\xi(u,v,a)$ to obtain the arc colors at $(v,a)$ and $(a,v)$, omitting $a=v$. The replacement multiset at $(u,v,w)$ gives $\xi(u,v,z)$ and $\xi(u,z,w)$ together for each $z$. Hence it tells us whether the counts for $v,w$ agree into every class. This proves the claim.
+
+Now $\xi(u,v,v)$ detects whether the final class of $v$ has size one. Thus $\chi_W$ also determines the arcs of $H$, which proves the asserted stability. If $v\in D(u)$ then $D(v)\subseteq D(u)$, since the final partition for $u$ is a common stable refinement of the initial one for $v$. Moreover $\cl_t(W,D(u))=D(u)$. Indeed the final vertex partition in the pair closure for $u$ is stable for ordinary neighbor counts by the adjacency bit, and has no nonsingleton class of size at most $t$. It refines the ordinary initial partition with seed set $D(u)$, so the ordinary closure produces no further singletons. Consequently (i) supplies the boundary bound for these $D(u)$ as well. Also, for $x\in D(u)$ each set $\{y:\chi_W(x,y)=c\}$ is a union of final classes by the counts into the singleton $\{x\}$. If it has size at most $t$, it is contained in $D(u)$.
+
+These are the closure properties used in the proof of \citet[Corollary~4.10, Observation~4.11, Lemma~4.12 and Remark~4.13]{NeuenTop}. Take a diagonal class $X$ meeting a strongly connected component of $H$ with no outgoing arc. Stability makes every vertex of $X$ belong to such a component. By transitivity of closure, $D(v)$ for $v\in X$ is its component. Thus two of these sets are equal or disjoint. The cited Lemma~4.12 excludes the disjoint case in the absence of a subdivision of $K_h$.\footnote{In the layer argument of \citet[Section~4.4, p.~20]{NeuenTop}, for minimum distance $p$ between distinct sets, read $r=\lfloor(p-1)/2\rfloor$ in the definition of the disjoint layers. This is the largest integer with $2r<p$. The two end segments of length $r$ on a shortest path then leave a middle edge for odd $p$ and a middle vertex for even $p$, as in the two cases of the proof of Lemma~4.28 there.} All the sets agree and each contains its seed, proving (ii).
+\end{proof}
+
+\section{Choosing the cuts}
+
+At the root the whole connected graph is available for choosing a starting set. Deeper in the construction some vertices are shared with the preceding core. We mark them as a set and choose the starting set in the remaining connected graph.
+
+% PP 15_topological/1_cores::def::piece
+\begin{definition}\label{def:piece}
+A \emph{piece} $(P,S)$ consists of a connected induced subgraph $P$ and a marked set $S\subseteq V(P)$, its \emph{boundary}, such that the interior $W=P-S$ is nonempty and connected. Isomorphisms carry the boundary onto the boundary and may permute its vertices. If the input has vertex and arc colors with fixed names, isomorphisms also preserve those colors. The boundary mark is an extra bit.
+\end{definition}
+
+The roots of our forest are the connected components, each with empty boundary. We test a single integer $t$ throughout the forest, using only the underlying uncolored graphs and the boundary sets. In particular the colors in \eqref{eq:paircolors} are always computed afresh on the uncolored interior.
+
+% PP 15_topological/1_cores::def::rule
+\begin{definition}\label{def:coretest}
+Reject $t$ at $(P,S)$ if $|S|>t$. In $W$ try $V(W)$ first and then the diagonal classes in their order. Choose the first candidate $X$ with nonempty \emph{trial set}
+\begin{equation}\label{eq:trials}
+           B_X=\{v\in X:X\subseteq\cl_t(W,\chi_W,\{v\})\}.
+\end{equation}
+Reject if no candidate succeeds. Compute one ordinary closure on the piece, using the whole candidate. Its \emph{core} is
+\begin{equation}\label{eq:core}
+                            D=\cl_t(P,S\cup X).
+\end{equation}
+For each component $Z$ of $P-D$, identified with its vertex set, put
+\begin{equation}\label{eq:piecechild}
+                U_Z=N_P(Z),\qquad P_Z=P[Z\cup U_Z],
+\end{equation}
+where $N_P(Z)$ consists of all vertices outside $Z$ having a neighbor in $Z$. Test $(P_Z,U_Z)$ as a child. Its only boundary mark is that of $U_Z$.
+
+Success requires every piece to pass. Write $\tau_{\mathrm{size}}(G)$ for the least successful $t\Ge5$.
+\end{definition}
+
+To test all candidates at a piece we need at most $|V(W)|$ single-seed closures, since we can reuse them across candidates. The test in \eqref{eq:trials} needs only one successful vertex for a given $X$. The graph algorithm will try all successful vertices of this first $X$. The set used in \eqref{eq:core} never depends on which vertex we are trying.
+
+% PP 15_topological/1_cores::lem::forest
+\begin{lemma}\label{lem:pieceforest}
+For fixed $t$ the outcome of the test is invariant under isomorphism. On success the sets $X$, trial sets, cores and children correspond under isomorphisms of pieces. We test at most $n$ pieces even on a failed run. On a successful run
+\begin{equation}\label{eq:trialsum}
+                         \sum_{(P,S)} |B_X|\Le n .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The candidate order and the seed tests are intrinsic. Thus isomorphisms carry $X$ and $B_X$ onto their counterparts, and then do the same for $D$ and the components outside it. Each $U_Z$ is contained in $D$. The child is connected since every boundary vertex has a neighbor in $Z$. Its interior is $Z$.
+
+The old interior is the disjoint union of $D\setminus S$ and the child interiors. The first part contains $B_X\subseteq X$ and is nonempty. In particular the interior strictly decreases even if $P_Z=P$. The sets $D\setminus S$ at all expanded pieces are pairwise disjoint. If the test fails, each unexpanded piece still has a nonempty interior, disjoint from the other such interiors and from all sets already removed. Count one vertex per piece, or all of $B_X$ at each piece on a successful run.
+\end{proof}
+
+% PP 15_topological/1_cores::prop::threshold
+\begin{proposition}\label{prop:sizethreshold}
+The isomorphism invariant $\tau_{\mathrm{size}}(G)$ is computable in polynomial time. For all $G$,
+\begin{equation*}
+                  \tau_{\mathrm{size}}(G)\Le\max\{5,\Delta(G)\}.
+\end{equation*}
+If $G$ contains no subdivision of $K_h$ then $\tau_{\mathrm{size}}(G)=O(h^5)$.
+\end{proposition}
+
+\begin{proof}
+At $t\Ge\Delta(G)$ a single seed reaches its whole connected component. At joint stability any class containing a neighbor of a singleton lies within its neighborhood by the counts into that singleton. Thus its size is at most $t$, so it too is a singleton. Propagate along paths. In pair closure the adjacency bit gives the same conclusion. Hence the first candidate at every root succeeds and the core is the whole component. For the empty graph there is nothing to test.
+
+Now suppose $G$ excludes the subdivision and take an integer
+\begin{equation*}
+                         t\Ge\max\{5,3h^3,c_*h^5,h\}.
+\end{equation*}
+At each piece the interior $W$ and the graph $P$ inherit the exclusion. Part (ii) of Lemma~\ref{lem:closurebounds} ensures that some candidate succeeds. Part (i) applied to the ordinary closure gives $|U_Z|<h$ for each child. Since roots have empty boundary, induction on the decreasing interior size proves success.
+
+Test the integers from $5$ through $\max\{5,n\}$ in order, stopping at the first success. By Lemma~\ref{lem:pieceforest} each test takes polynomial time. We use no monotonicity of the test in $t$ and perform no group calculations at rejected thresholds.
+\end{proof}
+
+For instance, let a star have at least seven leaves and take $t=5$. Even after we select a leaf, the remaining leaves are indistinguishable and too numerous to split. Thus the whole vertex set and the diagonal class of leaves both fail as candidates. The center alone succeeds. The center is the core and forms the boundary of each child edge. This vertex occurs in every child, but only the root counts it in \eqref{eq:trialsum}.
+
+\section{Families of numberings}
+
+We now have one core per piece. For each core we need a family of numberings allowing all changes induced by isomorphisms. Chapter~\ref{ch:assembly} imposes the graph and attachment conditions.
+
+% PP 15_topological/2_closure::def::covariance
+\begin{definition}\label{def:covariance}
+A numbering of $A$ is a bijection $\alpha:A\to I$ to an ordered interval of size $|A|$. A numbering family is $\alpha H$ for $H\Le\Sym(I)$. Fix a class of isomorphisms $f$ of the data, each sending $A$ onto the corresponding set $A'$. The families are \emph{covariant} if for every such $f$ the target intervals agree and
+\begin{equation}\label{eq:covariance}
+                         \alpha H=(f|_A)\alpha' H'.
+\end{equation}
+\end{definition}
+
+Taking differences of numberings on the target gives $H=H'$. Conversely for equal groups it suffices that the two representatives in \eqref{eq:covariance} differ on the right by a group element. This allows an individual numbering to depend on arbitrary choices. The group can be larger than the group induced by automorphisms. When restricting to an ordered subset of $k$ positions, renumber it increasingly onto $[k]$ and transport the group along this bijection. A fixed position then refers to its corresponding position in the new order.
+
+% PP 15_topological/2_closure::lem::subset
+\begin{lemma}\label{lem:numberingsubset}
+Suppose $\alpha H$ is covariant on $A$ with $H\in\widehat\Gamma_t$. If all the specified isomorphisms carry $Y\subseteq A$ onto its counterpart, a covariant family on $Y$ with group in $\widehat\Gamma_t$ can be computed in $(Q_t N)^{O(1)}$ bit operations.
+\end{lemma}
+
+\begin{proof}
+Choose the single subset $Y^\alpha$ by Theorem~\ref{thm:families}, move $\alpha$ by the witness and retain the full set stabilizer of the chosen subset in $H$. Corresponding subsets started in one orbit, so the selected subsets agree. The two representatives after this choice differ, upon transport by the isomorphism, by an element of that stabilizer. Restrict the maps to $Y$ and take the permutation image of the stabilizer on the selected subset, using its inherited order. Lemmas~\ref{lem:presentation} and~\ref{lem:closure} give the cost and group bound. A point of $Y$ with a fixed position under the old group still has a fixed position.
+\end{proof}
+
+\section{Following the singleton classes}
+
+In Chapter~\ref{ch:refinement} we numbered a history starting at one fixed root and ending in a discrete partition. Here the seeds themselves may move, and the final partition may contain large classes.
+
+% PP 15_topological/2_closure::def::layer
+At any stage of either closure keep the actual partition and a covariant family $\beta K$ numbering its classes. Require corresponding states to have the same class sizes in the numbered positions and require $K$ to preserve sizes. Retain the parent maps between consecutive numbered layers. Every allowed permutation projects along these maps to an allowed permutation of the preceding layer. In particular each initial seed has a unique singleton descendant, and their positions are distinguished as a set.
+
+% PP 15_topological/2_closure::lem::initial
+\begin{lemma}\label{lem:seedstart}
+Given a covariant family on the seeds with group in $\widehat\Gamma_t$, we can number the initial classes as above with group in $\widehat\Gamma_t$ inducing only allowed actions on the seeds. The cost is $(Q_t N)^{O(1)}$ bit operations.
+\end{lemma}
+
+\begin{proof}
+Use the seed positions first. Choose the initial vertex colors on these positions as a family of colored singletons by Theorem~\ref{thm:families}. Move the seed numbering by the witness and retain the full stabilizer in the given seed group. For nonseeds use one position per nonempty initial color class in color order. Extend the group trivially to those positions.
+
+All seed classes have size one, and each other class has a fixed color. The selected string of colors agrees on corresponding inputs by covariance. After the choice the induced bijection on seed positions belongs to the retained group by Lemma~\ref{lem:fiber}. All other positions correspond identically. The group bound follows by Lemma~\ref{lem:closure}.
+\end{proof}
+
+% PP 15_topological/2_closure::lem::round
+\begin{lemma}\label{lem:seedround}
+A proper refinement round or a simultaneous split on a numbered partition with $K\in\widehat\Gamma_t$ gives another such numbered partition in $(Q_t N)^{O(1)}$ bit operations.
+\end{lemma}
+
+\begin{proof}
+For refinement use the rows of Lemma~\ref{lem:round} with arc colors. Write $I$ for the old positions and $\cP$ for the ordered set of pairs of opposite arc colors occurring on oriented edges of the graph used in the closure. For pair closure this graph is complete. Let $i_C$ be the old parent position of a new class $C$. Form the row
+\begin{equation}\label{eq:seedrow}
+     \{(0,i_C),(1,|C|)\}\ \cup\
+       \{(2,j,\ell,a_C(j,\ell)): j\in I,\ \ell\in\cP\},
+\end{equation}
+where $a_C(j,\ell)$ counts neighbors of any vertex of $C$ in class $j$ with ordered arc color pair $\ell$. Include zero counts. Only $i_C$ and $j$ move. The parent and the counts distinguish the rows.
+
+By covariance on the parents, an isomorphism on the given data carries this row family to the corresponding family up to $K$. Choose the family by Theorem~\ref{thm:families}, moving the old numbering by the witness. Sort the selected rows and number their actual classes accordingly. The retained group acts on these rows by lookup. Its image preserves sizes and projects to the old group by the parent tags. Indeed every parent has a child, so the row permutation determines the parent permutation. After both choices the induced bijection on the parents lies in the common stabilizer of the chosen rows. Distinctness forces its action on the children to be exactly the bijection obtained by lookup. This proves covariance.
+
+For a split use Lemma~\ref{lem:simultaneous}. Replace a position of size $a$ with $2\Le a\Le t$ by an interval of $a$ singletons and every other position by one successor. Arrange the intervals in parent order. Number the singletons in each interval arbitrarily. Lift each old generator by matching equal offsets in corresponding intervals and adjoin independent symmetric groups on the split intervals. Every lift of a permitted parent permutation differs from the equal-offset lift by these internal permutations. This gives covariance for all choices of the orders. The kernel is a product of symmetric groups of degrees at most $t$.
+
+Both new groups belong to $\widehat\Gamma_t$ by Lemma~\ref{lem:closure}. Whenever the representative of an old numbering changes, project the change to all earlier layers along the recorded parent maps. All domains and counts have polynomial size in the explicit graph data. Use Lemma~\ref{lem:presentation} to take images and compress on the new positions.
+\end{proof}
+
+% PP 15_topological/2_closure::prop::closure
+\begin{proposition}\label{prop:numberclosure}
+For either closure, a covariant family on the seeds with group in $\widehat\Gamma_t$ extends to a covariant family on the closure with group in $\widehat\Gamma_t$. Identify seed positions with their singleton descendants. Each output numbering then restricts to a member of the given seed family. The cost is $(Q_t N)^{O(1)}$ bit operations.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:seedstart} and then Lemma~\ref{lem:seedround} at each proper change. Corresponding inputs undergo the same operations. A round making no change can be omitted. At joint stability the positions of size one form an invariant set. Restrict to them in the inherited order and take the permutation image. Each seed has a unique descendant and every intervening permutation respects the parent maps. This proves the assertion on restrictions. In particular a seed with fixed position has a fixed descendant.
+
+There are at most as many changes as vertices. Each layer has at most that many positions, with a compressed group on those positions. Lemma~\ref{lem:account} makes the exponent in the bound independent of the number of changes.
+\end{proof}
+
+\section{A family for each trial}
+
+For each successful trial vertex we use the two closures in succession. The first gives the numbering of $X$ needed as part of the input to the second.
+
+% PP 15_topological/2_closure::prop::trials
+\begin{proposition}\label{prop:coretrials}
+For a piece in a successful forest and each $v\in B_X$ we can construct a numbering family $\alpha_v H_v$ on $D$ with $H_v\in\widehat\Gamma_t$ fixing the position of $v$. Every marked isomorphism $f:(P,S)\to(P',S')$ sends the trials bijectively to the trials of the other piece, with
+\begin{equation}\label{eq:corecovariance}
+                      \alpha_v H_v=(f|_D)\alpha'_{v^f}H'_{v^f}.
+\end{equation}
+The cost per trial is $(Q_t N)^{O(1)}$ bit operations. No child labeling is needed.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:pieceforest} gives the bijection of trials. On $W$ use Proposition~\ref{prop:numberclosure} for $\chi_W$ and the single seed $v$ in its unique position. Its closure contains $X$ by \eqref{eq:trials}. Apply Lemma~\ref{lem:numberingsubset} to $X$. The position of $v$ stays fixed. This family is covariant for isomorphisms sending the trial vertex to its counterpart.
+
+On $S$ allow all numberings. Its full symmetric group in target coordinates belongs to $\widehat\Gamma_t$ since $|S|\Le t$. Use successive intervals for $S$ and $X$ in that order, with the product group. The sets are disjoint and Lemma~\ref{lem:closure} gives the group bound. Apply Proposition~\ref{prop:numberclosure} again, now to the ordinary closure of $S\cup X$ in $P$. This gives \eqref{eq:corecovariance} and preserves the fixed position of $v$.
+\end{proof}

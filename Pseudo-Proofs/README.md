@@ -1,26 +1,34 @@
-# Graph Canonical Labeling at Bounded Maximum Degree is FPT
+# Graph Canonical Labeling with an Excluded Topological Minor is FPT
 
-Given **one** finite simple undirected graph $G$ on $n$ vertices, choose a labeled copy $C(G)$, a bijection $\lambda_G$ onto that copy and generators of the full automorphism group of $G$. The [main theorem](12_graph/1_main.md#12_graph/1_main::thm::main) gives a deterministic algorithm whose worst-case bit cost for maximum degree at most $d$ is
+Given **one** finite simple undirected graph $G$ on $n$ vertices, choose a labeled copy $C(G)$, an isomorphism $\lambda_G:G\to C(G)$ and generators of the full automorphism group of $G$. [Theorem 2](15_topological/4_main.md#15_topological/4_main::thm::topological) gives a deterministic algorithm whose worst-case bit cost on graphs containing no subdivision of $K_h$ is
 
 $$
-                        d^{O(\log d)}n^{O(1)}
-                        \qquad(n\ge2,\ d\ge1).
+                        h^{O(\log h)}n^{O(1)}
+                        \qquad(n\ge2,\ h\ge3).
 $$
 
-The copy is on $[n]=\{0,\ldots,n-1\}$ and satisfies $C(G)=C(H)$ exactly when $G$ and $H$ are isomorphic. The input consists of adjacency lists in any order. The program measures the degree, handles disconnected graphs and returns at most $(n+1)^2$ group generators.
+The copy is on $[n]=\{0,\ldots,n-1\}$ and satisfies $C(G)=C(H)$ exactly when $G$ and $H$ are isomorphic. The input consists of adjacency lists in any order. The program needs neither $h$ nor a decomposition, handles disconnected graphs and returns at most $(n+1)^2$ group generators.
+
+The same bound holds when [any graph on $h$ vertices](15_topological/4_main.md#15_topological/4_main::cor::forbidden) is excluded as a topological minor. A graph of maximum degree at most $d$ excludes a subdivision of $K_{d+2}$. This recovers $d^{O(\log d)}n^{O(1)}$ for $d\ge1$ and $n\ge2$. [Theorem 1](12_graph/1_main.md#12_graph/1_main::thm::main) gives a direct proof of the degree bound independent of the last three chapters.
 
 [Proof reader](dependencies.html) · [Interactive graph](dependencies.html?graph=1) · [Reading order](#reading-order) · [File overview](#file-overview) · [Dependencies](#dependencies) · [Sources](references.md)
 
 ## The bound at every order
 
-For absolute positive integers $C_0,a,C$ the [internal estimate](12_graph/1_main.md#12_graph/1_main::prop::graph_cost) on the [bit machine](1_model/1_target.md#1_model/1_target::def::uniform) is
+For absolute positive integers $C_0,a,C$ the [internal estimate](15_topological/4_main.md#15_topological/4_main::prop::strict) on the [bit machine](1_model/1_target.md#1_model/1_target::def::uniform) is
 
 $$
-           T(n,d)\le C_0 2^{a\lceil\log(d+2)\rceil^2}(n+2)^C
-                     \qquad(n,d\ge0).
+       T(G)\le C_0 2^{a\lceil\log(h+2)\rceil^2}(n+2)^C
+                     \qquad(n\ge0,\ h\ge3).
 $$
 
-When the maximum degree is one the graph contains an edge, so $n\ge2$ and the fixed factor $C_0 2^{4a}$ is absorbed into a power of $n$. An edgeless graph has a unique labeled copy and admits the identity labeling. Adjacent transpositions generate its group. The [conversion](1_model/1_target.md#1_model/1_target::lem::public_bound) covers both endpoints. The [polynomial range](12_graph/1_main.md#12_graph/1_main::cor::window) includes $\log(d+2)=O(\sqrt{\log(n+2)})$.
+The algorithm finds an [invariant threshold](15_topological/1_cores.md#15_topological/1_cores::prop::threshold) $t$ in polynomial time. It satisfies $t=O(h^5)$ under the exclusion. A successful decomposition has [at most $n$ root trials](15_topological/1_cores.md#15_topological/1_cores::lem::forest) across all pieces. Each child is [solved once](15_topological/4_main.md#15_topological/4_main::prop::forest_cost). The parameter factor is therefore independent of the depth. The running time is polynomial whenever $\log h=O(\sqrt{\log n})$.
+
+## How the pieces fit together
+
+A child can meet the core in several vertices, some shared with other children. Choosing a canonical copy of each child leaves open which of its marked vertices goes where. The [boundary record](15_topological/3_assembly.md#15_topological/3_assembly::def::attachment) keeps the entire set of permissible identifications.
+
+The [simultaneous choice](14_attachments/2_records.md#14_attachments/2_records::thm::bounded) acts on every record by the same permutation of the core. The [extension criterion](15_topological/3_assembly.md#15_topological/3_assembly::lem::extension) says exactly when those choices fit together. [Lifting the core group](15_topological/3_assembly.md#15_topological/3_assembly::lem::kernel) and adding the exchanges of equal children and their internal symmetries recovers the full pointed group.
 
 ## Why the whole group is part of the output
 
@@ -45,7 +53,7 @@ For $d\ge5$ let $\widehat\Gamma_d$ be the finite groups whose composition factor
 | An explicit action of a permutation quotient $J\in\widehat\Gamma_d$ on a string domain | Choose an orbit representative and return a witness and the full target stabilizer on the original cover. | [String selection](11_bounds/5_selection.md#11_bounds/5_selection::thm::strings) |
 | $x\in J$ and $A,B\le J$ or $P\le J^2$ in such a quotient | Choose a representative of $AxB$ for independent sides or of $x^P$ for specified pairs. Recover all maps to it. | [Arbitrary quotients](11_bounds/5_selection.md#11_bounds/5_selection::cor::quotient) |
 
-The first result is proved before the second. The second suffices for the [graph algorithm](12_graph/1_main.md). The third uses the second and is available for the [refinement argument](13_refinement/1_nonmodular.md). Only the actual quotient is required to belong to $\widehat\Gamma_d$.
+The first result is proved before the second. The second suffices for the [direct maximum-degree algorithm](12_graph/1_main.md). The third uses the second and is available for the [refinement argument](13_refinement/1_nonmodular.md). Only the actual quotient is required to belong to $\widehat\Gamma_d$.
 
 ## How to check the exponent
 
@@ -63,7 +71,7 @@ The first result is proved before the second. The second suffices for the [graph
 
 The short strings in these steps encode graphs of permutations, row types or tuples of residues. In each case the domain size is polynomial in $d+2$ and $1+\log(s+2)$.
 
-## A smaller graph parameter
+## Smaller graph parameters
 
 The [stable color bound](13_refinement/4_parameter.md#13_refinement/4_parameter::cor::color_degree) first complements dense pairs of stable color classes. The [refinement theorem](13_refinement/4_parameter.md#13_refinement/4_parameter::thm::refined) also allows repeated splitting of small classes with no chosen order on their members. Both bounds apply to every input graph, with the same output requirements. Their parameters are computable in polynomial time and satisfy
 
@@ -73,26 +81,32 @@ $$
 
 For the [cycle powers](13_refinement/4_parameter.md#13_refinement/4_parameter::prop::powers) on $4m+1$ vertices, every pair at cyclic distance at most $m$ is joined. Then $\Delta(G)=b(G)=2m$ and $t(G)=2$.
 
+The [boundary class parameter](15_topological/5_extensions.md#15_topological/5_extensions::thm::boundary) also permits large boundaries whose marked color classes are small. A [family of examples](15_topological/5_extensions.md#15_topological/5_extensions::prop::example) has $\tau(G_m)=5$ while both the total boundary threshold and $t(G_m)$ grow at least as $m-1$.
+
 ## Reading order
 
-The [reader](dependencies.html) links each mathematical entry to the corresponding passage in the [paper](../Paper/main.pdf). The page numbers shown in the reader are the printed numbers. The links account for the ten preliminary pages.
+Start with the [main theorem](15_topological/4_main.md#15_topological/4_main::thm::topological) for the result or the [degree theorem](12_graph/1_main.md#12_graph/1_main::thm::main) for the shorter graph argument. The table below is in dependency order. **R** denotes the [bibliography](references.md).
 
-Start at [12·1](12_graph/1_main.md) for the theorem and the graph construction. For the full argument the table below is in dependency order. File numbers match the paths. **R** denotes the [bibliography](references.md).
+The [reader](dependencies.html) links all 15 chapters of the outline to the [paper](../Paper/main.pdf). The links display printed page numbers and account for the eleven preliminary pages. Both main statements are on [page 1](../Paper/main.pdf#page=12). The proofs of Theorems 1 and 2 are on [page 136](../Paper/main.pdf#page=147) and [page 164](../Paper/main.pdf#page=175), respectively.
 
 - **1·1–2·4** specify encoding, cost, canonical choices, quotients and short strings.
 - **3·1–3·4** give algebraic tools. **4·1–4·7** reduce unordered records to controlled double coset calculations.
 - **5·1–5·9** treat unit actions with a small permutation domain. **6·1–6·8** treat fixed position names. **7·1–7·6** combine these algorithms and produce the affine reduction.
 - **8·1–8·2** isolate a single restriction. **9·1–9·5** treat nonabelian layers and **10·1–10·2** treat elementary abelian layers.
-- **11·1–11·5** bound the degrees and solve the recurrence. **12·1** finishes the proof for arbitrary graphs.
-- **13·1–13·4** prove the additional refinement theorem. The maximum-degree theorem uses none of these files.
+- **11·1–11·5** bound the degrees and solve the recurrence. **12·1** gives the direct algorithm at bounded maximum degree.
+- **13·1–13·2** choose unordered families of subsets. **13·3** records the refinement history. **13·4** applies it to two smaller graph parameters.
+- **14·1–14·2** construct separating marks and choose overlapping injections. **15·1–15·4** construct the cores, number them, assemble the pieces and prove the main theorem.
+- **14·3** treats long injections with small position orbits. **15·5** gives the boundary class bound and the extension to relational structures. Neither module is needed for the main theorem.
 
-The proof uses [YCL](references.md#the-bounded-degree-isomorphism-paper) for structural algorithms, including results based on the classification of finite simple groups, and for transport to a prescribed target. It uses [Ganz](references.md#references::ref::Ganz) for binary string selection on short domains. The additional refinement chapter uses [YCZ](references.md#references::ref::YCZ) and the refinement procedure of [Neuen](references.md#references::ref::Neuen).
+The group algorithms use [Ye, Chu and Lin](references.md#the-bounded-degree-isomorphism-paper) for structure, including results based on the classification of finite simple groups, and for transport to a prescribed target. The proof uses [Ganz](references.md#references::ref::Ganz) for binary string selection on short domains.
+
+We derive the [weight and moment bounds](references.md#references::ref::YCZ) and the [separating marks](references.md#references::ref::YCZ_marks) of Ye, Chu and Zhang here. The latter construction starts from the [simple group](references.md#references::ref::YCL_4) and [module](references.md#references::ref::YCL_7) results of Ye, Chu and Lin. The graph argument combines the [single-input construction of Ganz](references.md#references::ref::Ganz_topological) with [one expansion per piece](references.md#references::ref::YCZ_cores). The structural inputs are the closure theorems of [Grohe, Neuen and Wiebking](references.md#references::ref::GNW) and [Neuen](references.md#references::ref::Neuen_topological).
 
 ## File overview
 
 | ID | File | Role | Key tags |
 |:--|:--|:--|:--|
-| R | [references](references.md) | Locate the external statements and the versions used here. | [`ref::Ganz`](references.md#references::ref::Ganz), [`ref::YCL_24`](references.md#references::ref::YCL_24), [`ref::YCZ`](references.md#references::ref::YCZ), [`ref::Neuen`](references.md#references::ref::Neuen) |
+| R | [references](references.md) | Locate the external statements and the versions used here. | [`ref::YCL_4`](references.md#references::ref::YCL_4), [`ref::YCL_7`](references.md#references::ref::YCL_7), [`ref::YCL_24`](references.md#references::ref::YCL_24), [`ref::Ganz_topological`](references.md#references::ref::Ganz_topological), [`ref::YCZ_marks`](references.md#references::ref::YCZ_marks), [`ref::GNW`](references.md#references::ref::GNW), [`ref::Neuen_topological`](references.md#references::ref::Neuen_topological) |
 | 1·1 | [1_model/1_target](1_model/1_target.md) | Specify a single graph, its labeling, the full group and both time conventions. | [`def::instance`](1_model/1_target.md#1_model/1_target::def::instance), [`def::labeling`](1_model/1_target.md#1_model/1_target::def::labeling), [`def::uniform`](1_model/1_target.md#1_model/1_target::def::uniform), [`lem::public_bound`](1_model/1_target.md#1_model/1_target::lem::public_bound) |
 | 1·2 | [1_model/2_machine](1_model/2_machine.md) | Separate the local work of a procedure from the cost and number of its requests. | [`def::size`](1_model/2_machine.md#1_model/2_machine::def::size), [`def::request`](1_model/2_machine.md#1_model/2_machine::def::request), [`lem::accounts`](1_model/2_machine.md#1_model/2_machine::lem::accounts), [`lem::execution`](1_model/2_machine.md#1_model/2_machine::lem::execution) |
 | 2·1 | [2_groups/1_actions](2_groups/1_actions.md) | Keep witnesses and full stabilizers when fixing an image, merging ties or restarting. | [`def::image`](2_groups/1_actions.md#2_groups/1_actions::def::image), [`lem::fiber`](2_groups/1_actions.md#2_groups/1_actions::lem::fiber), [`lem::records`](2_groups/1_actions.md#2_groups/1_actions::lem::records), [`lem::restart`](2_groups/1_actions.md#2_groups/1_actions::lem::restart) |
@@ -147,20 +161,37 @@ The proof uses [YCL](references.md#the-bounded-degree-isomorphism-paper) for str
 | 11·3 | [11_bounds/3_small](11_bounds/3_small.md) | Bound binary string lengths by the number of simple factors in one chief factor. | [`lem::chief_action`](11_bounds/3_small.md#11_bounds/3_small::lem::chief_action), [`lem::chief_nonabelian`](11_bounds/3_small.md#11_bounds/3_small::lem::chief_nonabelian), [`lem::chief_abelian`](11_bounds/3_small.md#11_bounds/3_small::lem::chief_abelian), [`thm::small_order`](11_bounds/3_small.md#11_bounds/3_small::thm::small_order) |
 | 11·4 | [11_bounds/4_cuts](11_bounds/4_cuts.md) | Group terminal blocks by parent and bound the degree of each proposed call. | [`lem::cut`](11_bounds/4_cuts.md#11_bounds/4_cuts::lem::cut), [`lem::second_partition`](11_bounds/4_cuts.md#11_bounds/4_cuts::lem::second_partition), [`lem::proposals`](11_bounds/4_cuts.md#11_bounds/4_cuts::lem::proposals) |
 | 11·5 | [11_bounds/5_selection](11_bounds/5_selection.md) | Bound the complete tree of visits, then choose strings and arbitrary quotient double cosets. | [`thm::faithful`](11_bounds/5_selection.md#11_bounds/5_selection::thm::faithful), [`thm::strings`](11_bounds/5_selection.md#11_bounds/5_selection::thm::strings), [`cor::quotient`](11_bounds/5_selection.md#11_bounds/5_selection::cor::quotient), [`cor::full_actions`](11_bounds/5_selection.md#11_bounds/5_selection::cor::full_actions) |
-| 12·1 | [12_graph/1_main](12_graph/1_main.md) | Label one graph and return the full automorphism group within the uniform bound. | [`lem::extension`](12_graph/1_main.md#12_graph/1_main::lem::extension), [`prop::graph_cost`](12_graph/1_main.md#12_graph/1_main::prop::graph_cost), [`thm::main`](12_graph/1_main.md#12_graph/1_main::thm::main), [`cor::window`](12_graph/1_main.md#12_graph/1_main::cor::window) |
+| 12·1 | [12_graph/1_main](12_graph/1_main.md) | Give a direct proof of the maximum-degree bound and recover the full automorphism group. | [`lem::extension`](12_graph/1_main.md#12_graph/1_main::lem::extension), [`prop::graph_cost`](12_graph/1_main.md#12_graph/1_main::prop::graph_cost), [`thm::main`](12_graph/1_main.md#12_graph/1_main::thm::main), [`cor::window`](12_graph/1_main.md#12_graph/1_main::cor::window) |
 | 13·1 | [13_refinement/1_nonmodular](13_refinement/1_nonmodular.md) | Control the original tensor slots using nonmodular representation degrees. | [`lem::coprime_weight`](13_refinement/1_nonmodular.md#13_refinement/1_nonmodular::lem::coprime_weight), [`lem::coprime_simple`](13_refinement/1_nonmodular.md#13_refinement/1_nonmodular::lem::coprime_simple), [`prop::coprime`](13_refinement/1_nonmodular.md#13_refinement/1_nonmodular::prop::coprime) |
 | 13·2 | [13_refinement/2_moments](13_refinement/2_moments.md) | Choose an invariant prime and double the incidence moments in common coordinates. | [`lem::distinguish`](13_refinement/2_moments.md#13_refinement/2_moments::lem::distinguish), [`lem::prime`](13_refinement/2_moments.md#13_refinement/2_moments::lem::prime), [`lem::doubling`](13_refinement/2_moments.md#13_refinement/2_moments::lem::doubling), [`thm::families`](13_refinement/2_moments.md#13_refinement/2_moments::thm::families) |
 | 13·3 | [13_refinement/3_history](13_refinement/3_history.md) | Update the group on classes and impose adjacency once the classes are singletons. | [`def::threshold`](13_refinement/3_history.md#13_refinement/3_history::def::threshold), [`def::history`](13_refinement/3_history.md#13_refinement/3_history::def::history), [`lem::round`](13_refinement/3_history.md#13_refinement/3_history::lem::round), [`prop::rooted_history`](13_refinement/3_history.md#13_refinement/3_history::prop::rooted_history) |
 | 13·4 | [13_refinement/4_parameter](13_refinement/4_parameter.md) | Complement between colors and minimize the threshold over roots of each component. | [`cor::color_degree`](13_refinement/4_parameter.md#13_refinement/4_parameter::cor::color_degree), [`lem::comparison`](13_refinement/4_parameter.md#13_refinement/4_parameter::lem::comparison), [`thm::refined`](13_refinement/4_parameter.md#13_refinement/4_parameter::thm::refined), [`prop::powers`](13_refinement/4_parameter.md#13_refinement/4_parameter::prop::powers) |
 
+| 14·1 | [14_attachments/1_marks](14_attachments/1_marks.md) | Separate a proper subgroup by a small mark on an explicit action. | [`def::mark`](14_attachments/1_marks.md#14_attachments/1_marks::def::mark), [`lem::direction`](14_attachments/1_marks.md#14_attachments/1_marks::lem::direction), [`lem::pairs`](14_attachments/1_marks.md#14_attachments/1_marks::lem::pairs), [`thm::separate`](14_attachments/1_marks.md#14_attachments/1_marks::thm::separate) |
+| 14·2 | [14_attachments/2_records](14_attachments/2_records.md) | Choose typed injections on one common domain with all overlaps and multiplicities. | [`def::records`](14_attachments/2_records.md#14_attachments/2_records::def::records), [`lem::coordinates`](14_attachments/2_records.md#14_attachments/2_records::lem::coordinates), [`lem::descent`](14_attachments/2_records.md#14_attachments/2_records::lem::descent), [`thm::bounded`](14_attachments/2_records.md#14_attachments/2_records::thm::bounded) |
+| 14·3 | [14_attachments/3_orbits](14_attachments/3_orbits.md) | Reduce a strict step to two copies of a single position orbit. | [`lem::prefix`](14_attachments/3_orbits.md#14_attachments/3_orbits::lem::prefix), [`thm::orbits`](14_attachments/3_orbits.md#14_attachments/3_orbits::thm::orbits), [`cor::labelings`](14_attachments/3_orbits.md#14_attachments/3_orbits::cor::labelings) |
+| 15·1 | [15_topological/1_cores](15_topological/1_cores.md) | Find the first successful threshold and one invariant cut per piece. | [`lem::structure`](15_topological/1_cores.md#15_topological/1_cores::lem::structure), [`def::rule`](15_topological/1_cores.md#15_topological/1_cores::def::rule), [`lem::forest`](15_topological/1_cores.md#15_topological/1_cores::lem::forest), [`prop::threshold`](15_topological/1_cores.md#15_topological/1_cores::prop::threshold) |
+| 15·2 | [15_topological/2_closure](15_topological/2_closure.md) | Carry a family of numberings from the seeds to all singletons of a closure. | [`def::covariance`](15_topological/2_closure.md#15_topological/2_closure::def::covariance), [`lem::round`](15_topological/2_closure.md#15_topological/2_closure::lem::round), [`prop::closure`](15_topological/2_closure.md#15_topological/2_closure::prop::closure), [`prop::trials`](15_topological/2_closure.md#15_topological/2_closure::prop::trials) |
+| 15·3 | [15_topological/3_assembly](15_topological/3_assembly.md) | Match all boundaries at once and recover the complete group after removing the trial bit. | [`def::attachment`](15_topological/3_assembly.md#15_topological/3_assembly::def::attachment), [`lem::extension`](15_topological/3_assembly.md#15_topological/3_assembly::lem::extension), [`lem::kernel`](15_topological/3_assembly.md#15_topological/3_assembly::lem::kernel), [`prop::piece`](15_topological/3_assembly.md#15_topological/3_assembly::prop::piece) |
+| 15·4 | [15_topological/4_main](15_topological/4_main.md) | Sum the costs on the forest and prove the bound for every excluded topological minor. | [`prop::forest_cost`](15_topological/4_main.md#15_topological/4_main::prop::forest_cost), [`prop::strict`](15_topological/4_main.md#15_topological/4_main::prop::strict), [`thm::topological`](15_topological/4_main.md#15_topological/4_main::thm::topological), [`cor::degree`](15_topological/4_main.md#15_topological/4_main::cor::degree) |
+| 15·5 | [15_topological/5_extensions](15_topological/5_extensions.md) | Allow long boundaries with small classes and handle explicitly listed relations of arbitrary arity. | [`thm::boundary`](15_topological/5_extensions.md#15_topological/5_extensions::thm::boundary), [`prop::example`](15_topological/5_extensions.md#15_topological/5_extensions::prop::example), [`cor::relations`](15_topological/5_extensions.md#15_topological/5_extensions::cor::relations) |
+
 ## Dependencies
 
 Arrows point from prerequisites to results. The diagram retains the same reachability as the full set of file links. Read it from bottom to top. The [interactive graph](dependencies.html?graph=1) also shows the dependencies of individual statements.
 
-The [reader](dependencies.html) contains 59 numbered modules, 365 mathematical entries and 25 bibliography entries. Press `/` to search by file ID, name or text. Open a statement to inspect its prerequisites or use the [file list](dependencies.html#dependencies). The proof and graph are available offline. The external papers are linked in [references](references.md).
+The [reader](dependencies.html) contains 67 numbered modules, 420 mathematical entries and 31 bibliography entries. Press `/` to search by file ID, name or text. Open a statement to inspect its prerequisites or use the [file list](dependencies.html#dependencies). The proof and graph are available offline. The external papers are linked in [references](references.md).
 
 ```mermaid
 flowchart BT
+    m15_5["15·5  Further consequences"]
+    m15_4["15·4  Excluded subdivision"]
+    m15_3["15·3  Assembly"]
+    m15_2["15·2  Numbering closures"]
+    m15_1["15·1  Invariant cores"]
+    m14_3["14·3  Position orbits"]
+    m14_2["14·2  Overlapping injections"]
+    m14_1["14·1  Separating marks"]
     m13_4["13·4  Smaller parameters"]
     m13_3["13·3  Refinement histories"]
     m13_2["13·2  Subset families"]
@@ -221,6 +252,19 @@ flowchart BT
     m1_2["1·2  Bit cost"]
     m1_1["1·1  Graph input"]
     mR["Sources"]
+    m15_4 --> m15_5
+    m14_3 --> m15_5
+    m13_4 --> m15_5
+    m15_3 --> m15_4
+    m12_1 --> m15_4
+    m15_2 --> m15_3
+    m14_2 --> m15_3
+    m15_1 --> m15_2
+    m13_3 --> m15_1
+    m14_2 --> m14_3
+    m14_1 --> m14_2
+    m13_2 --> m14_2
+    m7_6 --> m14_1
     m12_1 --> m13_4
     m13_3 --> m13_4
     m13_2 --> m13_3

@@ -6,7 +6,7 @@ A refinement step can separate one color class into many new classes. The neighb
 Let $H\in\Gd$, $d\Ge5$, be a permutation quotient acting on a finite ordered set $I$. Given a listed family of subsets of $I$, possibly repeated and with fixed color names, we deterministically compute a canonical image, a witness and generators of the full target stabilizer on the original cover in $(\Qd N)^{O(1)}$ bit operations.
 \end{theorem}
 
-Here the order of listing has no meaning. The group moves the points of $I$ and preserves the color names. A canonical family can be written as a sorted list. We use the incidence moments of \citep[Appendix~B]{YCZ}. In that comparison the two families are available when the field and coordinates are chosen. We need coordinates on a single input in which a choice made at one stage will apply to every member of its orbit at the next stage.
+Here the order of listing has no meaning. The group moves the points of $I$ and preserves the color names. A canonical family can be written as a sorted list. We follow the weight and incidence moment arguments of Ye, Chu and Zhang~\citep[Appendix~B]{YCZ}. In that comparison the two families are available when the field and coordinates are chosen. We need coordinates on a single input in which a choice made at one stage will apply to every member of its orbit at the next stage.
 
 \section{Coprime linear images}
 
@@ -19,7 +19,23 @@ In a homogeneous action of dimension $m$ over a finite field of characteristic $
 \begin{proof}
 Let $h_v$ be the dimension of the projective factor at slot $v$ in Lemma~\ref{lem:tensorcoordinates}. The simple group $T_v$ is a section of $H$. Its conjugation action on the endomorphism space of this factor is a faithful genuine representation since the projective action is faithful. By averaging in characteristic prime to $|T_v|$, it has a nontrivial simple constituent over the algebraic closure.
 
-Use the minimum index bound and the coprime comparison of irreducible degrees in \citep[Lemma~B.2 and the proof of Lemma~B.3]{YCZ}. If $D_0(T_v)$ denotes the least degree of a nontrivial irreducible complex representation, they give an absolute $c$ with
+Put $T=T_v$. Write $D_0(T)$ for the least degree of a nontrivial irreducible complex representation of $T$. We claim $D_0(T)\Le h_v^2$. Each irreducible complex character $\chi$ gives a primitive central idempotent
+\begin{equation*}
+               e_\chi=\frac{\chi(1)}{|T|}\sum_{x\in T}\chi(x^{-1})x .
+\end{equation*}
+The coefficients belong to $\Z[\zeta,1/|T|]$ for a primitive $|T|$th root of unity $\zeta$, since the eigenvalues of every $x$ are powers of $\zeta$. Reduce at a prime over $p$ into $\overline{\F}_p$. The characteristic polynomial of multiplication by $e_\chi$ on the regular module is
+\begin{equation*}
+                      X^{|T|-\chi(1)^2}(X-1)^{\chi(1)^2}.
+\end{equation*}
+The two multiplicities do not change on reduction. Thus the reduced idempotents are nonzero and orthogonal, with the same ranks. They are still primitive since the class sums form a basis of the center over either field. Both group algebras are split semisimple, so the simple degrees are the square roots of the ranks. The idempotent of the trivial representation still projects onto the constants. The nontrivial constituent above now gives the degree bound.
+
+We next bound $\mu(T)$ by an absolute power of $e=D_0(T)$ using the families of \citet[Proposition~4.6]{YCL}. A nontrivial representation of $T$ is faithful. In $\Alt(j)$ take $\lfloor j/3\rfloor$ disjoint three-cycles. The characters occurring on their elementary abelian group must separate its elements. Hence $e\Ge\lfloor j/3\rfloor$ and $\mu(T)\Le j$.
+
+For a classical model of dimension $l\Ge16$ and field parameter $q$, take the subgroup arising from $\SL_j(q)$ with $j\Ge(l-2)/2$ in \citet[Definition~5.5 and the proof of Lemma~5.6]{YCL}. The first-row unipotent subgroup $\F_q^{j-1}$ embeds in $T$. For a fixed nontrivial additive character $\psi$ of $\F_q$ its nontrivial characters are the maps $x\mapsto\psi(xz)$ with $z$ a nonzero column. Distinct columns give distinct characters since a nonzero linear form is onto. The lower block $\SL_{j-1}(q)$ acts transitively on these columns. Faithfulness forces one such character to occur, hence all occur. The action on projective points over a field of size at most $q^2$ has a nontrivial orbit. Consequently
+\begin{equation*}
+                  e\Ge q^{j-1}-1,\qquad \mu(T)\Le q^{2l}\Le(e+1)^8 .
+\end{equation*}
+The remaining Lie families have bounded rank, so $|T|\Le e^{O(1)}$ by \citet[equation~(5.8)]{YCL}. The finite list of exceptions is absorbed since $e\Ge2$. For an absolute $c$ we obtain
 \begin{equation*}
                  \log\mu(T_v)\Le c\log D_0(T_v)\Le 2c\log h_v .
 \end{equation*}
@@ -60,7 +76,7 @@ Over every field the least order $j$ for which $M_j$ distinguishes all families 
 \end{lemma}
 
 \begin{proof}
-Two such families have symmetric difference of size at most $2w$, by considering both the families and their complements in the power set. Apply the isolation argument of \citep[Lemma~B.8]{YCZ}. If the difference is nonempty, while more than one set remains choose a point separating two of them and keep the smaller nonempty side, breaking ties arbitrarily. After at most $\lfloor\log(2w)\rfloor=l$ tests one set remains. Multiply the tested coordinate functions or their complements according to the chosen sides. The sums of this polynomial on the two families differ by $1$ or $-1$. Its degree is at most $l$. The fixed coordinate in \eqref{eq:moments} pads every monomial to any order $j\Ge l$, proving separation.
+Two such families have symmetric difference of size at most $2w$, by considering both the families and their complements in the power set. To isolate one member, proceed as follows. If the difference is nonempty, while more than one set remains choose a point separating two of them and keep the smaller nonempty side, breaking ties arbitrarily. After at most $\lfloor\log(2w)\rfloor=l$ tests one set remains. Multiply the tested coordinate functions or their complements according to the chosen sides. The sums of this polynomial on the two families differ by $1$ or $-1$. Its degree is at most $l$. The fixed coordinate in \eqref{eq:moments} pads every monomial to any order $j\Ge l$, proving separation.
 
 For necessity take all subsets of $l$ fixed points, separating the even sets from the odd sets. Each family has size $2^{l-1}$. For a tensor entry of order $j<l$ there is an unused point among these $l$. Toggling that point pairs the two families without changing the entry. Thus all lower moments agree over the integers. Add the same $r-2^{l-1}$ other sets to both families. This is possible since $2^{l-1}\Le w$ gives
 \begin{equation*}
@@ -82,7 +98,7 @@ This prime exists, is invariant under permutations of $I$ and of the list, and h
 \end{lemma}
 
 \begin{proof}
-We use the prime estimate of \citep[Lemma~B.10]{YCZ}, testing the ranks themselves to obtain an invariant choice. Permutations of $I$ and of the list only permute the columns and rows of $B_s$. Over a trial field let $C$ be a column basis and write $B_s=CR$ with $R$ of full row rank. Since $R$ has a right inverse, \eqref{eq:momentprime} holds exactly when $C^{\mathsf T}C$ is nonsingular. Start with the columns of $B_1$. At each doubling the products of pairs of basis columns, taken entry by entry and including squares, span the next column space by bilinearity. Thus at most $r^2$ columns of length $r$ are needed for a doubling.
+Testing the ranks themselves gives an invariant choice. Permutations of $I$ and of the list only permute the columns and rows of $B_s$. Over a trial field let $C$ be a column basis and write $B_s=CR$ with $R$ of full row rank. Since $R$ has a right inverse, \eqref{eq:momentprime} holds exactly when $C^{\mathsf T}C$ is nonsingular. Start with the columns of $B_1$. At each doubling the products of pairs of basis columns, taken entry by entry and including squares, span the next column space by bilinearity. Thus at most $r^2$ columns of length $r$ are needed for a doubling.
 
 Over the rationals take at each stage a basis of actual zero-one columns. Its Gram determinant is a positive integer at most $r^r$ by the Gram determinant inequality. The product $\Delta$ of these determinants has polynomial bit length since there are $O(1+\log\log(r+2))$ stages. A prime avoiding $\Delta$ passes every test. The chosen Gram minors stay nonsingular and the ranks of $B_s$ cannot increase on reduction.
 
@@ -105,13 +121,13 @@ The rank condition matters even for $p$ larger than $h$ and $r$. For instance, t
 Pass to the image $J$ of $H$ on $I$. It is the order of this image that divides $h!$, a fact we use at every choice in the compressed spaces. The homomorphism onto $J$ is kept for lifting at the end.
 
 \begin{lemma}\label{lem:momentdouble}
-Suppose the moments through stage $s$ have been chosen with common stabilizer $K\Le J$. If there is a next stage, $M_{4s}$ can be chosen under $K$ by one vector calculation in dimension at most $r^4$. A witness, the full new stabilizer and the coordinates for the following stage take $(\Qd N)^{O(1)}$ bit operations.
+Suppose the moments through stage $s$ have been chosen with common stabilizer $K\Le J$. We are given the current family and the coordinates of its rows $u_A^{\otimes s}$ in the common basis of $U_s$. If there is a next stage, $M_{4s}$ can be chosen under $K$ by one vector calculation in dimension at most $r^4$. A witness, the full new stabilizer and the coordinates for the following stage take $(\Qd N)^{O(1)}$ bit operations.
 \end{lemma}
 
 \begin{proof}
 We keep the rows $u_A^{\otimes s}$ as coordinate rows $a_A$ in a common basis of $U_s$. At $s=1$ take the reduced row basis of the chosen $M_2$ by \eqref{eq:momentrow}. A common basis means that its construction uses only the chosen moments and the preceding fixed coordinates. The group $K$ preserves the span and need not fix its basis.
 
-As in the compression of \citep[Appendix~B.4]{YCZ}, form
+To compress the next moment, form
 \begin{equation}\label{eq:momentvector}
                  Z=\sum_{A\in\cA}a_A^{\otimes4}\in U_s^{\otimes4}.
 \end{equation}

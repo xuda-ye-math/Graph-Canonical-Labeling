@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Graph Canonical Labeling at Bounded Maximum Degree is FPT</title>
-<meta name="description" content="A deterministic algorithm computes a canonical labeled graph, a labeling and generators of the full automorphism group. The polynomial exponent is independent of the maximum degree.">
+<title>Graph Canonical Labeling with an Excluded Topological Minor is FPT</title>
+<meta name="description" content="Graph canonical labeling is fixed-parameter tractable in the order of an excluded topological minor. The algorithm also returns a labeling and generators of the full automorphism group.">
 <meta name="theme-color" content="#104940">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/">
 <link rel="alternate" hreflang="en" href="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/">
 <link rel="alternate" hreflang="zh" href="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/index-zh.html">
-<meta name="citation_title" content="Graph Canonical Labeling at Bounded Maximum Degree is FPT">
+<meta name="citation_title" content="Graph Canonical Labeling with an Excluded Topological Minor is FPT">
 <meta name="citation_author" content="Ye, Xuda">
 <meta name="citation_pdf_url" content="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/Paper/main.pdf">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Graph Canonical Labeling at Bounded Maximum Degree is FPT">
-<meta property="og:description" content="A deterministic algorithm computes a canonical labeled graph, a labeling and generators of the full automorphism group. The polynomial exponent is independent of the maximum degree.">
+<meta property="og:title" content="Graph Canonical Labeling with an Excluded Topological Minor is FPT">
+<meta property="og:description" content="Graph canonical labeling is fixed-parameter tractable in the order of an excluded topological minor. The algorithm also returns a labeling and generators of the full automorphism group.">
 <meta property="og:url" content="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/">
 <meta property="og:image" content="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/assets/card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Graph Canonical Labeling at Bounded Maximum Degree is FPT">
+<meta property="og:image:alt" content="Graph Canonical Labeling with an Excluded Topological Minor is FPT">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
-  "headline": "Graph Canonical Labeling at Bounded Maximum Degree is FPT",
+  "headline": "Graph Canonical Labeling with an Excluded Topological Minor is FPT",
   "author": {
     "@type": "Person",
     "name": "Xuda Ye",
@@ -68,7 +68,7 @@ window.MathJax = {
   </div>
   <div class="intro">
     <div>
-      <h1>Graph Canonical Labeling at Bounded Maximum Degree is FPT</h1>
+      <h1>Graph Canonical Labeling with an Excluded Topological Minor is FPT</h1>
       <p class="authors" lang="en"><a href="https://xuda-ye.com/">Xuda Ye</a></p>
       <p class="affil">Department of Mathematics, Purdue University</p>
     </div>
@@ -78,7 +78,7 @@ window.MathJax = {
     </a>
   </div>
   <nav class="links" aria-label="Project resources">
-    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Paper <small>PDF · 165 pages</small></a>
+    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Paper <small>PDF · 192 pages</small></a>
     <a class="secondary" href="Pseudo-Proofs/dependencies.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>Proof reader</a>
     <a class="secondary" href="#guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4q5-2 10 1 5-3 10-1v16q-5-2-10 1-5-3-10-1zM12 5v16"/></svg>Reading guide</a>
     <a class="secondary" href="#cite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v6q0 5-6 6l3-6H4zM14 6h6v6q0 5-6 6l3-6h-3z"/></svg>Cite</a>
@@ -88,58 +88,83 @@ window.MathJax = {
 </header>
 <main>
 <section class="thm" aria-labelledby="statement">
-  <h2 class="label" id="statement">Main theorem <span><a href="Paper/main.pdf#page=11">Theorem 1 · PDF p. 11</a><a href="Paper/main.pdf#page=146">Proof · PDF p. 146</a></span></h2>
-  <p>Given one simple undirected graph $G$ on $n$ vertices, a deterministic algorithm returns a canonical labeled copy $C(G)$, a labeling $\lambda_G$ from $G$ onto that copy and at most $(n+1)^2$ generators of the <strong>full automorphism group</strong> of $G$. Two graphs receive the same labeled copy exactly when they are isomorphic. For $n\ge 2$ and $d\ge 1$, the worst-case bit complexity on graphs of maximum degree at most $d$ satisfies</p>
-  <p class="eq">\[T(n,d)\le d^{O(\log d)} n^{O(1)}.\]</p>
-  <p>The graph is the only input. The exponent of $n$ is independent of $d$, so $d\le 2^{O(\sqrt{\log n})}$ suffices for <a href="Paper/main.pdf#page=146">polynomial time</a>.</p>
+  <h2 class="label" id="statement">Main theorems <span><a href="Paper/main.pdf#page=12">Statements · PDF p. 12</a></span></h2>
+  <p>Given one simple undirected graph $G$ on $n$ vertices, each deterministic algorithm returns a canonical labeled copy $C(G)$ on $\{0,\ldots,n-1\}$, an isomorphism $\lambda_G:G\to C(G)$ and at most $(n+1)^2$ generators of the <strong>full automorphism group</strong> of $G$. For each algorithm, two graphs receive the same labeled copy exactly when they are isomorphic.</p>
+  <p>Only the graph is required. The following bounds count bit operations for $n\ge 2$.</p>
+  <div class="bounds-pair">
+    <div id="theorem-1">
+      <h3><a href="Paper/main.pdf#page=12">Theorem 1 · Maximum degree</a></h3>
+      <p>If $G$ has maximum degree at most $d$, where $d\ge 1$, the running time is</p>
+      <p class="eq">\[d^{O(\log d)}n^{O(1)}.\]</p>
+      <a class="proof-link" href="Paper/main.pdf#page=147">Proof of Theorem 1 · PDF p. 147 ↗</a>
+    </div>
+    <div id="theorem-2">
+      <h3><a href="Paper/main.pdf#page=12">Theorem 2 · Excluded topological minor</a></h3>
+      <p>If $G$ contains no subdivision of $K_h$, where $h\ge 3$, the running time is</p>
+      <p class="eq">\[h^{O(\log h)}n^{O(1)}.\]</p>
+      <a class="proof-link" href="Paper/main.pdf#page=175">Proof of Theorem 2 · PDF p. 175 ↗</a>
+    </div>
+  </div>
 </section>
+<h2 id="scope">How does the second bound extend the first?</h2>
+<p>Every branch vertex in a subdivision of $K_{d+2}$ has at least $d+1$ neighbors. Taking $h=d+2$ recovers the maximum-degree bound. Theorem 2 also covers graphs with arbitrarily large degrees. For instance, every star excludes a subdivision of $K_3$.</p>
+<p>The same bound holds for <a href="Paper/main.pdf#page=176">any excluded topological minor on $h$ vertices</a>. A subdivision of $K_h$ contains a subdivision of every such graph. The algorithm needs neither $h$ nor a decomposition. The exponent of $n$ is absolute, so the running time is polynomial whenever $\log h=O(\sqrt{\log n})$.</p>
+<nav class="stages" aria-label="Canonical labeling on graphs with no subdivision of K h">
+  <a href="https://hexagonmath.org/pdf/2612.06960v1#page=2"><strong>Excluding a subdivision of $K_h$</strong><span>$n^{O(\log h)}$</span><small>Ganz · Theorem A</small></a>
+  <a href="Paper/main.pdf#page=12"><strong>An absolute exponent of $n$</strong><span>$h^{O(\log h)}n^{O(1)}$</span><small>This paper · Theorem 2</small></a>
+</nav>
+<details class="demo">
+  <summary>Why does excluding an ordinary minor miss some graphs of maximum degree three?</summary>
+  <p>Start with an arbitrarily large clique. <a href="Paper/main.pdf#page=13">Replace each vertex by a binary tree</a> and attach each incident edge to a different leaf. The resulting graph has maximum degree three and contains no subdivision of $K_5$. Contracting the trees recovers the clique. Thus no single ordinary minor is excluded by all graphs of maximum degree three.</p>
+</details>
 <h2 id="guide">Which two vertices can be chosen together?</h2>
 <p>In the <a href="Paper/main.pdf#page=2">Preface</a>, a new vertex joins the middle of one long branch of $T$ and the end of a long branch. The possible middle vertices are $2,3$ and the possible ends are $4,5$. Can a symmetry of $T$ turn the pair in $A$ into the pair in $B$?</p>
 <details class="demo">
   <summary>See what happens when the branches are exchanged</summary>
   <p>The only nonidentity automorphism of $T$ is $(2\ 3)(4\ 5)$. It exchanges $2$ and $3$ at the same time as $4$ and $5$. In $A$ the possible pairs are $\{2,4\}$ and $\{3,5\}$. In $B$ they are $\{2,5\}$ and $\{3,4\}$. In fact $A$ contains a triangle and $B$ contains none.</p>
 </details>
-<p>The algorithm keeps all maps to the chosen copy as the coset $\mathrm{Aut}(G)\lambda_G$, composing maps from left to right. When a new layer is added, <a href="Paper/main.pdf#page=23">Lemma 3.1</a> uses these maps to choose all the attachments together.</p>
-<nav class="stages" aria-label="Running times for canonical labeling">
-  <a href="https://hexagonmath.org/pdf/2612.06960v1#page=35"><strong>Bounded maximum degree</strong><span>$n^{O(\log(d+2))}$</span><small>Ganz · Corollary 9.2</small></a>
-  <a href="Paper/main.pdf#page=11"><strong>An absolute exponent of $n$</strong><span>$d^{O(\log d)}n^{O(1)}$</span><small>This paper · Theorem 1</small></a>
-</nav>
+<p>The algorithm keeps all maps to the chosen copy as the coset $\mathrm{Aut}(G)\lambda_G$, composing maps from left to right. When a new layer is added, <a href="Paper/main.pdf#page=24">Lemma 3.1</a> uses these maps to choose all the attachments together.</p>
+<p>The same issue arises when several pieces share boundary vertices. <a href="Paper/main.pdf#page=162">Theorem 26.2</a> uses one permutation of the core to choose all attachments together. <a href="Paper/main.pdf#page=172">Lemma 28.3</a> characterizes exactly when a map on the core extends to the whole piece.</p>
 <h2 id="paper">Reading the paper</h2>
-<p>For the graph construction, read <a href="Paper/main.pdf#page=22">Chapter 3</a>. For the running time, turn to <a href="Paper/main.pdf#page=143">Chapter 22</a>. The last two chapters give a separate refinement of the parameter. Page numbers below count from the PDF cover.</p>
+<p>For Theorem 1, start with the graph construction in <a href="Paper/main.pdf#page=23">Chapter 3</a> and the running time in <a href="Paper/main.pdf#page=144">Chapter 22</a>. For Theorem 2, start with the boundary problem in <a href="Paper/main.pdf#page=157">Chapter 25</a>, then read <a href="Paper/main.pdf#page=166">Chapters 27–28</a> for decomposition and assembly. Page numbers count from the PDF cover.</p>
 <nav class="reading" aria-label="Chapters of the paper">
-  <a href="Paper/main.pdf#page=11"><span class="part">Chs. 1–3</span><span><strong>One graph and its labelings</strong>Start with the rooted graph. Record which edges reach the same new vertex, then compare all roots and use ties to recover every automorphism.</span><span class="pages">pp. 11–24</span></a>
-  <a href="Paper/main.pdf#page=25"><span class="part">Chs. 4–7</span><span><strong>Choosing under a group action</strong>A table stores the permissible maps for each record. Choosing an image of the table leads to a problem about double cosets.</span><span class="pages">pp. 25–49</span></a>
-  <a href="Paper/main.pdf#page=50"><span class="part">Chs. 8–11</span><span><strong>Two commuting algebras</strong>The same change of basis may appear in several places. Synchronize these choices and lift them through successive powers of the radical.</span><span class="pages">pp. 50–83</span></a>
-  <a href="Paper/main.pdf#page=84"><span class="part">Chs. 12–14</span><span><strong>Subspaces at fixed positions</strong>Choose a span on a set of positions. Bound the sum of the dimensions of the remaining subproblems by tracking multiplicities.</span><span class="pages">pp. 84–107</span></a>
-  <a href="Paper/main.pdf#page=108"><span class="part">Chs. 15–17</span><span><strong>Moving positions and affine points</strong>A single conjugacy class gives an array of displacements that distinguishes points when the simple linear part is faithful and there is no affine fixed point.</span><span class="pages">pp. 108–124</span></a>
-  <a href="Paper/main.pdf#page=125"><span class="part">Chs. 18–22</span><span><strong>Why the exponent is independent of the degree</strong>Two successive partitions reduce the degree of the permutation action. Chapter 22 counts recursive calls separately from the work at each call.</span><span class="pages">pp. 125–146</span></a>
-  <a href="Paper/main.pdf#page=147"><span class="part">Chs. 23–24</span><span><strong>A smaller parameter from color refinement</strong>For the $m$th power of a cycle on $4m+1$ vertices, the degree is $2m$ but the refinement threshold is always two.</span><span class="pages">pp. 147–155</span></a>
-  <a href="Paper/main.pdf#page=156"><span class="part">End matter</span><span><strong>References and indexes</strong>Look up a symbol, an algorithm or a topic and follow the link back to its definition or proof.</span><span class="pages">pp. 156–165</span></a>
+  <a href="Paper/main.pdf#page=12"><span class="part">Chs. 1–3</span><span><strong>One graph and its labelings</strong>Start with the rooted graph. Record which edges reach the same new vertex, then compare all roots and use ties to recover every automorphism.</span><span class="pages">pp. 12–25</span></a>
+  <a href="Paper/main.pdf#page=26"><span class="part">Chs. 4–7</span><span><strong>Choosing under a group action</strong>A table stores the permissible maps for each record. Choosing an image of the table leads to a problem about double cosets.</span><span class="pages">pp. 26–50</span></a>
+  <a href="Paper/main.pdf#page=51"><span class="part">Chs. 8–11</span><span><strong>Two commuting algebras</strong>The same change of basis may appear in several places. Synchronize these choices and lift them through successive powers of the radical.</span><span class="pages">pp. 51–84</span></a>
+  <a href="Paper/main.pdf#page=85"><span class="part">Chs. 12–14</span><span><strong>Subspaces at fixed positions</strong>Choose a span on a set of positions. Bound the sum of the dimensions of the remaining subproblems by tracking multiplicities.</span><span class="pages">pp. 85–108</span></a>
+  <a href="Paper/main.pdf#page=109"><span class="part">Chs. 15–17</span><span><strong>Moving positions and affine points</strong>A single conjugacy class gives an array of displacements that distinguishes points when the simple linear part is faithful and there is no affine fixed point.</span><span class="pages">pp. 109–125</span></a>
+  <a href="Paper/main.pdf#page=126"><span class="part">Chs. 18–22</span><span><strong>Why the exponent is independent of the degree</strong>Two successive partitions reduce the degree of the permutation action. Chapter 22 counts recursive calls separately from the work at each call.</span><span class="pages">pp. 126–147</span></a>
+  <a href="Paper/main.pdf#page=148"><span class="part">Chs. 23–24</span><span><strong>A smaller parameter from color refinement</strong>For the $m$th power of a cycle on $4m+1$ vertices, the degree is $2m$ but the refinement threshold is always two.</span><span class="pages">pp. 148–156</span></a>
+  <a href="Paper/main.pdf#page=157"><span class="part">Chs. 25–26</span><span><strong>Overlapping boundaries</strong>Keep all permissible labelings of each boundary. Use one permutation of the core to choose the attachments of all pieces together.</span><span class="pages">pp. 157–165</span></a>
+  <a href="Paper/main.pdf#page=166"><span class="part">Chs. 27–29</span><span><strong>Excluding a topological minor</strong>Find a decomposition threshold from the graph alone. Solve each child once, then assemble the pieces and recover the full automorphism group.</span><span class="pages">pp. 166–181</span></a>
+  <a href="Paper/main.pdf#page=182"><span class="part">End matter</span><span><strong>References and indexes</strong>Look up a symbol, an algorithm or a topic and follow the link back to its definition or proof.</span><span class="pages">pp. 182–192</span></a>
 </nav>
 <section class="proof" aria-labelledby="proof-title">
-  <a href="Pseudo-Proofs/dependencies.html?graph=1"><img src="assets/proof-graph.webp" width="936" height="622" loading="lazy" alt="Dependency graph for the main theorem"></a>
+  <a href="Pseudo-Proofs/dependencies.html?graph=1"><img src="assets/proof-graph.webp" width="936" height="622" loading="lazy" alt="Direct dependencies of Theorem 2"></a>
   <div>
     <h2 id="proof-title">Explore the proof</h2>
-    <p>The <a href="Pseudo-Proofs/dependencies.html">proof reader</a> covers 59 files in 13 chapters. Search 365 mathematical entries and 25 references, jump to the paper or trace the prerequisites of a result in the <a href="Pseudo-Proofs/dependencies.html?graph=1">dependency graph</a>.</p>
+    <p>The <a href="Pseudo-Proofs/dependencies.html">proof reader</a> covers 15 chapters and a bibliography. Search 420 mathematical entries and 31 references, jump to the paper or trace the prerequisites of a result in the <a href="Pseudo-Proofs/dependencies.html?graph=1">dependency graph</a>.</p>
     <nav aria-label="Selected results">
-      <a href="Pseudo-Proofs/dependencies.html#12_graph%2F1_main%3A%3Athm%3A%3Amain">The graph theorem ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html#12_graph%2F1_main%3A%3Athm%3A%3Amain">Theorem 1 · Degree ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html#15_topological%2F4_main%3A%3Athm%3A%3Atopological">Theorem 2 · Exclusion ↗</a>
       <a href="Pseudo-Proofs/dependencies.html#12_graph%2F1_main%3A%3Alem%3A%3Aextension">One new layer ↗</a>
-      <a href="Pseudo-Proofs/dependencies.html#11_bounds%2F5_selection%3A%3Athm%3A%3Astrings">Canonical strings ↗</a>
-      <a href="Pseudo-Proofs/dependencies.html#7_vectors%2F6_affine%3A%3Athm%3A%3Aaffine">Affine points ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html#14_attachments%2F2_records%3A%3Athm%3A%3Abounded">Shared boundaries ↗</a>
       <a href="Pseudo-Proofs/dependencies.html#11_bounds%2F5_selection%3A%3Athm%3A%3Afaithful">The recurrence ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html#15_topological%2F1_cores%3A%3Aprop%3A%3Athreshold">Choosing a threshold ↗</a>
       <a href="Pseudo-Proofs/dependencies.html#13_refinement%2F4_parameter%3A%3Athm%3A%3Arefined">Color refinement ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html#15_topological%2F3_assembly%3A%3Alem%3A%3Aextension">Assembling pieces ↗</a>
     </nav>
   </div>
 </section>
 <p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Canonical-Labeling/blob/main/Paper/main.tex">LaTeX source</a> · <a href="https://github.com/xuda-ye-math/Graph-Canonical-Labeling/blob/main/Pseudo-Proofs/README.md">Proof outline by topic</a></p>
 <section class="status" aria-labelledby="formal">
   <h2 class="label" id="formal">Lean verification</h2>
-  <p>Formal verification of the main theorem in Lean 4 is planned for future work.</p>
+  <p>Formal verification of both main theorems in Lean 4 is planned for future work.</p>
 </section>
 <div class="cite-head"><h2 id="cite">Cite</h2><a href="citation.bib" download>Download BibTeX ↓</a></div>
 <pre>@misc{YeGC2026,
   author = {Ye, Xuda},
-  title  = {Graph Canonical Labeling at Bounded Maximum Degree is {FPT}},
+  title  = {Graph Canonical Labeling with an Excluded Topological Minor is {FPT}},
   year   = {2026},
   note   = {Manuscript, 31 December 2026},
   url    = {https://xuda-ye-math.github.io/Graph-Canonical-Labeling/}

@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>以最大度为参数的图规范标号是固定参数可解的</title>
-<meta name="description" content="给定一张图，确定性算法计算规范标号图、相应的同构映射和完整自同构群的一组生成元。顶点数的指数与最大度无关。">
+<title>排除拓扑子式的图规范标号是固定参数可解的</title>
+<meta name="description" content="图规范标号关于所排除的拓扑子式的顶点数是固定参数可解的。只需输入一张图，即可确定性地计算规范标号图、相应的同构映射和完整自同构群的一组生成元。">
 <meta name="theme-color" content="#104940">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/index-zh.html">
 <link rel="alternate" hreflang="en" href="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/">
 <link rel="alternate" hreflang="zh" href="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/index-zh.html">
-<meta name="citation_title" content="Graph Canonical Labeling at Bounded Maximum Degree is FPT">
+<meta name="citation_title" content="Graph Canonical Labeling with an Excluded Topological Minor is FPT">
 <meta name="citation_author" content="Ye, Xuda">
 <meta name="citation_pdf_url" content="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/Paper/main.pdf">
 <meta property="og:type" content="article">
-<meta property="og:title" content="以最大度为参数的图规范标号是固定参数可解的">
-<meta property="og:description" content="给定一张图，确定性算法计算规范标号图、相应的同构映射和完整自同构群的一组生成元。顶点数的指数与最大度无关。">
+<meta property="og:title" content="排除拓扑子式的图规范标号是固定参数可解的">
+<meta property="og:description" content="图规范标号关于所排除的拓扑子式的顶点数是固定参数可解的。只需输入一张图，即可确定性地计算规范标号图、相应的同构映射和完整自同构群的一组生成元。">
 <meta property="og:url" content="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/index-zh.html">
 <meta property="og:image" content="https://xuda-ye-math.github.io/Graph-Canonical-Labeling/assets/card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Graph Canonical Labeling at Bounded Maximum Degree is FPT">
+<meta property="og:image:alt" content="Graph Canonical Labeling with an Excluded Topological Minor is FPT">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "ScholarlyArticle",
-  "headline": "Graph Canonical Labeling at Bounded Maximum Degree is FPT",
+  "headline": "Graph Canonical Labeling with an Excluded Topological Minor is FPT",
   "author": {
     "@type": "Person",
     "name": "Xuda Ye",
@@ -68,8 +68,8 @@ window.MathJax = {
   </div>
   <div class="intro">
     <div>
-      <h1>以最大度为参数的图规范标号是固定参数可解的</h1>
-      <p class="sub" lang="en">Graph Canonical Labeling at Bounded Maximum Degree is FPT</p>
+      <h1>排除拓扑子式的<span>图规范标号</span><span>是固定参数可解的</span></h1>
+      <p class="sub" lang="en">Graph Canonical Labeling with an Excluded Topological Minor is FPT</p>
       <p class="authors" lang="en"><a href="https://xuda-ye.com/">Xuda Ye</a></p>
       <p class="affil">普渡大学数学系</p>
     </div>
@@ -79,8 +79,8 @@ window.MathJax = {
     </a>
   </div>
   <nav class="links" aria-label="项目资源">
-    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>论文 <small>PDF · 165 页</small></a>
-    <a class="secondary" href="Pseudo-Proofs/dependencies.html?lang=zh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>证明提纲</a>
+    <a class="main" href="Paper/main.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>论文 <small>PDF · 192 页</small></a>
+    <a class="secondary" href="Pseudo-Proofs/dependencies.html?lang=zh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M11 8 6 15m7-7 5 7M8 18h8"/></svg>证明阅读器</a>
     <a class="secondary" href="#guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4q5-2 10 1 5-3 10-1v16q-5-2-10 1-5-3-10-1zM12 5v16"/></svg>阅读路线</a>
     <a class="secondary" href="#cite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v6q0 5-6 6l3-6H4zM14 6h6v6q0 5-6 6l3-6h-3z"/></svg>引用</a>
     <a class="secondary" href="https://github.com/xuda-ye-math/Graph-Canonical-Labeling"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M10 5H4v15h15v-6"/></svg>GitHub</a>
@@ -89,58 +89,83 @@ window.MathJax = {
 </header>
 <main>
 <section class="thm" aria-labelledby="statement">
-  <h2 class="label" id="statement">主定理 <span><a href="Paper/main.pdf#page=11">定理 1 · PDF 第 11 页</a><a href="Paper/main.pdf#page=146">证明 · PDF 第 146 页</a></span></h2>
-  <p>给定一张有 $n$ 个顶点的简单无向图 $G$，确定性算法输出规范标号图 $C(G)$、从 $G$ 到 $C(G)$ 的同构映射 $\lambda_G$，以及 $G$ 的<strong>完整自同构群</strong>的一组生成元，个数至多为 $(n+1)^2$。两张图得到相同的规范标号图，当且仅当它们同构。当 $n\ge 2$、$d\ge 1$ 且最大度不超过 $d$ 时，最坏情形下的比特操作次数满足</p>
-  <p class="eq">\[T(n,d)\le d^{O(\log d)} n^{O(1)}.\]</p>
-  <p>只需输入图，无需给出 $d$。顶点数 $n$ 的指数与 $d$ 无关。因此，只要 $d\le 2^{O(\sqrt{\log n})}$，算法就能在<a href="Paper/main.pdf#page=146">多项式时间</a>内完成。</p>
+  <h2 class="label" id="statement">主定理 <span><a href="Paper/main.pdf#page=12">两条定理的陈述 · PDF 第 12 页</a></span></h2>
+  <p>给定一张有 $n$ 个顶点的简单无向图 $G$，两个确定性算法各自输出顶点集为 $\{0,\ldots,n-1\}$ 的规范标号图 $C(G)$、一个同构映射 $\lambda_G:G\to C(G)$，以及 $G$ 的<strong>完整自同构群</strong>的一组生成元，个数至多为 $(n+1)^2$。对同一个算法，两张图得到相同的规范标号图，当且仅当它们同构。</p>
+  <p>两个算法都只需输入图。以下假设 $n\ge 2$，用比特操作次数衡量运行时间。</p>
+  <div class="bounds-pair">
+    <div id="theorem-1">
+      <h3><a href="Paper/main.pdf#page=12">定理 1 · 最大度</a></h3>
+      <p>设 $d\ge 1$。若 $G$ 的最大度不超过 $d$，则算法的运行时间为</p>
+      <p class="eq">\[d^{O(\log d)}n^{O(1)}.\]</p>
+      <a class="proof-link" href="Paper/main.pdf#page=147">定理 1 的证明 · PDF 第 147 页 ↗</a>
+    </div>
+    <div id="theorem-2">
+      <h3><a href="Paper/main.pdf#page=12">定理 2 · 排除拓扑子式</a></h3>
+      <p>设 $h\ge 3$。若 $G$ 不含 $K_h$ 的任何细分作为子图，则算法的运行时间为</p>
+      <p class="eq">\[h^{O(\log h)}n^{O(1)}.\]</p>
+      <a class="proof-link" href="Paper/main.pdf#page=175">定理 2 的证明 · PDF 第 175 页 ↗</a>
+    </div>
+  </div>
 </section>
+<h2 id="scope">定理 2 如何推广定理 1？</h2>
+<p>在 $K_{d+2}$ 的任意细分中，每个分支顶点至少有 $d+1$ 个邻点。因此取 $h=d+2$ 就得到定理 1 的时间界。定理 2 还适用于一些最大度无界的图类。例如，星图的最大度可以任意大，却不含 $K_3$ 的任何细分。</p>
+<p>$K_h$ 的任意细分都包含每个 $h$ 阶简单图的某个细分。因此，只要<a href="Paper/main.pdf#page=176">排除任意给定的 $h$ 阶图作为拓扑子式</a>，同样的时间界就成立。算法无需给出 $h$ 或图的分解。由于 $n$ 的指数是绝对常数，当 $\log h=O(\sqrt{\log n})$ 时，算法仍在多项式时间内完成。</p>
+<nav class="stages" aria-label="排除完全图作为拓扑子式时规范标号的时间界">
+  <a href="https://hexagonmath.org/pdf/2612.06960v1#page=2"><strong>排除 $K_h$ 的细分</strong><span>$n^{O(\log h)}$</span><small>Ganz · 定理 A</small></a>
+  <a href="Paper/main.pdf#page=12"><strong>$n$ 的指数为绝对常数</strong><span>$h^{O(\log h)}n^{O(1)}$</span><small>本文 · 定理 2</small></a>
+</nav>
+<details class="demo">
+  <summary>为什么排除固定的普通子式无法覆盖所有最大度为三的图？</summary>
+  <p>取任意大的完全图，把<a href="Paper/main.pdf#page=13">每个顶点替换为一棵二叉树</a>，让原来与该顶点关联的边分别接在不同的叶子上。所得图的最大度为三，因而不含 $K_5$ 的任何细分。收缩每棵树就能恢复原来的完全图。因此，最大度为三的图没有共同排除的普通子式。</p>
+</details>
 <h2 id="guide">哪两个顶点可以同时选取？</h2>
 <p>在<a href="Paper/main.pdf#page=2">序言</a>的图中，新顶点连接树 $T$ 的一条长分支的中点和一条长分支的端点。中点可以是 $2$ 或 $3$，端点可以是 $4$ 或 $5$。能否利用 $T$ 的对称性把 $A$ 中的邻点对变成 $B$ 中的邻点对？</p>
 <details class="demo">
   <summary>交换两条分支会发生什么？</summary>
   <p>树 $T$ 唯一的非恒等自同构是 $(2\ 3)(4\ 5)$。交换 $2$ 和 $3$ 时必须同时交换 $4$ 和 $5$。因此，$A$ 中的邻点对只能是 $\{2,4\}$ 或 $\{3,5\}$，而 $B$ 中只能是 $\{2,5\}$ 或 $\{3,4\}$。实际上，$A$ 有一个三角形，$B$ 没有。</p>
 </details>
-<p>约定映射从左到右复合。所有得到规范标号图的标号组成陪集 $\mathrm{Aut}(G)\lambda_G$。加入下一层顶点时，<a href="Paper/main.pdf#page=23">引理 3.1</a> 利用这些映射一次选定整层的连接方式。</p>
-<nav class="stages" aria-label="规范标号的时间界">
-  <a href="https://hexagonmath.org/pdf/2612.06960v1#page=35"><strong>最大度有界</strong><span>$n^{O(\log(d+2))}$</span><small>Ganz · 推论 9.2</small></a>
-  <a href="Paper/main.pdf#page=11"><strong>$n$ 的指数为绝对常数</strong><span>$d^{O(\log d)}n^{O(1)}$</span><small>本文 · 定理 1</small></a>
-</nav>
+<p>约定映射从左到右复合。所有得到规范标号图的标号组成陪集 $\mathrm{Aut}(G)\lambda_G$。加入下一层顶点时，<a href="Paper/main.pdf#page=24">引理 3.1</a> 利用这些映射一次选定整层的连接方式。</p>
+<p>把图分成若干部分后，也会遇到同样的问题。不同部分可能共用边界顶点。<a href="Paper/main.pdf#page=162">定理 26.2</a> 用核心上的同一个置换同时确定各部分的接法，<a href="Paper/main.pdf#page=172">引理 28.3</a> 则给出该置换能延拓到整个部分的充要条件。</p>
 <h2 id="paper">论文阅读路线</h2>
-<p>图算法见<a href="Paper/main.pdf#page=22">第 3 章</a>，时间界的证明见<a href="Paper/main.pdf#page=143">第 22 章</a>。最后两章给出更小的参数。下列页码从 PDF 封面起算。</p>
+<p>最大度算法从<a href="Paper/main.pdf#page=23">第 3 章</a>开始，时间界的证明在<a href="Paper/main.pdf#page=144">第 22 章</a>完成。排除拓扑子式的证明从<a href="Paper/main.pdf#page=157">第 25 章</a>开始，图的分解与重组见<a href="Paper/main.pdf#page=166">第 27–28 章</a>。下列页码从 PDF 封面起算。</p>
 <nav class="reading" aria-label="论文章节">
-  <a href="Paper/main.pdf#page=11"><span class="part">第 1–3 章</span><span><strong>从一张图到规范标号</strong>从一个根出发，记录哪些边到达同一个新顶点。比较所有根得到的标号，利用给出相同结果的根恢复完整自同构群。</span><span class="pages">第 11–24 页</span></a>
-  <a href="Paper/main.pdf#page=25"><span class="part">第 4–7 章</span><span><strong>群作用下的规范选择</strong>表格中的每条记录都带有一组允许的映射。为整张表选取规范像，可以归结为在双陪集中选取代表元。</span><span class="pages">第 25–49 页</span></a>
-  <a href="Paper/main.pdf#page=50"><span class="part">第 8–11 章</span><span><strong>两个可交换的代数</strong>同一个基变换可能在多处出现。先保证这些选择彼此相容，再沿根基的各次幂逐层提升。</span><span class="pages">第 50–83 页</span></a>
-  <a href="Paper/main.pdf#page=84"><span class="part">第 12–14 章</span><span><strong>固定位置上的子空间</strong>在一组位置上选定张成空间，再借助重数控制剩余子问题的维数之和。</span><span class="pages">第 84–107 页</span></a>
-  <a href="Paper/main.pdf#page=108"><span class="part">第 15–17 章</span><span><strong>可移动的位置与仿射点</strong>在线性部分忠实且不可约、仿射作用没有公共不动点时，只需一个共轭类给出的位移向量就能区分所有点。</span><span class="pages">第 108–124 页</span></a>
-  <a href="Paper/main.pdf#page=125"><span class="part">第 18–22 章</span><span><strong>为什么顶点数的指数与最大度无关</strong>连续两次划分降低置换作用的次数。第 22 章分开估计递归调用的次数和每次调用的局部代价。</span><span class="pages">第 125–146 页</span></a>
-  <a href="Paper/main.pdf#page=147"><span class="part">第 23–24 章</span><span><strong>用颜色细化得到更小的参数</strong>对长度为 $4m+1$ 的圈的 $m$ 次幂，最大度为 $2m$，而细化阈值恒为二。</span><span class="pages">第 147–155 页</span></a>
-  <a href="Paper/main.pdf#page=156"><span class="part">文献及索引</span><span><strong>参考文献与索引</strong>按符号、算法或主题检索，点击条目返回相应的定义和证明。</span><span class="pages">第 156–165 页</span></a>
+  <a href="Paper/main.pdf#page=12"><span class="part">第 1–3 章</span><span><strong>从一张图到规范标号</strong>从一个根出发，记录哪些边到达同一个新顶点。比较所有根得到的标号，利用给出相同结果的根恢复完整自同构群。</span><span class="pages">第 12–25 页</span></a>
+  <a href="Paper/main.pdf#page=26"><span class="part">第 4–7 章</span><span><strong>群作用下的规范选择</strong>表格中的每条记录都带有一组允许的映射。为整张表选取规范像，可以归结为在双陪集中选取代表元。</span><span class="pages">第 26–50 页</span></a>
+  <a href="Paper/main.pdf#page=51"><span class="part">第 8–11 章</span><span><strong>两个可交换的代数</strong>同一个基变换可能在多处出现。先保证这些选择彼此相容，再沿根基的各次幂逐层提升。</span><span class="pages">第 51–84 页</span></a>
+  <a href="Paper/main.pdf#page=85"><span class="part">第 12–14 章</span><span><strong>固定位置上的子空间</strong>在一组位置上选定张成空间，再借助重数控制剩余子问题的维数之和。</span><span class="pages">第 85–108 页</span></a>
+  <a href="Paper/main.pdf#page=109"><span class="part">第 15–17 章</span><span><strong>可移动的位置与仿射点</strong>在线性部分忠实且不可约、仿射作用没有公共不动点时，只需一个共轭类给出的位移向量就能区分所有点。</span><span class="pages">第 109–125 页</span></a>
+  <a href="Paper/main.pdf#page=126"><span class="part">第 18–22 章</span><span><strong>为什么顶点数的指数与最大度无关</strong>连续两次划分降低置换作用的次数。第 22 章分开估计递归调用的次数和每次调用的局部代价。</span><span class="pages">第 126–147 页</span></a>
+  <a href="Paper/main.pdf#page=148"><span class="part">第 23–24 章</span><span><strong>用颜色细化得到更小的参数</strong>对长度为 $4m+1$ 的圈的 $m$ 次幂，最大度为 $2m$，而细化阈值恒为二。</span><span class="pages">第 148–156 页</span></a>
+  <a href="Paper/main.pdf#page=157"><span class="part">第 25–26 章</span><span><strong>边界有重叠时如何确定接法</strong>记录每个部分允许的全部边界标号，再用核心上的同一个置换为所有部分同时选择接法。</span><span class="pages">第 157–165 页</span></a>
+  <a href="Paper/main.pdf#page=166"><span class="part">第 27–29 章</span><span><strong>排除拓扑子式</strong>从输入图确定分解阈值。每个子图只处理一次，随后沿边界拼合各部分，恢复整张图的规范标号和完整自同构群。</span><span class="pages">第 166–181 页</span></a>
+  <a href="Paper/main.pdf#page=182"><span class="part">文献及索引</span><span><strong>参考文献与索引</strong>按符号、算法或主题检索，点击条目返回相应的定义和证明。</span><span class="pages">第 182–192 页</span></a>
 </nav>
 <section class="proof" aria-labelledby="proof-title">
-  <a href="Pseudo-Proofs/dependencies.html?lang=zh&amp;graph=1"><img src="assets/proof-graph-zh.webp" width="936" height="622" loading="lazy" alt="主定理的依赖图"></a>
+  <a href="Pseudo-Proofs/dependencies.html?lang=zh&amp;graph=1"><img src="assets/proof-graph-zh.webp" width="936" height="622" loading="lazy" alt="定理 2 的直接依赖图"></a>
   <div>
     <h2 id="proof-title">查看证明提纲</h2>
-    <p><a href="Pseudo-Proofs/dependencies.html?lang=zh">证明阅读器</a>收录 13 章共 59 个编号文件，含 365 个数学条目和 25 个文献条目。可按标题、标签或页码检索，跳转到论文原文，或在<a href="Pseudo-Proofs/dependencies.html?lang=zh&amp;graph=1">依赖图</a>中追溯所用结果。</p>
+    <p><a href="Pseudo-Proofs/dependencies.html?lang=zh">证明阅读器</a>收录 15 章共 420 个数学条目和 31 个文献条目。可按标题、标签或页码检索，跳转到论文原文，或在<a href="Pseudo-Proofs/dependencies.html?lang=zh&amp;graph=1">依赖图</a>中追溯所用结果。</p>
     <nav aria-label="部分结果">
-      <a href="Pseudo-Proofs/dependencies.html?lang=zh#12_graph%2F1_main%3A%3Athm%3A%3Amain">主定理 ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html?lang=zh#12_graph%2F1_main%3A%3Athm%3A%3Amain">定理 1 · 最大度 ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html?lang=zh#15_topological%2F4_main%3A%3Athm%3A%3Atopological">定理 2 · 排除拓扑子式 ↗</a>
       <a href="Pseudo-Proofs/dependencies.html?lang=zh#12_graph%2F1_main%3A%3Alem%3A%3Aextension">逐层延拓 ↗</a>
-      <a href="Pseudo-Proofs/dependencies.html?lang=zh#11_bounds%2F5_selection%3A%3Athm%3A%3Astrings">字符串规范化 ↗</a>
-      <a href="Pseudo-Proofs/dependencies.html?lang=zh#7_vectors%2F6_affine%3A%3Athm%3A%3Aaffine">仿射点 ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html?lang=zh#14_attachments%2F2_records%3A%3Athm%3A%3Abounded">重叠的边界 ↗</a>
       <a href="Pseudo-Proofs/dependencies.html?lang=zh#11_bounds%2F5_selection%3A%3Athm%3A%3Afaithful">递推式 ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html?lang=zh#15_topological%2F1_cores%3A%3Aprop%3A%3Athreshold">分解阈值 ↗</a>
       <a href="Pseudo-Proofs/dependencies.html?lang=zh#13_refinement%2F4_parameter%3A%3Athm%3A%3Arefined">颜色细化 ↗</a>
+      <a href="Pseudo-Proofs/dependencies.html?lang=zh#15_topological%2F3_assembly%3A%3Alem%3A%3Aextension">拼合各部分 ↗</a>
     </nav>
   </div>
 </section>
 <p class="fine"><a href="https://github.com/xuda-ye-math/Graph-Canonical-Labeling/blob/main/Paper/main.tex">LaTeX 源文件</a> · <a href="https://github.com/xuda-ye-math/Graph-Canonical-Labeling/blob/main/Pseudo-Proofs/README.md">按主题查看证明提纲</a></p>
 <section class="status" aria-labelledby="formal">
   <h2 class="label" id="formal">Lean 形式化验证</h2>
-  <p>计划在后续工作中使用 Lean 4 对主定理进行形式化验证。</p>
+  <p>计划在后续工作中使用 Lean 4 对两条主定理进行形式化验证。</p>
 </section>
 <div class="cite-head"><h2 id="cite">引用</h2><a href="citation.bib" download>下载 BibTeX ↓</a></div>
 <pre>@misc{YeGC2026,
   author = {Ye, Xuda},
-  title  = {Graph Canonical Labeling at Bounded Maximum Degree is {FPT}},
+  title  = {Graph Canonical Labeling with an Excluded Topological Minor is {FPT}},
   year   = {2026},
   note   = {Manuscript, 31 December 2026},
   url    = {https://xuda-ye-math.github.io/Graph-Canonical-Labeling/}

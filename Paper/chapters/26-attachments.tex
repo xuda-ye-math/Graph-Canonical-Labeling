@@ -1,0 +1,135 @@
+\chapter{A common numbering for overlapping boundaries}\label{ch:attachments}
+
+In Figure~\ref{fig:boundaries} the three vertices $a,b,c$ form a distinguished set. Removing them leaves two paths. Each path has one vertex next to each of $a,b,c$. We may exchange its ends, but we must remember which vertex is next to its middle. On the left the two paths distinguish the same vertex. On the right they distinguish different vertices. No permutation of $a,b,c$ identifies the two sides, even if we exchange the paths.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/boundaries}
+\caption{Two paths on the same boundary. The highlighted edges show where their middles attach.}
+\label{fig:boundaries}
+\end{figure}
+
+The paths have the same type and the same set of attachment vertices in all four occurrences. To specify an occurrence we give a map from the three positions along a path into $\{a,b,c\}$, allowing reversal. We use the formulation of \citet[Theorem~B]{Ganz}, allowing arbitrary subgroups on the positions. We first bound the cost in terms of the number of positions in a record. We use the coordinates on occupied cosets of \citet[Section~6]{YCZ}, with a common choice of coordinates after each projection.
+
+\section{Injections up to a position group}
+
+Fix a permutation quotient $H\in\Gd$ acting on an ordered set $I$, where $d\Ge5$. A type $\tau$ has a fixed name, an ordered set $[s_\tau]$ of positions and a group $\Theta_\tau\Le S_{s_\tau}$ given by generators. The group $H$ acts on the values of the injections and leaves the type names fixed.
+
+% PP 14_attachments/2_records::def::records
+\begin{definition}\label{def:injections}
+A \emph{record} of type $\tau$ is a pair $(\tau,\Theta_\tau x)$ where $x:[s_\tau]\hookrightarrow I$ is an injection. We are given an unordered multiset of records. The action is
+\begin{equation*}
+                 (\tau,\Theta_\tau x)^g=(\tau,\Theta_\tau xg)
+                 \qquad(g\in H).
+\end{equation*}
+One representative injection suffices for each listed record. Multiplicities may be given in binary. We discard zero multiplicities.
+\end{definition}
+
+The set $\Theta_\tau x$ consists of all injections obtained by permuting the positions before applying $x$. We call such a set a coset of injections. Its members have the same image. Different cosets may have equal or overlapping images. The cover, the action on $I$ and all type data are fixed. A full answer gives a canonical multiset, a witness and the full preimage of the target stabilizer on the original cover. We encode a coset by its least injection in lexicographic order. Sort the output by type name and then by this injection, combining repetitions and writing the positive total multiplicity in binary.
+
+% PP 14_attachments/2_records::thm::bounded
+\begin{theorem}\label{thm:shortinjections}
+If every type has at most $d$ positions, we can compute a full answer for the multiset in Definition~\ref{def:injections} in $(Q_d N)^{O(1)}$ deterministic bit operations. Overlaps and multiplicities are unrestricted.
+\end{theorem}
+
+The proof will also apply when each type has an ordered partition into small invariant blocks and we can construct the separating marks. We first describe how a mark, itself a set of tuples, can be used with the subset algorithm of Chapter~\ref{ch:moments}.
+
+\section{Tuple sets with moving markers}
+
+A set of tuples may belong to one among several possible image sets. We distinguish these by markers which the acting group may permute.
+
+% PP 14_attachments/2_records::lem::tuples
+\begin{lemma}\label{lem:tuplemarks}
+Let $K\in\Gd$ be a permutation quotient acting on disjoint ordered sets of markers and letters. Given a multiset of pairs $(c,A)$, where $c$ is a marker and $A$ a finite set of tuples of letters, we can compute a full answer in $(Q_d N)^{O(1)}$ deterministic bit operations. Tuple positions stay fixed. The pairs may have fixed colors and binary multiplicities.
+\end{lemma}
+
+\begin{proof}
+For any multiset of colored subsets we can consolidate equal subset and color pairs by adding their multiplicities and attaching the positive sum to the color. This is an invertible equivariant encoding. The bit lengths increase by at most one plus the logarithm of the number of summands. Thus Theorem~\ref{thm:families} applies without expanding binary multiplicities.
+
+Take the union of all tuple sets, discarding repetitions. For maximum length $l$, zero for an empty union, use the product of $\{1,\ldots,l\}$ and the alphabet. Represent a tuple of length $k$ by the subset
+\begin{equation*}
+                    \{(j,w_j):1\Le j\Le k\}.
+\end{equation*}
+This distinguishes all tuples, including the empty tuple and tuples with repeated letters. Apply Theorem~\ref{thm:families} to choose the union, move all the pairs by its witness and keep the full inverse image of the target stabilizer on the original cover.
+
+The sorted list of tuples now present gives a fixed domain. The retained group acts on it by lookup. Form its disjoint union with the markers. Encode a pair by a subset containing its marker and the entries of the list belonging to its tuple set. Use Theorem~\ref{thm:families} again. Lift the target stabilizer inside the retained group. A permutation fixing all tuples may still move markers, so it must act in the second calculation.
+
+The union was a projection of the input and the second encoding is injective on the chosen fiber. Lemma~\ref{lem:fiber} gives the full answer. Both domains have polynomial size in the input length, even when the set of all tuples of length $l$ is much larger.
+\end{proof}
+
+\section{Coordinates in an occupied coset}
+
+Fix one type and suppress its name. Write $s=s_\tau$ and $\Theta=\Theta_\tau$. We begin by allowing more permutations of the positions than $\Theta$. In the example of Figure~\ref{fig:boundaries} we can start by allowing all six permutations. The first choice then records only the multiset of image sets.
+
+% PP 14_attachments/2_records::def::parents
+\begin{definition}\label{def:occupied}
+For $\Theta\Le R\Le S_s$ call $C=Rx$ the \emph{parent} of $\Theta x$ at $R$. Give it the sum of the multiplicities of the records with this parent. Call it \emph{occupied} if the sum is positive. Once the parent multiset has been chosen, write $K$ for its full stabilizer within the group allowed before the choice.
+\end{definition}
+
+Order the occupied parents by their least injections $\rho_C$. For $g\in K$ both $\rho_C g$ and $\rho_{C^g}$ lie in $C^g$, so
+\begin{equation}\label{eq:parentaction}
+                   k_C(g)=\rho_C g\rho_{C^g}^{-1}\in R .
+\end{equation}
+Here and below an inverse injection is used only on its image. The permutation $k_C(g)$ is the change of position coordinates within a moving parent.
+
+% PP 14_attachments/2_records::lem::coordinates
+\begin{lemma}\label{lem:parentcoordinates}
+Let $(\Omega,Z)$ be a separating mark for $\Theta<R$ and put $J=\Stab_R(Z)$. There is an explicit action of $K$ on the occupied parents and on a copy of $\Omega$ for each such parent, in which the following map on the $Jx$ over occupied parents
+\begin{equation}\label{eq:parentmark}
+                 Jx\longmapsto (C,Z^{x\rho_C^{-1}}),\qquad C=Rx ,
+\end{equation}
+is well defined, injective and equivariant. The tuples on the right use the copy belonging to $C$. The actions and the images of the listed records take polynomial time in the input and the explicit mark.
+\end{lemma}
+
+\begin{proof}
+Two injections $x,y$ lie in the same parent exactly when their image sets agree and $xy^{-1}\in R$. To compute $\rho_C$ start with any representative $x$. At the first position $i$ minimize $x(j)$ over $j$ in its $R$-orbit. Multiply $x$ on the left by a permutation in $R$ taking $i$ to the chosen $j$. Continue with the stabilizer of that position. By injectivity the remaining choices are exactly the pointwise stabilizer of the treated positions. Lemma~\ref{lem:presentation} gives polynomial cost. The same calculation works for the final group $\Theta$.
+
+Cancellation on the common image in \eqref{eq:parentaction} gives
+\begin{equation*}
+                       k_C(gh)=k_C(g)k_{C^g}(h).
+\end{equation*}
+Take $C$ as a marker and send it to $C^g$. Send $(C,w)$ to $(C^g,w^{k_C(g)})$. This is a right action. Evaluate the permutations of $\Omega$ by constructive membership in $R$. The data of the action depend only on the chosen parent multiset and the fixed data.
+
+We have $x\rho_C^{-1}\in R$. Multiplication on the left by $J$ leaves the tuple set in \eqref{eq:parentmark} unchanged. Conversely for $x,y$ over $C$ the two tuple sets agree exactly when
+\begin{equation*}
+                  (x\rho_C^{-1})(y\rho_C^{-1})^{-1}=xy^{-1}\in J .
+\end{equation*}
+Different parents have different markers. Finally
+\begin{equation*}
+                   (x\rho_C^{-1})k_C(g)=xg\rho_{C^g}^{-1}
+\end{equation*}
+proves equivariance. We may start with any representative of the original record because $\Theta\Le J$.
+\end{proof}
+
+For the two paths take $R=S_3$ and let $\Theta$ fix the middle position and exchange the ends. We can mark the middle position in the natural action. Then $J=\Theta$. If both paths have the same parent, \eqref{eq:parentmark} records two letters in a single copy of the three positions. Equality of the letters is preserved by every change of coordinates. This distinguishes the two sides of Figure~\ref{fig:boundaries}.
+
+\section{Successive choices of parents}
+
+For the general procedure a type can have many positions. What matters at the first step is the size of a block which can be permuted freely.
+
+% PP 14_attachments/2_records::lem::descent
+\begin{lemma}\label{lem:parentdescent}
+Let $q\Ge d$. For each type fix an ordered partition of its positions into $\Theta$-invariant blocks of size at most $q$. Write $R_0$ for the product of the full symmetric groups of the blocks. Suppose that for each $\Theta<R\Le R_0$ a separating mark can be constructed from the fixed position data and $R$ in $(Q_qN)^{O(1)}$ deterministic bit operations. Then the multiset of records has a full answer within the same time bound.
+\end{lemma}
+
+\begin{proof}
+Process types in order of their fixed names, working at every step inside the full target stabilizer of all preceding choices. Apply each witness to the entire multiset of original records. Lemma~\ref{lem:fiber} allows us to retain all choices already made. Empty injections are fixed.
+
+For a nonempty type start with $R=R_0$. Encode $Rx$ by the subset
+\begin{equation*}
+                    \{(B,x(i)): B\text{ a block},\ i\in B\}.
+\end{equation*}
+Equality of these subsets is exactly equality of the parents since the positions within each block can be permuted freely. With the block names fixed, choose this multiset of subsets by Theorem~\ref{thm:families}, consolidating counts as in Lemma~\ref{lem:tuplemarks}. Keep its full target stabilizer $K\Le H$, represented by the full preimage on the original cover. The group in $\Gd$ is $K$ and its preimage can have other composition factors.
+
+If $\Theta<R$, construct the prescribed mark and compute $J=\Stab_R(Z)$. For the latter calculation encode the tuples by position-tagged subsets as in Lemma~\ref{lem:tuplemarks}. Apply Theorem~\ref{thm:families} under $R$. If $Z^a=Z_*$ is the chosen image, take $J=a\Stab_R(Z_*)a^{-1}$. This is permitted since $R\in\widehat\Gamma_q$ by Lemma~\ref{lem:closure}. We have $\Theta\Le J<R$.
+
+Now form \eqref{eq:parentmark} for the listed records and choose the resulting multiset under $K$ by Lemma~\ref{lem:tuplemarks}. Move the records and compute their $J$-parents directly from them. By Lemma~\ref{lem:parentcoordinates} these parents are determined by the chosen multiset and have exactly its stabilizer in $K$. They determine the preceding $R$-parents, so we retain every allowed map stabilizing the new ones. Replace $R$ by $J$ and repeat with the new stabilizer.
+
+Each strict step at least halves the order. After at most $\log(s!)$ steps we have $R=\Theta$, when the parents are the required records. The composed witness and the last group give a full answer by Lemma~\ref{lem:fiber}.
+
+At any stage the number of occupied parents is at most the original list length. Keep the position groups on the original $s$ positions and the acting group on the original cover, normalizing their presentations by Lemma~\ref{lem:presentation}. For each new mark start again from these data. Compute the new action from the original action restricted to the current group. In particular the next mark construction receives no tuple list or alphabet from an earlier step. The auxiliary domains within a step have size polynomial in $N$ and the size of that mark. There are a bounded number of nested calls per step. By Lemma~\ref{lem:account} the polynomial numbers of types and steps preserve the stated bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:shortinjections}]
+Take one block for each nonempty position set and start with $S_s$. At a strict step apply Theorem~\ref{thm:separate} with $D=1$. Since $s\Le d$ we can use Lemma~\ref{lem:parentdescent} with $q=d$.
+\end{proof}

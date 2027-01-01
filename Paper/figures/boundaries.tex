@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+  boundary/.style={gi point,minimum size=16pt,text=Ink,font=\small},
+  pathvertex/.style={gi point,minimum size=6pt,fill=Ink},
+  middle/.style={pathvertex,minimum size=8pt,draw=Accent,fill=Accent},
+  incident/.style={gi edge,draw=Accent,line width=1.2pt}]
+\foreach \j in {0,1}{
+  \begin{scope}[xshift=\j*6.7cm]
+    \foreach \i/\name in {0/a,1/b,2/c}{
+      \node[boundary] (v\i) at (1.85*\i,0) {$\name$};
+      \coordinate (t\i) at (1.85*\i,.98);
+      \coordinate (s\i) at (1.85*\i,-.98);
+      \draw[gi edge] (t\i)--(v\i)--(s\i);
+    }
+    \draw[gi edge] (t0)--(t1)--(t2) (s0)--(s1);
+    \draw[incident] (t1)--(v1);
+    \ifnum\j=0
+      \draw[gi edge] (s1)--(s2);
+      \draw[incident] (v1)--(s1);
+    \else
+      \draw[gi edge] (s0) .. controls +(.72,-.8) and +(-.72,-.8) .. (s2);
+      \draw[incident] (v0)--(s0);
+    \fi
+    \foreach \i in {0,1,2}{
+       \node[pathvertex] at (s\i) {};
+       \node[pathvertex] at (t\i) {};
+    }
+    \node[middle] at (t1) {};
+    \ifnum\j=0
+      \node[middle] at (s1) {};
+    \else
+      \node[middle] at (s0) {};
+    \fi
+  \end{scope}
+}
+\end{tikzpicture}

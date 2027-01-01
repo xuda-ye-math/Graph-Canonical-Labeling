@@ -27,7 +27,7 @@ Lemma [3.9](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page
 
 YCL, Chapter 4, *Finite simple groups and effective quotients*.
 
-For the primitive order estimates use Lemma [4.12](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=53). Quotient operations are in Proposition [4.17](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=57). Distinguish the effective letter models from the smaller faithful automorphism domains. The mass bound in Proposition [4.27](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=62) controls chains on a fixed letter set.
+For the simple families use Proposition [4.6](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=49). The letters in Definition [4.8](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=51) are the natural letters for large alternating groups and the group elements otherwise. For the primitive order alternative and estimates use Lemmas [4.10](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=52) and [4.12](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=53). Quotient operations are in Proposition [4.17](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=57). Distinguish the effective letter models from the smaller faithful automorphism domains. The mass bound in Proposition [4.27](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=62) controls chains on a fixed letter set.
 
 Lemma [4.2](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=46), Proposition [4.4](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=47), Lemma [4.5](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=48), Lemma [4.7](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=50), Lemma [4.11](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=53), Lemma [4.12](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=53).
 
@@ -43,7 +43,7 @@ YCL, Chapter 5, *Finite fields, algebras and modules*.
 
 The first results construct fields and algebra coordinates. Proposition [5.16](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=76) collects the deterministic costs for decompositions and module isomorphism, with characteristic charged at value.
 
-The small conjugacy class estimate uses Definition [5.5](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=67), Lemma [5.6](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=67) and Proposition [5.7](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=68) for the paired spaces and the simple group models.
+The small conjugacy class estimate uses Definition [5.5](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=67), Lemma [5.6](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=67) and Proposition [5.7](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=68) for the paired spaces and the simple group models. The proof of the last proposition, specifically [equation (5.8)](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=68), bounds the order in bounded Lie rank by a power of the least nontrivial complex degree.
 
 Lemma [5.2](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=65), Lemma [5.3](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=66), Lemma [5.10](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=71), Lemma [5.11](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=72), Proposition [5.13](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=74), Corollary [5.14](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=75).
 
@@ -71,7 +71,7 @@ Definition [6.34](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pd
 
 YCL, Chapter 7, *Vector transport from permutation actions*.
 
-The first group describes translation kernels, central decompositions and the tensor structure. The subsequent results control the permutation source, the projective coordinate actions and the nonprincipal affine case.
+For a path of summands use the split in Lemma [7.6](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=115), followed by the tensor construction through Proposition [7.9](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=116). Proposition [7.11](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=118) constructs a dual line over the given field for an absolutely simple projective alternating module. Proposition [7.18](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=123) controls the sum of minimum-index logarithms for a permutation source.
 
 Lemma [7.4](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=114), Definition [7.5](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=115), Lemma [7.6](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=115), Lemma [7.7](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=115), Lemma [7.8](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=116), Proposition [7.9](https://xuda-ye-math.github.io/Graph-Isomorphism/Paper/main.pdf#page=116).
 
@@ -281,10 +281,48 @@ David Ganz, [Deterministic Graph Canonization in $n^{O(\log h)}$ Time for Graphs
 
 Xuda Ye, Deming Chu and Zhihan Zhang, [Graph Isomorphism with an Excluded Topological Minor](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf), 25 December 2026. Lemma [7.4](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=32) gives the construction following one summand. Lemmas [B.2](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=47) and [B.3](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=48) give the nonmodular weight bounds. [Lemma B.4](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=49) constructs separating projections and controls transport of lines in the target spaces.
 
-[Definition B.7](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=51), Lemmas [B.8](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=52) and [B.10](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=52) and [Appendix B.4](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=53) give the incidence moments, separation, common prime and compressed tensor construction. Remark [B.9](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=52) explains the need for the rank test. The applications here are confined to the refinement result.
+[Definition B.7](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=51), Lemmas [B.8](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=52) and [B.10](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=52) and [Appendix B.4](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=53) give the incidence moments, separation, common prime and compressed tensor construction. Remark [B.9](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=52) explains the need for the rank test. These arguments motivate the proofs of the weight and moment bounds here. The degree comparison is derived in the proof of the nonmodular weight bound from the simple group estimates in YCL.
 
 ---
 
 <a id="references::ref::Neuen"></a>`ref::Neuen`
 
 Daniel Neuen, [Hypergraph Isomorphism for Groups with Restricted Composition Factors](https://doi.org/10.4230/LIPIcs.ICALP.2020.88), ICALP 2020. Definition [17](https://drops.dagstuhl.de/storage/00lipics/lipics-vol168-icalp2020/LIPIcs.ICALP.2020.88/LIPIcs.ICALP.2020.88.pdf#page=14) gives the refinement and small-class splitting procedure. We use the root mark in the initial coloring, constant arc color and empty auxiliary set.
+
+## Boundary records and excluded subdivisions
+
+---
+
+<a id="references::ref::YCZ_marks"></a>`ref::YCZ_marks`
+
+Ye, Chu and Zhang, [Graph Isomorphism with an Excluded Topological Minor](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf), Sections 6–8. Definition [6.3](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=27), Lemma [6.4](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=28) and Proposition [6.5](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=28) introduce marks and coordinates on occupied cosets. Lemma [6.6](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=29) selects a chief factor. See [Section 7](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=30), especially Lemma [7.2](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=31), Propositions 7.8–7.9 and Corollary [7.10](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=37), and [Section 8](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=38), especially Lemmas 8.1–8.3 and Corollary [8.4](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=40). We give the constructions here from the group and module results of YCL. For a single input we also choose the parent coordinates and all finer records consistently.
+
+---
+
+<a id="references::ref::YCZ_cores"></a>`ref::YCZ_cores`
+
+Ye, Chu and Zhang, [Graph Isomorphism with an Excluded Topological Minor](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf). Proposition [4.6](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=18) collects the two structural results. Definition [4.7](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=19) and Lemma [4.8](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=19) give one expansion for each piece. For the two-input boundary condition and recovery of automorphisms see [Section 5](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=20), especially Lemmas 5.1 and 5.3 and Proposition [5.7](https://xuda-ye-math.github.io/Graph-Isomorphism-Exclude/Paper/main.pdf#page=23).
+
+---
+
+<a id="references::ref::Ganz_topological"></a>`ref::Ganz_topological`
+
+David Ganz, [Deterministic Graph Canonization in $n^{O(\log h)}$ Time for Graphs Excluding a Topological $K_h$](https://hexagonmath.org/pdf/2612.06960v1#page=2), December 2026. Theorems A and B treat graph canonization and typed injections with arbitrary position groups. [Section 8](https://hexagonmath.org/pdf/2612.06960v1#page=26), in particular Lemmas 8.1, 8.5 and 8.6, gives the single-input method of numbering a closure and extending across a boundary. Corollary [9.1](https://hexagonmath.org/pdf/2612.06960v1#page=34) uses the Gaifman graph for relational structures.
+
+---
+
+<a id="references::ref::GNW"></a>`ref::GNW`
+
+Martin Grohe, Daniel Neuen and Daniel Wiebking, [Isomorphism Testing for Graphs Excluding Small Minors](https://arxiv.org/abs/2004.07671v2), SIAM Journal on Computing 52 (2023), 238–272. Theorem [4.1 in the full version](https://arxiv.org/pdf/2004.07671v2#page=11) bounds the neighborhood of every component outside the closure of an arbitrary seed set for graphs excluding a topological clique. We apply Lemma [4.3](https://arxiv.org/pdf/2004.07671v2#page=14) directly to the partition stable under both refinement and splitting.
+
+---
+
+<a id="references::ref::Neuen_topological"></a>`ref::Neuen_topological`
+
+Daniel Neuen, [Isomorphism Testing for Graphs Excluding Small Topological Subgraphs](https://doi.org/10.1145/3651986), ACM Transactions on Algorithms 20 (2024), article 25. See [Sections 2 and 3](https://arxiv.org/pdf/2011.14730v3#page=6) for arc colors and closure, Theorem [3.3](https://arxiv.org/pdf/2011.14730v3#page=8) for the small boundary, and equation (1), Theorem [4.1](https://arxiv.org/pdf/2011.14730v3#page=9) and Corollary [4.2](https://arxiv.org/pdf/2011.14730v3#page=9) for the initial diagonal class of a connected graph. For the common stability convention see the proof of Theorem [4.6](https://arxiv.org/pdf/2011.14730v3#page=12) and the proof of Lemma [4.12](https://arxiv.org/pdf/2011.14730v3#page=14). In the [layer argument](https://arxiv.org/pdf/2011.14730v3#page=20), take $r=\lfloor(p-1)/2\rfloor$ so that the layers from opposite ends are disjoint, with a middle edge for odd distance and a middle vertex for even distance.
+
+---
+
+<a id="references::ref::Wiebking"></a>`ref::Wiebking`
+
+Daniel Wiebking, [A Decomposition-Compatible Canonization Framework for the Graph Isomorphism Problem](https://doi.org/10.18154/RWTH-2021-06242), doctoral dissertation, RWTH Aachen University, 2021. Definition [5.10](https://publications.rwth-aachen.de/record/821407/files/821407.pdf#page=80) and Theorem [5.11(2)](https://publications.rwth-aachen.de/record/821407/files/821407.pdf#page=80) treat a set of full labeling cosets with one common group on the labels. The parameter is the largest orbit length of that group.

@@ -4,9 +4,9 @@ An isomorphism algorithm can compare two graphs when both are present. Suppose i
 
 Even a cycle illustrates a distinction between the matrix and the map used to obtain it. We may start at any vertex and proceed in either direction. Numbering in the order of this walk gives the same edge set in all cases, although every vertex can receive every label. In general we may return any bijection that gives the chosen adjacency matrix.
 
-\section{The graph theorem}
+\section{Two bounds for canonical labeling}
 
-Write $[n]=\{0,\ldots,n-1\}$. All graphs in the main theorem are finite, simple and undirected. A presentation gives the neighbors of each vertex of $[n]$ in any order. The maximum degree $\Delta(G)$ is zero for the empty graph. If $\lambda$ is a bijection of vertex sets, write $G^\lambda$ for the graph obtained by applying $\lambda$ to both endpoints of each edge. We compose maps from left to right.
+Write $[n]=\{0,\ldots,n-1\}$. All graphs are finite, simple and undirected. A presentation gives the neighbors of each vertex of $[n]$ in any order. The maximum degree $\Delta(G)$ is zero for the empty graph. If $\lambda$ is a bijection of vertex sets, write $G^\lambda$ for the graph obtained by applying $\lambda$ to both endpoints of each edge. We compose maps from left to right.
 
 % PP 1_model/1_target::def::labeling and 12_graph/1_main::thm::main
 \begin{maintheorem}\label{thm:main}
@@ -22,7 +22,20 @@ On graphs of maximum degree at most $d$, for $n\Ge 2$ and $d\Ge 1$, the running 
 The algorithm does not require $d$ as input.
 \end{maintheorem}
 
-Here and throughout the paper the logarithm has base two. The exponents are absolute. The theorem allows disconnected graphs and any change in the order of the entries of an adjacency list. An edgeless graph already has the unique labeled edge set of its isomorphism class. We use the identity map and the adjacent transpositions, with an empty list at orders zero and one. At degree one the constant in the running time can be absorbed in a power of $n$.
+A bound on the degree precludes certain configurations even if their edges are replaced by long paths. A \emph{subdivision} of a graph $F$ has distinct branch vertices, one for each vertex of $F$, and a path for each edge between the corresponding branch vertices. The interiors of the paths are pairwise disjoint and avoid all branch vertices. We say that $G$ contains $F$ as a \emph{topological minor} if it has such a subdivision as a subgraph.
+
+% PP 15_topological/4_main::thm::topological
+\begin{maintheorem}\label{thm:topological}
+There is a deterministic algorithm which, given one graph $G$ on $n$ vertices, returns a canonical labeled copy $C(G)$ on $[n]$, an isomorphism $\lambda_G:G\to C(G)$ and at most $(n+1)^2$ generators of $\Aut(G)$. For every $h\Ge3$, on graphs containing no subdivision of $K_h$ the number of bit operations is
+\begin{equation*}
+                         h^{O(\log h)}n^{O(1)}\qquad(n\Ge2).
+\end{equation*}
+The input includes neither $h$ nor a decomposition of the graph.
+\end{maintheorem}
+
+Every branch vertex of a subdivision of $K_{d+2}$ has at least $d+1$ neighbors. Taking $h=d+2$ in Theorem~\ref{thm:topological} therefore gives the bound of Theorem~\ref{thm:main}. The converse restriction on the degree fails even for stars, which exclude a subdivision of $K_3$. More generally, if any graph on $h$ vertices is excluded as a topological minor, so is $K_h$. We can delete unwanted paths from a subdivision of $K_h$.
+
+All logarithms have base two and the exponents are absolute. Both algorithms allow disconnected graphs and arbitrary adjacency list orders. Each chooses one graph per isomorphism class, though the two choices may differ. An edgeless graph has a unique labeled edge set. The identity and the adjacent transpositions suffice, with an empty list at orders zero and one. At degree one a power of $n$ absorbs the constant.
 
 The labeled graph is canonical. The entire set of maps onto it is canonical in the following sense. Write $\Iso(G,H)$ for all isomorphisms from $G$ to $H$. Then
 \begin{equation*}
@@ -35,9 +48,15 @@ Indeed, $\mu\lambda_G^{-1}$ is an automorphism for every map $\mu$ in the set on
 \end{equation*}
 In particular, neither the witness nor the list of generators has to be independent of the presentation.
 
-Luks~\citep{Luks82} proved polynomial-time isomorphism testing at each fixed degree. Babai and Luks~\citep{BL83} obtained polynomial-time canonical labeling at each fixed degree. The exponent of $n$ matters when the degree grows. For $n\Ge 2$ and $d\Ge 1$, Ganz~\citep[Corollary~9.2]{Ganz} gives a deterministic canonical labeling algorithm of cost $n^{O(\log(d+2))}$. This follows from his Theorem~A with $h=d+2$, since a branch vertex of a subdivision of $K_{d+2}$ would need $d+1$ incident edges. Taking $d=n$ recovers the known $n^{O(\log n)}$ bound for general graphs. The improvement in Theorem~\ref{thm:main} is that the exponent of $n$ is independent of $d$. In particular, the algorithm runs in polynomial time even for $\log(d+2)=O(\sqrt{\log(n+2)})$ by Corollary~\ref{cor:window}.
+\section{From testing to choosing}
 
-For isomorphism testing, Ye, Chu and Lin~\citep[Theorem~1]{YCL} obtained the dependence on $d$ in Theorem~\ref{thm:main}. We use their results on the groups that occur in the reduction, in particular their algorithm for computing the coset of maps between two given strings or deciding that it is empty~\citep[Corollary~24.12]{YCL}. The problem left by this use of the isomorphism algorithm can already be seen when a rooted graph is grown in layers. Given a proposed next layer one can test whether it is attainable. There may be too many attainable layers to list. We have to select one of them consistently using only the graph at hand.
+The identity for $\Iso(G,H)$ lets us compare graphs once we can label them. Starting with a test for isomorphism poses a different problem. Given a proposed next layer of a rooted graph, we can test whether it is attainable. We need to choose one of the attainable layers from the graph alone, even when there are too many to list.
+
+Luks~\citep{Luks82} proved polynomial-time isomorphism testing at each fixed maximum degree. Babai and Luks~\citep{BL83} obtained polynomial-time canonical labeling at each fixed degree. Ganz~\citep[Theorem~A and Corollary~9.2]{Ganz} gave deterministic canonical labeling in $n^{O(\log h)}$ time for graphs excluding a subdivision of $K_h$, and hence in $n^{O(\log(d+2))}$ time at maximum degree $d$. Theorems~\ref{thm:main} and~\ref{thm:topological} make the exponent of $n$ independent of both parameters. For instance the second algorithm takes polynomial time whenever $\log h=O(\sqrt{\log n})$.
+
+For ordinary minors, Lokshtanov, Pilipczuk, Pilipczuk and Saurabh~\citep[Theorem~1.1]{LPPS22} gave a uniform $f(F)n^{O(1)}$ algorithm for canonical labeling given $F$ and an $F$-minor-free graph. Their proof does not ensure that $f$ is computable. Every topological minor is a minor, so Theorem~\ref{thm:topological} gives an explicit bound here too. Even graphs of maximum degree three have no common excluded minor. Replace each vertex of a large clique by a tree of maximum degree three with one leaf for each incident edge, and join the corresponding leaves. The graph excludes a subdivision of $K_5$, yet contracting the trees recovers the clique.
+
+For isomorphism testing, Ye, Chu and Lin~\citep[Theorem~1]{YCL} obtained the dependence on $d$ in Theorem~\ref{thm:main}, and Ye, Chu and Zhang~\citep[Theorem~1]{YCZ} obtained the dependence on $h$ in Theorem~\ref{thm:topological}. We use the group algorithms of the former paper, in particular the algorithm that gives a coset description of all maps taking one given string to another or reports that none exist~\citep[Corollary~24.12]{YCL}. In the second part of the graph argument we use the idea of expanding each piece just once~\citep[Section~4]{YCZ} and the method of numbering a closure on a single input~\citep[Section~8]{Ganz}.
 
 \section{A choice on strings}
 
@@ -50,13 +69,13 @@ For $d\Ge 5$ let $\Gd$ consist of the finite groups each of whose composition fa
 A permutation quotient $J=L/R$ is given by generators of the permutation groups $R\unlhd L$ on an ordered set. An action on another ordered set is specified on the generators of $L$ and is trivial on $R$. We use $N$ for the explicit size, counting also the degrees of the supplied actions and the value of $d$. The precise size convention is given in Chapter~\ref{ch:choices}.
 
 % PP 11_bounds/5_selection::thm::strings
-\begin{maintheorem}\label{thm:strings}
+\begin{theorem}\label{thm:strings}
 Let $J=L/R$ be a permutation quotient in $\Gd$ acting on a finite set $\Omega$. Given a string $x$ on $\Omega$ with fixed color names, one can compute a string $c(x)$, an element $g\in L$ and generators of $L_{c(x)}$ such that
 \begin{equation*}
               c(x)=x^g,\qquad c(x^h)=c(x)\quad(h\in L).
 \end{equation*}
 The deterministic bit cost is $(\Qd N)^{O(1)}$. We return the full preimage in $L$ of the target stabilizer in $J$.
-\end{maintheorem}
+\end{theorem}
 
 For fixed parameter, ordered domain and action, the choice is independent of generating lists. No assumption is made on the composition factors of the kernel $R$ or on faithfulness on $\Omega$. On a permutation domain of size $m$, the bound of Ganz~\citep[Theorem~C]{Ganz} for restricted composition factors has a factor $m^{O(\log d)}$. We use that theorem on small domains. On large domains we must avoid $\log d$ in the exponent of $m$.
 
@@ -68,8 +87,16 @@ We first solve this problem when $H$ acts faithfully on $s$ points and belongs t
 
 To see the restriction on the reduction, suppose a call on $s$ points generates calls on at most $s^{3/4}$ points each, and that calls on at most one point are terminal. The cost of producing the calls can be as large as $\Qd^c(s+2)^c$ for an absolute $c$. If their number is at most $(s+2)^c$, the logarithms of the branching bounds sum to $O(\log(s+2))$ along a path. Hence only polynomially many calls occur. A factor $\Qd^c$ in the branching bound would instead be multiplied at successive levels. The proof keeps these two estimates separate, even for calls that can be answered directly.
 
-Two operations account for much of the argument. For a subgroup projecting onto each factor of a product of nonabelian simple groups, we record which coordinates must move together and the isomorphisms identifying them. On an elementary abelian factor, we separate the translations from the linear action. Decomposing that linear action creates many possible choices of bases. Relative changes of basis lie in groups of units of algebras, and keeping all maps to each chosen image permits us to impose the compatibility of the bases successively. The bounds on the number and degree of the resulting permutation actions give the recurrence in Chapter~\ref{ch:degree}, where we give the \hyperref[proof:strings]{proof for strings} and the \hyperref[proof:main]{proof for graphs}.
+Two operations account for much of the argument. For a subgroup projecting onto each factor of a product of nonabelian simple groups, we record which coordinates must move together and the isomorphisms identifying them. On an elementary abelian factor, we separate the translations from the linear action. Decomposing that linear action creates many possible choices of bases. Relative changes of basis lie in groups of units of algebras, and keeping all maps to each chosen image permits us to impose the compatibility of the bases successively. The bounds on the number and degree of the resulting permutation actions give the recurrence in Chapter~\ref{ch:degree}, where we give the \hyperref[proof:strings]{proof for strings} and the \hyperref[proof:main]{proof for maximum degree}.
 
 The two partitions in Proposition~\ref{prop:degrees} give two projections with a common outer permutation. The first records the action on the new blocks. The second has small logarithmic order. We choose the first projection while the two sides of the double coset still act independently. Only this choice can require recursion. If its degree fails the test in Chapter~\ref{ch:degree}, Lemma~\ref{lem:graphs} and Proposition~\ref{prop:short} suffice. Corollary~\ref{cor:shortorder} handles the dependent pairs left on the second projection.
 
-In Chapter~\ref{ch:refinement} we show that a polynomial-time computable parameter $t(G)$ can replace the degree in the bound. It is at most the smaller of the maximum degrees of $G$ and its complement, and can stay bounded while both degrees tend to infinity.
+\section{When several pieces meet}
+
+Suppose two components meet a labeled part of a graph at the same two vertices. One may allow their exchange while the other distinguishes them. We retain the full group on each boundary and choose all attachments together under the group on the labeled part.
+
+Chapter~\ref{ch:moments} canonizes unordered subset families under a group on the ground set. Its use in color refinement in Chapter~\ref{ch:refinement} gives the bound of Theorem~\ref{thm:main} with $d=\max\{1,t(G)\}$. The computable parameter $t(G)$ can stay bounded as the maximum degrees of $G$ and its complement tend to infinity.
+
+For Theorem~\ref{thm:topological}, Chapters~\ref{ch:marks} and~\ref{ch:attachments} distinguish boundary numberings by successive choices of subset families. Each mark respects all symmetries of an attachment. We store only occupied classes.
+
+Chapter~\ref{ch:cores} finds a threshold for the cuts and core numberings from the graph alone. By the closure theorems of Grohe, Neuen and Wiebking~\citep{GNW} and Neuen~\citep{NeuenTop} it is $O(h^5)$. The \hyperref[proof:topological]{proof of Theorem~\ref{thm:topological}} in Chapter~\ref{ch:assembly} solves each child once for all trials on its parent. Chapter~\ref{ch:extensions} treats large boundaries with small stable color classes and listed relations of arbitrary arity whose Gaifman graph excludes a subdivision of $K_h$.

@@ -59,6 +59,7 @@ code { font-family:var(--mono); font-size:.87em; overflow-wrap:anywhere }
 summary { cursor:pointer; margin-bottom:14px; color:var(--teal); font-size:15px; font-weight:600 }
 footer { margin-top:64px; padding-top:20px; padding-bottom:44px; border-top:1px solid var(--edge); color:var(--quiet); font-size:14px }
 html:lang(zh-CN) body { font:17px/1.8 var(--sans) }
+html:lang(zh-CN) h1 span { white-space:nowrap }
 html:lang(zh-CN) h1 { font-family:"Songti SC","Noto Serif CJK SC",serif; font-size:clamp(26px,3.55vw,40px); line-height:1.3; letter-spacing:0 }
 html:lang(zh-CN) .sub { color:var(--quiet); font:17px/1.35 var(--serif); margin:-9px 0 11px }
 html:lang(zh-CN) .label { font-size:15px; letter-spacing:.04em }
@@ -83,7 +84,7 @@ html:lang(zh-CN) .label { font-size:15px; letter-spacing:.04em }
   .top span { font-size:11px }
   .links small { display:none }
   .links a { font-size:13px }
-  html:lang(zh-CN) h1 { font-size:clamp(21px,7.3vw,30px) }
+  html:lang(zh-CN) h1 { font-size:clamp(21px,7.15vw,30px) }
   h1 { font-size:clamp(26px,7.5vw,32px) }
   .authors { font-size:14px }
   .thm,.status { padding:15px }
@@ -157,8 +158,8 @@ html:lang(zh-CN) .label { font-size:15px; letter-spacing:.04em }
   .links a { padding:9px 10px; gap:6px }
 }
 @media (max-width:740px) {
-  .links a.main { grid-column:auto }
-  .links a.main small { display:none }
+  .links a.main { grid-column:1 / -1 }
+  .links a.main small { display:inline }
   .stages strong { font-size:14px }
   .stages small { font-size:12px }
   .stages span { font-size:20px }
@@ -236,4 +237,18 @@ footer { margin-top:40px }
 @media print {
  .links,.top,.proof img,.example span { display:none }
  .stages,.thm,.reading a { break-inside:avoid }
+}
+
+/* The two bounds share the input and output specification. */
+.bounds-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid var(--edge); margin-top:18px; padding-top:18px }
+.bounds-pair>div { display:flex; flex-direction:column; padding-right:24px }
+.bounds-pair>div+div { border-left:1px solid var(--edge); padding:0 0 0 24px }
+.bounds-pair h3 { font:650 17px/1.4 var(--sans); margin:0 0 9px }
+.bounds-pair p:not(.eq) { margin:0 0 12px }
+.bounds-pair .eq { margin-top:auto }
+.proof-link { text-align:center; font:550 14px/1.5 var(--sans) }
+@media (max-width:800px) {
+ .bounds-pair { grid-template-columns:1fr }
+ .bounds-pair>div { padding:0 }
+ .bounds-pair>div+div { border:0; border-top:1px solid var(--edge); margin-top:18px; padding:18px 0 0 }
 }

@@ -3,7 +3,7 @@ Each link leads to the hypotheses or the construction. A full answer for an orbi
 
 \begin{ProcedureList}
 \AlgorithmBlock{From a graph to strings}
-\Procedure{Canonical labeling}{One graph in adjacency lists}{Canonical copy, labeling and generators of the automorphism group}{proof:main}
+\Procedure{Degree algorithm}{One graph in adjacency lists}{Canonical copy, labeling and generators of the automorphism group}{proof:main}
 \Procedure{One more layer}{Labeled rooted ball, its group and the next layer}{Enlarged labeled ball, witnessing map and full new group}{lem:extend}
 \Procedure{Removing a root}{A connected graph and its rooted answers}{Unrooted copy and all labelings onto it}{lem:roots}
 \Procedure{Disjoint union}{Full answers on the components}{Ordered copies and maps including exchanges of equal components}{lem:disconnected}
@@ -69,10 +69,30 @@ Each link leads to the hypotheses or the construction. A full answer for an orbi
 \Procedure{Set family}{List of subsets with fixed color names}{Canonical family, witness and target stabilizer}{thm:families}
 \Procedure{Coprime image}{Affine point with linear image of order prime to the characteristic}{Full answer independent of a permutation source}{prop:coprime}
 \Procedure{Prime selection}{Augmented incidence rows}{First prime above the ground set size passing every rank test}{lem:momentprime}
-\Procedure{Doubling}{Chosen lower moments and common stabilizer}{Next chosen moment and updated coordinates and stabilizer}{lem:momentdouble}
+\Procedure{Doubling}{Current family, row coordinates, chosen moments and common stabilizer}{Next chosen moment and updated coordinates and stabilizer}{lem:momentdouble}
 \Procedure{Complementation}{Stable color partition and graph}{Colored graph with bounded degree per color and a matrix for recovery}{lem:restore}
 \Procedure{Refinement round}{Numbered history and a proper refinement}{Extended history and its full group by a family of subsets}{lem:round}
 \Procedure{Splitting}{Classes at or below the threshold}{Extended history and its full group including independent permutations}{lem:simultaneous}
 \Procedure{Final adjacency}{Rooted colored graph and a successful threshold}{Rooted copy, labeling and full group}{prop:rootedhistory}
-\Procedure{Threshold method}{One graph with no threshold supplied}{Full graph answer with $t(G)$ as parameter}{thm:refined}
+\Procedure{Threshold method}{Graph without a threshold}{Full graph answer with $t(G)$ as parameter}{thm:refined}
+\AlgorithmBlock{Choosing overlapping attachments}
+\Procedure{Separating mark}{Groups $D\unlhd R$ and $D\Le\Theta<R$}{Letters fixed by $D$ and a tuple set preserved by $\Theta$ and moved by $R$}{thm:separate}
+\Procedure{Tuple sets}{Markers and tuple sets}{Full answer by two subset choices}{lem:tuplemarks}
+\Procedure{Finer parents}{Occupied parents and a mark}{Equivariant encoding of finer cosets}{lem:parentcoordinates}
+\Procedure{Short injections}{Multiset of records with at most $d$ positions each}{Canonical multiset, witness and full stabilizer on the cover}{thm:shortinjections}
+\Procedure{First unequal projection}{Groups on small blocks}{Mark from two copies of one orbit}{lem:prefixmark}
+\Procedure{Long injections}{Records with orbit bound $k$}{Full answer with parameter $\max\{d,k\}$}{thm:positionorbits}
+\Procedure{Full labelings}{Multiset of bijection cosets}{Full answer under the symmetric group}{cor:fulllabelings}
+\AlgorithmBlock{Excluding a topological minor}
+\Procedure{Threshold search}{Underlying graph}{Least size threshold and forest of pieces}{prop:sizethreshold}
+\Procedure{Partial closure}{Graph and a covariant family on the seeds}{Covariant numbering family on all final singleton classes}{prop:numberclosure}
+\Procedure{Trial numberings}{Marked piece and trial vertex}{Allowed group and numbering of the core}{prop:coretrials}
+\Procedure{Boundary action}{Labeled child and full group}{Position group, lifts and pointwise kernel}{lem:childgroup}
+\Procedure{Extension}{Core isomorphism and child answers}{Matching and lift, or failure}{lem:childextension}
+\Procedure{Pointed piece}{Core and all child records at a trial vertex}{Canonical pointed copy and image of its group on the core}{lem:corechoice}
+\Procedure{Recovering the kernel}{Pointed core group and child answers}{Full group fixing the trial vertex}{lem:piecekernel}
+\Procedure{Removing the trial bit}{Marked piece and its child answers}{Canonical marked copy, labeling and full group}{prop:pieceanswer}
+\Procedure{Canonical labeling}{Graph without an exclusion parameter or decomposition}{Full graph answer with the bound of Theorem~\ref{thm:topological}}{proof:topological}
+\Procedure{Boundary classes}{One graph}{Full graph answer with parameter $\tau(G)$}{thm:boundaryclasses}
+\Procedure{Relations}{Explicit tuples, signature and universe}{Canonical structure, labeling and full automorphism group}{cor:listedrelations}
 \end{ProcedureList}

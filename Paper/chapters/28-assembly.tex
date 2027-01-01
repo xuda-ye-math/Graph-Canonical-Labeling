@@ -1,0 +1,207 @@
+\chapter{Assembling the labeled pieces}\label{ch:assembly}
+
+Fix a successful threshold $t$. For each piece we know the core $D$, its trial set $B_X$ and the children $(P_Z,U_Z)$ of \eqref{eq:piecechild}. Consider a map on $D$. If it extends to the whole piece, then it gives a matching of the children. The converse needs more than a matching by isomorphism type. The child maps must agree with the given map on their boundaries, which may overlap. We express this extra condition by one multiset on $D$.
+
+We use the boundary comparison of \citet[Section~5]{YCZ} and the single-graph construction of \citet[Section~8]{Ganz}. Theorem~\ref{thm:shortinjections} will choose the multiset and give its full stabilizer. We will lift the stabilizer to the piece and account separately for automorphisms fixing the core pointwise.
+
+\section{What a child permits on its boundary}
+
+% PP 15_topological/3_assembly::def::answer
+\begin{definition}\label{def:pieceanswer}
+An \emph{answer} for $(P,S)$ consists of a labeled copy of $P$ on $[|V(P)|]$ with its boundary bit and all original colors, a labeling onto that copy and generators of $\Aut(P,S)$ on the original vertices. This group preserves $S$ as a set. The copy must depend only on the marked isomorphism type and $t$. For the \emph{pointed} answer at $v\in B_X$, give $v$ a second bit distinguishing it and require the same outputs with this bit preserved.
+\end{definition}
+
+Compare copies by a fixed encoding of their order, adjacency, marks and colors. Include the colors on both orientations of every edge. We may use local ranks for a calculation, but restore the original names before comparing copies or sending a type to the parent. For uncolored input a single fixed color suffices.
+
+% PP 15_topological/3_assembly::def::attachment
+Suppose all the children have answers. For a child with interior $Z$, denote its canonical marked copy by $T$, the marked set of $T$ by $S_T$ and the labeling by $\lambda_Z:P_Z\to T$. Let $s=|S_T|$ and let $\beta_T:[s]\to S_T$ be increasing in the labels of $T$. Define
+\begin{equation}\label{eq:childrecord}
+ \begin{aligned}
+       \Theta_T&=\{\theta\in S_s:
+               \theta\beta_T=\beta_T a\text{ for some }a\in\Aut(T)\},\\
+       y_Z&=\beta_T\lambda_Z^{-1}:[s]\longrightarrow U_Z\subseteq D,\\
+       R_Z&=(T,\Theta_T y_Z).
+ \end{aligned}
+\end{equation}
+Here $\Aut(T)$ preserves the mark. Use the entire labeled copy $T$ as the type name. This is a record of Definition~\ref{def:injections} with $s\Le t$ by the test at the child. Include one occurrence for every child.
+
+% PP 15_topological/3_assembly::lem::independence
+\begin{lemma}\label{lem:childgroup}
+The type, position group and record in \eqref{eq:childrecord} are independent of the labeling onto the canonical marked copy. From the child answer we can compute $\Theta_T$, lift its elements to $\Aut(T)$ and generate the subgroup of $\Aut(T)$ fixing $S_T$ pointwise in polynomial time.
+\end{lemma}
+
+\begin{proof}
+Conjugating the child group gives $\Aut(T)=\lambda_Z^{-1}\Aut(P_Z,U_Z)\lambda_Z$. Its restriction to the marked vertices in the coordinates of $\beta_T$ is a homomorphism onto $\Theta_T$. Use the image, lifting and kernel operations of Lemma~\ref{lem:presentation}, with the fixed generating list on $[s]$. Another labeling onto $T$ has the form $\lambda_Z a$ with $a\in\Aut(T)$. If $\theta\beta_T=\beta_T a$, the new injection is $\theta^{-1}y_Z$, giving the same record.
+\end{proof}
+
+% PP 15_topological/3_assembly::lem::extension
+\begin{lemma}\label{lem:childextension}
+Consider two pointed pieces at the same threshold with answers for their children. An isomorphism $f$ between the induced cores preserving the old boundary, the trial vertex and the original colors extends to an isomorphism of the pointed pieces if and only if postcomposition by $f$ carries one child multiset to the other, including multiplicities.
+\end{lemma}
+
+\begin{proof}
+An extension carries the intrinsic cuts to one another by Lemma~\ref{lem:pieceforest}. Each child is sent to one with the same marked copy $T$. For a matched pair $Z,Z'$ a child isomorphism has the form $\lambda_Z a\lambda_{Z'}^{-1}$ for some $a\in\Aut(T)$. Its agreement with $f$ on $U_Z$ is equivalent to
+\begin{equation}\label{eq:childmatch}
+                 y_Z f=\theta y_{Z'},\qquad \theta\beta_T=\beta_T a .
+\end{equation}
+Indeed precomposing the child map by $y_Z$ gives $\beta_T a\lambda_{Z'}^{-1}$. This proves necessity.
+
+Conversely, match the occurrences by equality of the transported records. For each match take $\theta=y_Z f y_{Z'}^{-1}$ on the common image and lift it by Lemma~\ref{lem:childgroup}. Use $\lambda_Z a\lambda_{Z'}^{-1}$ on the child. These bijections agree with $f$ on every overlap since all overlaps lie in $D$. Their interiors partition the vertices outside $D$ and there are no edges between distinct interiors. Every neighbor of $Z$ in $D$ lies in $U_Z$, which $f$ maps onto $U_{Z'}$. Thus the maps together preserve adjacency, nonadjacency and every arc color. The child mark is local to the child. The old boundary and the trial vertex lie in $D$, so the assembled map respects both bits.
+\end{proof}
+
+\section{One choice on the core}
+
+For $v\in B_X$ use the numbering family $\alpha_vH_v$ of Proposition~\ref{prop:coretrials}. We enforce all constraints on $D$ at once. In the coordinates of $\alpha_v$ take the following three kinds of records, using disjoint type names for the three kinds.
+
+% PP 15_topological/3_assembly::def::data
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item For each vertex of $D$ include a singleton of type given by its original color, old boundary bit and trial bit.
+\item For each orientation of each edge in $P[D]$ include the ordered pair of endpoints of type given by its arc color.
+\item For each child include $(T,\Theta_T y_Z\alpha_v)$.
+\end{enumerate}
+The first two kinds have trivial position groups. Choose this multiset under $H_v$ by Theorem~\ref{thm:shortinjections}. Apply the witness to $\alpha_v$ to get $\gamma:D\to[|D|]$. Write $K\Le H_v$ for the target stabilizer.
+
+% PP 15_topological/3_assembly::lem::trial
+\begin{lemma}\label{lem:corechoice}
+The selected multiset depends only on the pointed isomorphism type and $t$. The image of the pointed automorphism group on $D$ is
+\begin{equation}\label{eq:coregroup}
+                        \Aut(P,S)_v|_D=\gamma K\gamma^{-1}.
+\end{equation}
+From the selected multiset we obtain a canonical pointed copy and a labeling $F_v$ onto it extending $\gamma$.
+\end{lemma}
+
+\begin{proof}
+A pointed isomorphism matches child occurrences and transports their records by Lemma~\ref{lem:childextension}, independently of the child witnesses by Lemma~\ref{lem:childgroup}. By \eqref{eq:corecovariance} the two multisets in the initial core coordinates lie in one orbit of the same target group. Use its fixed presentation from Lemma~\ref{lem:presentation}. The types and the position groups in their ordered coordinates agree exactly. Each record has at most $t$ positions and $H_v\in\widehat\Gamma_t$, so Theorem~\ref{thm:shortinjections} makes the same choice.
+
+Every pointed automorphism induces an element of $H_v$ in the coordinates of $\gamma$ by covariance. It preserves all three kinds of records, hence induces an element of $K$. Conversely for $k\in K$ the permutation $\gamma k\gamma^{-1}$ preserves the induced colored core and both bits by the first two kinds. By the third kind and Lemma~\ref{lem:childextension} it extends. This proves \eqref{eq:coregroup}.
+
+Place the core first. Expand each selected child record according to its multiplicity. The sum of these multiplicities is the number of children. For each occurrence take its least injection $x$ as in Lemma~\ref{lem:parentcoordinates}. Sort by $(T,x)$ and put the unmarked vertices of each $T$ in a fresh consecutive interval in their label order. Identify $\beta_T(i)$ with the core position $x(i)$. Keep the two bits from the core, setting them to zero outside it. Discard the child boundary bits. Equal records give identical copies on successive intervals with the same attachments, regardless of which occurrence is assigned to which interval.
+
+For an occurrence from $Z$ assigned to $(T,x)$, write $x=\theta y_Z\gamma$ and lift $\theta$ to $a$ with $\theta\beta_T=\beta_T a$. Use $\lambda_Z a^{-1}$ before identifying the marked vertices. Indeed
+\begin{equation*}
+              y_Z\lambda_Z a^{-1}=\theta^{-1}\beta_T,\qquad
+              \theta^{-1}x=y_Z\gamma .
+\end{equation*}
+Thus after identification the map agrees with $\gamma$ on the boundary. The maps together define a labeling $F_v$ onto the indicated copy. Edges and colors on overlaps agree since they are images of the same core data. When there are no children the core itself gives the copy.
+\end{proof}
+
+\section{Automorphisms and ties}
+
+The group on the core has the required composition factors. The group of the whole piece may already have a large symmetric quotient from the exchanges of equal children. We recover these permutations after making the choice on the core.
+
+% PP 15_topological/3_assembly::lem::kernel
+\begin{lemma}\label{lem:piecekernel}
+One lift of each generator of $\gamma K\gamma^{-1}$, the individual child groups fixing their boundaries pointwise and exchanges of equal child records generate $\Aut(P,S)_v$. These additional calculations take polynomial time in the piece, child and group data.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:corechoice} and the constructive part of Lemma~\ref{lem:childextension} for the lifts. It remains to generate the kernel of restriction to $D$. Each of its elements permutes only children with identical records in the original core coordinates. For each class of equal records exchange one chosen occurrence with each other occurrence in turn. For an exchange use the identification given by \eqref{eq:childmatch} with $f=1_D$ in one direction and its inverse in the other. Extend by the identity elsewhere.
+
+These transpositions generate every permutation of the class. After correcting its permutation of the children, an element of the kernel acts separately on each child and fixes its boundary pointwise. Conversely all these actions extend independently by the identity. Obtain generators by Lemma~\ref{lem:childgroup} and conjugate back to the child vertices. All matching, lifting and group calculations have polynomial cost by Lemma~\ref{lem:presentation}.
+\end{proof}
+
+The trial set need not be a single orbit. Moreover two trial copies might become equal only when the trial bit is removed. We retain all these ties.
+
+% PP 15_topological/3_assembly::prop::piece
+\begin{proposition}\label{prop:pieceanswer}
+Given the successful cut at $(P,S)$ and the child answers, we can compute the answer for $(P,S)$ in $(Q_tN)^{O(1)}$ deterministic bit operations. Here $N$ includes the explicit piece, threshold and child answers. The procedure makes no recursive calls on children.
+\end{proposition}
+
+\begin{proof}
+For each $v\in B_X$ apply Proposition~\ref{prop:coretrials} and Lemmas~\ref{lem:corechoice} and~\ref{lem:piecekernel}. Keep the old mark, remove the trial bit and choose the least resulting labeled graph. A marked isomorphism pairs the trials by Lemma~\ref{lem:pieceforest} and preserves the list up to order. The choice is canonical. Use $F_v$ for any winning trial $v$.
+
+To its pointed group adjoin the maps $F_v F_w^{-1}$ for all winning $w$. Each is a marked automorphism since the unpointed copies coincide. Conversely, let $u\in\Aut(P,S)$ and put $w=v^u$. The vertex $w$ is a trial and $u$ gives an isomorphism of the two pointed inputs. Thus their outputs agree even at the distinguished position. In particular $w$ wins and
+\begin{equation*}
+         u F_w F_v^{-1}\in\Aut(P,S)_v,\qquad
+         u=(u F_w F_v^{-1})(F_v F_w^{-1}).
+\end{equation*}
+This proves completeness without requiring that every tie arise from an isomorphism of pointed pieces.
+
+Compress the generators on $V(P)$ by Lemma~\ref{lem:presentation}. There are at most $|V(P)|$ trials. Their types and position groups come directly from the child answers. The only acting group needed for the choice on the core is $H_v$. Theorem~\ref{thm:shortinjections} and Lemma~\ref{lem:account} give the asserted bound.
+\end{proof}
+
+\section{One computation per piece}
+
+% PP 15_topological/4_main::def::program
+We can now specify the algorithm on an arbitrary graph $G$. Use the graph words and bit machine of Chapter~\ref{ch:choices}. On the empty graph return the empty answer. Otherwise compute $t=\tau_{\mathrm{size}}(G)$ and the corresponding forest. Keep the same $t$ throughout. Process the pieces in order of increasing interior size, computing one answer per occurrence of a piece. Sort the labeled connected components and put them on consecutive intervals.
+
+% PP 15_topological/4_main::prop::forest_cost
+\begin{proposition}\label{prop:forestcost}
+The algorithm returns a canonical labeled graph, a labeling onto it and at most $(n+1)^2$ generators of the full automorphism group on the input vertices. Its deterministic bit cost, including the explicit input and output, is
+\begin{equation}\label{eq:forestcost}
+                        \bigl(Q_{\tau_{\mathrm{size}}(G)}(n+2)\bigr)^{O(1)}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For fixed $t$ a successful piece requires no data from its ancestors beyond its own marked graph. By Lemma~\ref{lem:pieceforest} its cuts are invariant and each child has smaller interior. Starting with the empty child list at the leaves, Proposition~\ref{prop:pieceanswer} proves by induction that every piece receives a correct answer. The trials at a parent reuse the same answers for its children. At a root remove the constant boundary bit.
+
+Isomorphic input graphs have the same $t$ by Proposition~\ref{prop:sizethreshold}. Apply Lemma~\ref{lem:disconnected} at this common threshold. Use internal generators and exchange equal components via their labelings. Tied components may receive their intervals in any order. The resulting graph is invariant under input isomorphisms and is reached by the returned labeling. Equality of the selected graphs therefore characterizes isomorphism. Lemma~\ref{lem:presentation} gives the claimed generator count.
+
+A child returns an actual graph on at most $n$ vertices, a boundary bit at each vertex, a bijection and a compressed list of permutations on those vertices. Its type includes neither the computation tree nor the alphabets used for earlier choices. There are at most $n$ pieces, with at most $n$ trials in all by \eqref{eq:trialsum}. Even copying every child graph in full at its parent takes polynomial space and time in $n+2$. The measured threshold is at most $\max\{5,n\}$.
+
+Each application of Proposition~\ref{prop:pieceanswer} thus starts with data of length polynomial in $n+2$. Its cost covers all the trials on the core and all lifts. The completed computations at the children are charged once each. Summing these costs gives \eqref{eq:forestcost} by Lemma~\ref{lem:account}. The threshold search takes polynomial time.
+
+Apply the machine simulation of Chapter~\ref{ch:choices} once to the entire calculation. The input and output estimates of Lemma~\ref{lem:coding} are polynomial in $n+2$ for arbitrary maximum degree. This gives the asserted bit bound, also for the empty graph.
+\end{proof}
+
+\section{Proof of the second bound}
+
+We first give the bound for every order and every presentation. The exclusion is used only to estimate the threshold found by the algorithm.
+
+% PP 15_topological/4_main::prop::strict
+\begin{proposition}\label{prop:topstrict}
+There are absolute positive integers $C_0,a,C$ such that for all $n\Ge0$ and $h\Ge3$, on every presentation of an $n$-vertex graph containing no subdivision of $K_h$, the program uses at most
+\begin{equation}\label{eq:topstrict}
+                        C_0\,2^{a\lceil\log(h+2)\rceil^2}(n+2)^C
+\end{equation}
+charged steps.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:sizethreshold} there is an absolute integer $c\Ge1$ with $t=\tau_{\mathrm{size}}(G)\Le c h^5$. Hence
+\begin{equation*}
+ \begin{aligned}
+       \lceil\log(t+2)\rceil
+          &\Le\lceil\log(c+2)\rceil+5\lceil\log(h+2)\rceil\\
+          &\Le\bigl(5+\lceil\log(c+2)\rceil\bigr)\lceil\log(h+2)\rceil .
+ \end{aligned}
+\end{equation*}
+Use $Q_t=2^{\lceil\log(t+2)\rceil^2}$ in \eqref{eq:forestcost}. The constants are independent of the order, the excluded graph size and the presentation.
+\end{proof}
+
+% PP 15_topological/4_main::thm::topological
+\phantomsection\label{proof:topological}\begin{proof}[Proof of Theorem~\ref{thm:topological}]
+Proposition~\ref{prop:forestcost} gives all three outputs from the graph alone. For $h\Ge3$ we have $\lceil\log(h+2)\rceil\Le3\log h$, so
+\begin{equation*}
+                   2^{a\lceil\log(h+2)\rceil^2}\Le h^{9a\log h}.
+\end{equation*}
+For $n\Ge2$ use $n+2\Le2n$ in \eqref{eq:topstrict} and absorb the absolute constant into a power of $n$. The same program satisfies the asserted bit bound for every admissible $h$.
+\end{proof}
+
+% PP 15_topological/4_main::cor::forbidden
+\begin{corollary}\label{cor:forbidden}
+If a simple graph on $h\Ge3$ vertices is excluded as a topological minor, the same algorithm runs in $h^{O(\log h)}n^{O(1)}$ bit operations for $n\Ge2$. It takes polynomial time whenever $\log h=O(\sqrt{\log n})$.
+\end{corollary}
+
+\begin{proof}
+A subdivision of $K_h$ contains a subdivision of every simple graph on $h$ vertices. Keep all branch vertices and only the paths for the required edges. Apply Theorem~\ref{thm:topological}. In the stated range $\log^2 h=O(\log n)$, so the parameter factor is polynomial in $n$.
+\end{proof}
+
+% PP 15_topological/4_main::cor::degree
+\begin{corollary}\label{cor:topdegree}
+On graphs of maximum degree at most $d\Ge1$, the algorithm of Theorem~\ref{thm:topological} takes $d^{O(\log d)}n^{O(1)}$ bit operations for $n\Ge2$.
+\end{corollary}
+
+\begin{proof}
+Every branch vertex of a subdivision of $K_{d+2}$ has at least $d+1$ neighbors. Set $h=d+2$ and use $\log(d+2)\Le2\log d$ for $d\Ge2$. For $d=1$ the parameter factor is absolute and $n\Ge2$. This recovers the running time of Theorem~\ref{thm:main}. The two procedures may choose different copies.
+\end{proof}
+
+% PP 15_topological/4_main::cor::colors
+\begin{corollary}\label{cor:topcolors}
+For graphs with fixed vertex color names and a named color on each orientation of each edge, the same outputs respecting colors can be computed in $2^{O(\log^2(h+2))}N^{O(1)}$ bit operations when $K_h$ is excluded as a topological minor. Here $N$ includes the graph and the explicit color names.
+\end{corollary}
+
+\begin{proof}
+Run the structural tests on the underlying graph. Use the colored answers of Proposition~\ref{prop:pieceanswer} and sort components including both arc colors on each edge. Rank and restore names by sorting. Every answer passed between pieces has length polynomial in $N$, so the counting argument of Proposition~\ref{prop:forestcost} and the parameter estimate of Proposition~\ref{prop:topstrict} apply.
+\end{proof}

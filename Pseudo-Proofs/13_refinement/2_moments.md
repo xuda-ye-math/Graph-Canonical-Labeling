@@ -10,7 +10,7 @@ imports:
 
 # Choosing an unordered family of subsets
 
-New color classes have profiles on old classes. There is no prior order on the new classes. We choose the entire family of profiles under the actual old group.
+New color classes have profiles on old classes. There is no prior order on the new classes. We choose the entire family of profiles under the actual old group. We adapt the incidence moments of [YCZ](../references.md#references::ref::YCZ) to canonical selection and include the proofs of separation, the common prime bound and the compression step.
 
 <a id="13_refinement/2_moments::def::family"></a>`def::family` << [2_groups/2_quotients::def::section](../2_groups/2_quotients.md#2_groups/2_quotients::def::section), [2_groups/2_quotients::def::factors](../2_groups/2_quotients.md#2_groups/2_quotients::def::factors), [1_model/2_machine::def::size](../1_model/2_machine.md#1_model/2_machine::def::size)
 
@@ -29,7 +29,7 @@ $$
                    2s\ge L=1+\lfloor\log w\rfloor,\qquad w=\min\{r,2^h-r\}.
 $$
 
-Thus $1\le L\le h$. Computing $w$ needs just $h+1$ bits. These are the incidence moments of [YCZ](../references.md#references::ref::YCZ). The large tensor spaces specify the mathematics and will not be stored.
+Thus $1\le L\le h$. Computing $w$ needs just $h+1$ bits. The large tensor spaces specify the mathematics and will not be stored.
 
 ---
 
@@ -42,7 +42,7 @@ For $0<r<2^h$ and over every field, $M_j$ distinguishes all uncolored families o
 
 Two different families have a symmetric difference containing between one and $2w$ sets, by considering also their complements in the power set. As long as more than one remains, choose a point separating two remaining sets. Retain the smaller of the two nonempty sides according to membership of that point. This at least halves the number and no point is used twice. At most $L$ such tests isolate one set.
 
-Multiply the corresponding coordinate functions or their complements. On indicator vectors this polynomial isolates the chosen set within the symmetric difference. The difference of its sums over the two families is $1$ or $-1$. The constant coordinate pads every monomial of degree at most $j$ to degree $j$, so the difference is a linear combination of entries of the difference of the two moments. It remains nonzero in every characteristic. This is the separation argument of [YCZ](../references.md#references::ref::YCZ).
+Multiply the corresponding coordinate functions or their complements. On indicator vectors this polynomial isolates the chosen set within the symmetric difference. The difference of its sums over the two families is $1$ or $-1$. The constant coordinate pads every monomial of degree at most $j$ to degree $j$, so the difference is a linear combination of entries of the difference of the two moments. It remains nonzero in every characteristic.
 
 For necessity take the even subsets of $L$ fixed points on one side and the odd subsets on the other. For a given tensor entry of order $j<L$ toggle one unused point among these $L$ points. This pairs the two families without changing the entry. Thus all lower moments agree over the integers. Both families have size $2^{L-1}$. Since $2^{L-1}\le w$ we have
 
@@ -72,7 +72,7 @@ This choice is invariant under permutations of $I$ and of the list. Its value an
 
 2. **Existence.** Over the rationals take at each stage an independent spanning set of actual zero-one columns. The determinant of its Gram matrix is a positive integer at most $r^r$ by the Gram determinant inequality. Their product $\Delta$ has bit length polynomial in $r+2$ since there are $O(1+\log\log(r+2))$ stages. At every prime avoiding $\Delta$ all these Gram minors stay nonzero. The rank of each integer matrix $B_s$ cannot increase on reduction, so every such prime passes the tests.
 
-3. **Size.** Apply the prime count used in [YCZ](../references.md#references::ref::YCZ). Put $b=h+1+\lceil\log\Delta\rceil$ and $a=8(b+1)^2$. At most $b$ primes are at most $h$ or divide $\Delta$. In the factorial formula for the valuation of $\binom{2a}a$ at a prime $q$, each power of $q$ up to $2a$ contributes at most one. Thus, writing $\pi(x)$ for the number of primes at most $x$,
+3. **Size.** Put $b=h+1+\lceil\log\Delta\rceil$ and $a=8(b+1)^2$. At most $b$ primes are at most $h$ or divide $\Delta$. In the factorial formula for the valuation of $\binom{2a}a$ at a prime $q$, each power of $q$ up to $2a$ contributes at most one. Thus, writing $\pi(x)$ for the number of primes at most $x$,
 
    $$
           2^a\le \frac{2^{2a}}{2a+1}\le\binom{2a}a
